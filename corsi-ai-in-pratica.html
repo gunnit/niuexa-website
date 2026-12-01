@@ -3,6 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+  <!-- Google Tag Manager -->
+  <script data-consent-guard>(function (w) {var held = [];var granted = false;var hosts = /(^|\.)(hs-scripts\.com|hs-analytics\.net|hs-banner\.com|hscollectedforms\.net|hsforms\.(com|net)|hubspot\.com|apollo\.io|aplo-evnt\.com)$/i;var proto = w.Node && w.Node.prototype;if (!proto) return;var append = proto.appendChild;var insert = proto.insertBefore;try {var saved = JSON.parse(w.localStorage.getItem('niuexa_cookie_consent'));granted = !!(saved && saved.marketing === true);} catch (e) { /* no saved choice */ }function hold(node) {if (granted || !node || node.nodeName !== 'SCRIPT' || !node.src) return false;try { return hosts.test(new URL(node.src, w.location.href).hostname); } catch (e) { return false; }}proto.appendChild = function (node) {if (hold(node)) { held.push([this, node, null]); return node; }return append.call(this, node);};proto.insertBefore = function (node, ref) {if (hold(node)) { held.push([this, node, ref]); return node; }return insert.call(this, node, ref);};w.addEventListener('niuexa:consent', function (event) {if (!event.detail || event.detail.marketing !== true) return;granted = true;held.splice(0).forEach(function (item) {if (item[2] && item[2].parentNode === item[0]) insert.call(item[0], item[1], item[2]);else append.call(item[0], item[1]);});});})(window);</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
+  <!-- End Google Tag Manager -->
   <meta name="description" content="Tre videocorsi in italiano di Gregor Maric. Prepara un report con Microsoft Copilot, un preventivo con Google Gemini e una mail a un cliente con Claude.">
   <link rel="canonical" href="https://niuexa.ai/corsi-ai-in-pratica.html">
   <title>Videocorsi AI in italiano su Copilot, Gemini e Claude | Niuexa</title>
@@ -58,11 +79,14 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9S42S4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast">
     <div class="mast-inner wrap">
       <a class="brand" href="/corsi-ai-in-pratica.html" aria-label="NIUEXA, catalogo dei corsi"><img src="/assets/corsi-in-pratica/niuexa.webp" alt="" width="34" height="34">NIUEXA</a>
-      <nav aria-label="Navigazione principale"><a href="/corsi-ai-in-pratica.html#corsi">Corsi</a><a href="/training.html">Formazione NIUEXA</a></nav>
+      <nav aria-label="Navigazione principale"><a href="/corsi-ai-in-pratica.html#corsi">Corsi</a><a href="/training.html">Formazione NIUEXA</a><a href="/">Niuexa.ai</a></nav>
     </div>
   </header>
   <main class="wrap" id="contenuto" tabindex="-1">
@@ -102,5 +126,6 @@
   <footer class="footer">
     <div class="footer-inner wrap"><p>NIUEXA · Formazione AI</p><a href="/corsi-ai-in-pratica.html#corsi">Tutti i corsi <span aria-hidden="true">→</span></a></div>
   </footer>
+  <script src="/cookie-banner.js?v=2026102701"></script>
 </body>
 </html>
