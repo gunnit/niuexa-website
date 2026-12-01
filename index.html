@@ -90,8 +90,8 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="styles.css?v=20261029">
     <link rel="stylesheet" href="home.css?v=2026102902">
-    <link rel="stylesheet" href="event-cards.css?v=20261021" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="event-cards.css?v=20261021"></noscript>
+    <link rel="stylesheet" href="event-cards.css?v=20261201" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="event-cards.css?v=20261201"></noscript>
     
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -535,7 +535,7 @@
         <div class="container">
             <h2 class="section-title" id="ue-title">Iniziative europee</h2>
             <p class="events-strip__intro">Le community e le consultazioni europee sull'AI a cui Niuexa partecipa. <a href="riconoscimenti.html">Tutte le partecipazioni</a>.</p>
-            <div class="initiatives-marquee" data-marquee>
+            <div class="initiatives-marquee" data-marquee data-pause-label="Metti in pausa" data-resume-label="Riprendi lo scorrimento">
                 <ul class="events-strip__list">
                     <li>
                         <a class="event-card" href="https://futurium.ec.europa.eu/en/apply-ai-alliance" target="_blank" rel="noopener">
@@ -610,45 +610,6 @@
                     </li>
                 </ul>
             </div>
-            <script>
-                // The strip scrolls in a loop: a hidden copy of the list closes the gap. Without
-                // the script, or with reduced motion, it stays the static grid.
-                (function () {
-                    var marquee = document.querySelector('[data-marquee]');
-                    var list = marquee && marquee.querySelector('.events-strip__list');
-                    if (!list || !window.matchMedia) { return; }
-                    var copy = list.cloneNode(true);
-                    copy.setAttribute('aria-hidden', 'true');
-                    copy.setAttribute('inert', '');
-                    copy.querySelectorAll('a').forEach(function (link) { link.setAttribute('tabindex', '-1'); });
-                    marquee.appendChild(copy);
-                    var toggle = document.createElement('button');
-                    toggle.type = 'button';
-                    toggle.className = 'initiatives-marquee__toggle';
-                    marquee.parentNode.insertBefore(toggle, marquee);
-                    function label() {
-                        toggle.textContent = marquee.classList.contains('is-paused') ? 'Riprendi lo scorrimento' : 'Metti in pausa';
-                    }
-                    toggle.addEventListener('click', function () {
-                        marquee.classList.toggle('is-paused');
-                        label();
-                    });
-                    // Focus stops the loop so the focused card can be scrolled into view; reset on the way out.
-                    marquee.addEventListener('focusout', function (event) {
-                        if (!marquee.contains(event.relatedTarget)) { marquee.scrollLeft = 0; }
-                    });
-                    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-                    function apply() {
-                        var moving = !still.matches;
-                        marquee.classList.toggle('is-moving', moving);
-                        copy.hidden = !moving;
-                        toggle.hidden = !moving;
-                    }
-                    label();
-                    apply();
-                    if (still.addEventListener) { still.addEventListener('change', apply); } else if (still.addListener) { still.addListener(apply); }
-                })();
-            </script>
         </div>
     </section>
 
@@ -769,63 +730,109 @@
         <div class="container">
             <h2 class="section-title" id="fiere-title">Fiere e conferenze</h2>
             <p class="events-strip__intro">Dove abbiamo presentato Niuexa e i prossimi appuntamenti dal vivo. <a href="riconoscimenti.html">Tutte le partecipazioni</a>.</p>
-            <ul class="events-strip__list">
-                <li>
-                    <a class="event-card" href="https://www.aifestival.it/" target="_blank" rel="noopener" data-until="2026-01-22">
-                        <span class="event-card__logo">
-                            <img src="img/eventi/fiere/ai-festival.png" alt="AI Festival" loading="lazy" width="720" height="243" decoding="async">
-                            <span class="event-card__status">Prossimo</span>
-                        </span>
-                        <span class="event-card__name">AI Festival 2026</span>
-                        <span class="event-card__where">Università Bocconi, Milano · 21-22 gennaio 2026</span>
-                        <span class="event-card__role">Speaker: Gregor Maric</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="event-card" href="https://www.aetexpo.it/it/vicenza" target="_blank" rel="noopener" data-until="2026-10-29">
-                        <span class="event-card__logo">
-                            <img src="img/eventi/fiere/aet-automation-testing.svg" alt="A&amp;T Automation &amp; Testing" loading="lazy" width="1103" height="218" decoding="async">
-                            <span class="event-card__status">Prossimo</span>
-                        </span>
-                        <span class="event-card__name">A&amp;T Vicenza 2026</span>
-                        <span class="event-card__where">Fiera di Vicenza · 27-29 ottobre 2026</span>
-                        <span class="event-card__role">Stand Next 23 · intervento il 28 ottobre</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/270" target="_blank" rel="noopener" data-until="2026-10-29">
-                        <span class="event-card__logo">
-                            <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                            <span class="event-card__status">Prossimo</span>
-                        </span>
-                        <span class="event-card__name">Italy-Canada Business Forum 2026</span>
-                        <span class="event-card__where">Toronto · 29 ottobre 2026</span>
-                        <span class="event-card__role">Partecipiamo con ICE-Agenzia</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="event-card" href="https://websummit.com/" target="_blank" rel="noopener" data-until="2026-11-12">
-                        <span class="event-card__logo">
-                            <img src="img/eventi/fiere/web-summit.svg" alt="Web Summit" loading="lazy" width="156" height="77" decoding="async">
-                            <span class="event-card__status">Prossimo</span>
-                        </span>
-                        <span class="event-card__name">Web Summit 2026</span>
-                        <span class="event-card__where">Lisbona · 9-12 novembre 2026</span>
-                        <span class="event-card__role">Partecipiamo</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="event-card" href="https://www.ces.tech/" target="_blank" rel="noopener" data-until="2027-01-09">
-                        <span class="event-card__logo">
-                            <img src="img/eventi/fiere/ces.svg" alt="CES" loading="lazy" width="131" height="32" decoding="async">
-                            <span class="event-card__status">Prossimo</span>
-                        </span>
-                        <span class="event-card__name">CES 2027</span>
-                        <span class="event-card__where">Las Vegas · 6-9 gennaio 2027</span>
-                        <span class="event-card__role">Eureka Park · Padiglione Italia (ITA)</span>
-                    </a>
-                </li>
-            </ul>
+            <div class="initiatives-marquee" data-marquee data-pause-label="Metti in pausa" data-resume-label="Riprendi lo scorrimento">
+                <ul class="events-strip__list">
+                    <li>
+                        <a class="event-card" href="https://www.ces.tech/" target="_blank" rel="noopener" data-until="2027-01-09">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/ces.svg" alt="CES" loading="lazy" width="131" height="32" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">CES 2027</span>
+                            <span class="event-card__where">Las Vegas · 6-9 gennaio 2027</span>
+                            <span class="event-card__role">Eureka Park · Padiglione Italia (ITA)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://exporivaschuh.it/en/innovation-village-what" target="_blank" rel="noopener" data-until="2027-01-19">
+                            <span class="event-card__logo">
+                                <span class="event-card__wordmark">Expo Riva Schuh &amp; Gardabags</span>
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">Expo Riva Schuh &amp; Gardabags 2027</span>
+                            <span class="event-card__where">Riva del Garda · 16-19 gennaio 2027</span>
+                            <span class="event-card__role">Selezionati per l'Innovation Village Retail</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://www.worldaicannes.com/" target="_blank" rel="noopener" data-until="2027-02-11">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">World AI Cannes Festival 2027</span>
+                            <span class="event-card__where">Cannes · 10-11 febbraio 2027</span>
+                            <span class="event-card__role">Candidati al Padiglione Italia ICE</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener" data-until="2027-03-04">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">MWC Barcellona 2027</span>
+                            <span class="event-card__where">Barcellona · 1-4 marzo 2027</span>
+                            <span class="event-card__role">Candidati al Padiglione Italia ICE</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/312" target="_blank" rel="noopener" data-until="2026-11-23">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">Business Forum Italia-Azerbaigian</span>
+                            <span class="event-card__where">Baku · 23 novembre 2026</span>
+                            <span class="event-card__role">Incontri B2B con ICE-Agenzia</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://websummit.com/" target="_blank" rel="noopener" data-until="2026-11-12">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/web-summit.svg" alt="Web Summit" loading="lazy" width="156" height="77" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">Web Summit 2026</span>
+                            <span class="event-card__where">Lisbona · 9-12 novembre 2026</span>
+                            <span class="event-card__role">Partecipiamo</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/270" target="_blank" rel="noopener" data-until="2026-10-29">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">Italy-Canada Business Forum 2026</span>
+                            <span class="event-card__where">Toronto · 29 ottobre 2026</span>
+                            <span class="event-card__role">Partecipiamo con ICE-Agenzia</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://www.aetexpo.it/it/vicenza" target="_blank" rel="noopener" data-until="2026-10-29">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/aet-automation-testing.svg" alt="A&amp;T Automation &amp; Testing" loading="lazy" width="1103" height="218" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">A&amp;T Vicenza 2026</span>
+                            <span class="event-card__where">Fiera di Vicenza · 27-29 ottobre 2026</span>
+                            <span class="event-card__role">Stand Next 23 · intervento il 28 ottobre</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="event-card" href="https://www.aifestival.it/" target="_blank" rel="noopener" data-until="2026-01-22">
+                            <span class="event-card__logo">
+                                <img src="img/eventi/fiere/ai-festival.png" alt="AI Festival" loading="lazy" width="720" height="243" decoding="async">
+                                <span class="event-card__status">Prossimo</span>
+                            </span>
+                            <span class="event-card__name">AI Festival 2026</span>
+                            <span class="event-card__where">Università Bocconi, Milano · 21-22 gennaio 2026</span>
+                            <span class="event-card__role">Speaker: Gregor Maric</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
             <script>
                 (function () {
                     var today = new Date().toISOString().slice(0, 10);
@@ -1063,6 +1070,7 @@
     <div id="footer-placeholder"></div>
 
     <script src="/deferred-video.js?v=20261009" defer></script>
+    <script src="marquee.js?v=20261201" defer></script>
     <script src="script.js?v=2026103001"></script>
     <script src="includes/includes.js?v=2026102902"></script>
     <script src="conversion-tracking.js?v=2026110601"></script>
