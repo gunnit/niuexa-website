@@ -218,8 +218,8 @@ test('initialization waits for the DOM and does not bind the same video twice', 
   assert.equal(page.video.plays, 1);
 });
 
-test('the six real page videos keep a no-JavaScript poster and cannot preload media from HTML', () => {
-  const files = ['index.html', 'en/index.html', 'chi-siamo.html', 'en/about-us.html'];
+test('the four real page videos (the homepage has none since the December 2026 redesign) keep a no-JavaScript poster and cannot preload media from HTML', () => {
+  const files = ['en/index.html', 'chi-siamo.html', 'en/about-us.html'];
   const parse = `
 import json,sys
 from html.parser import HTMLParser
@@ -241,7 +241,7 @@ for path in sys.argv[1:]:
 print(json.dumps(out))
 `;
   const pages = JSON.parse(execFileSync('python3', ['-c', parse, ...files.map(file => fileURLToPath(new URL('../' + file, import.meta.url)))], { encoding: 'utf8' }));
-  assert.deepEqual(pages.map(page => page.videos.length), [2, 2, 1, 1]);
+  assert.deepEqual(pages.map(page => page.videos.length), [2, 1, 1]);
   pages.forEach((page, i) => {
     assert.equal(page.scripts.length, 1, files[i]);
     assert.ok('defer' in page.scripts[0]);
