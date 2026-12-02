@@ -3,6 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+  <!-- Google Tag Manager -->
+  <script data-consent-guard>(function (w) {var held = [];var granted = false;var hosts = /(^|\.)(hs-scripts\.com|hs-analytics\.net|hs-banner\.com|hscollectedforms\.net|hsforms\.(com|net)|hubspot\.com|apollo\.io|aplo-evnt\.com)$/i;var proto = w.Node && w.Node.prototype;if (!proto) return;var append = proto.appendChild;var insert = proto.insertBefore;try {var saved = JSON.parse(w.localStorage.getItem('niuexa_cookie_consent'));granted = !!(saved && saved.marketing === true);} catch (e) { /* no saved choice */ }function hold(node) {if (granted || !node || node.nodeName !== 'SCRIPT' || !node.src) return false;try { return hosts.test(new URL(node.src, w.location.href).hostname); } catch (e) { return false; }}proto.appendChild = function (node) {if (hold(node)) { held.push([this, node, null]); return node; }return append.call(this, node);};proto.insertBefore = function (node, ref) {if (hold(node)) { held.push([this, node, ref]); return node; }return insert.call(this, node, ref);};w.addEventListener('niuexa:consent', function (event) {if (!event.detail || event.detail.marketing !== true) return;granted = true;held.splice(0).forEach(function (item) {if (item[2] && item[2].parentNode === item[0]) insert.call(item[0], item[1], item[2]);else append.call(item[0], item[1]);});});})(window);</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
+  <!-- End Google Tag Manager -->
   <meta name="description" content="Prova un report settimanale con Microsoft Copilot, verifica i dati e scopri quando usare una skill o un agente. Corso in italiano con 38 slide.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -62,72 +83,84 @@
           "@type": "Clip",
           "name": "Copilot e i processi di lavoro",
           "startOffset": 0,
+          "endOffset": 130,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=0#video"
         },
         {
           "@type": "Clip",
           "name": "Domande semplici e lavori in più passaggi",
           "startOffset": 130,
+          "endOffset": 232,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=130#video"
         },
         {
           "@type": "Clip",
           "name": "Account, app e Power Platform",
           "startOffset": 232,
+          "endOffset": 301,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=232#video"
         },
         {
           "@type": "Clip",
           "name": "Preparare una riunione con un prompt",
           "startOffset": 301,
+          "endOffset": 481,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=301#video"
         },
         {
           "@type": "Clip",
           "name": "Istruzioni personalizzate e memoria",
           "startOffset": 481,
+          "endOffset": 723,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=481#video"
         },
         {
           "@type": "Clip",
           "name": "Blocchi appunti, fonti e allegati",
           "startOffset": 723,
+          "endOffset": 869,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=723#video"
         },
         {
           "@type": "Clip",
           "name": "Riscrivere un prompt e verificarne l’output",
           "startOffset": 869,
+          "endOffset": 1012,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=869#video"
         },
         {
           "@type": "Clip",
           "name": "Quanto contesto serve alla chat",
           "startOffset": 1012,
+          "endOffset": 1151,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=1012#video"
         },
         {
           "@type": "Clip",
           "name": "Creare procedure riutilizzabili con le skill",
           "startOffset": 1151,
+          "endOffset": 1367,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=1151#video"
         },
         {
           "@type": "Clip",
           "name": "Un agente, un mestiere",
           "startOffset": 1367,
+          "endOffset": 1607,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=1367#video"
         },
         {
           "@type": "Clip",
           "name": "Cowork, connettori e automazioni",
           "startOffset": 1607,
+          "endOffset": 1959,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=1607#video"
         },
         {
           "@type": "Clip",
           "name": "Dettare una richiesta più precisa",
           "startOffset": 1959,
+          "endOffset": 2017,
           "url": "https://niuexa.ai/corso-copilot-in-pratica.html?t=1959#video"
         }
       ],
@@ -139,11 +172,14 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9S42S4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast">
     <div class="mast-inner wrap">
       <a class="brand" href="/corsi-ai-in-pratica.html" aria-label="NIUEXA, catalogo dei corsi"><img src="/assets/corsi-in-pratica/niuexa.webp" alt="" width="34" height="34">NIUEXA</a>
-      <nav aria-label="Navigazione principale"><a href="/corsi-ai-in-pratica.html#corsi">Corsi</a><a href="/training.html">Formazione NIUEXA</a></nav>
+      <nav aria-label="Navigazione principale"><a href="/corsi-ai-in-pratica.html#corsi">Corsi</a><a href="/training.html">Formazione NIUEXA</a><a href="/">Niuexa.ai</a></nav>
     </div>
   </header>
   <main id="contenuto" tabindex="-1">
@@ -247,5 +283,6 @@
   <footer class="footer">
     <div class="footer-inner wrap"><p>NIUEXA · Formazione AI</p><a href="/corsi-ai-in-pratica.html#corsi">Tutti i corsi <span aria-hidden="true">→</span></a></div>
   </footer>
+  <script src="/cookie-banner.js?v=2026102701"></script>
 </body>
 </html>
