@@ -494,5 +494,12 @@
   <url>
     <loc>https://niuexa.ai/corso-chatgpt-in-pratica.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/chatgpt-video.jpg</video:thumbnail_loc>
+      <video:title>ChatGPT in pratica | Dal prompt per un webinar ai Progetti, Work e Codex</video:title>
+      <video:description>Scrivi un prompt per un webinar, confronta le risposte a una stessa domanda e prova un esercizio in sei minuti. Corso ChatGPT in italiano con Gregor Maric.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/ZPL596gsOxM</video:player_loc>
+      <video:publication_date>2026-12-03T08:41:31-08:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>
