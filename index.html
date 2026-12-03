@@ -84,15 +84,13 @@
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="home.css?v=2026102902">
-    <link rel="stylesheet" href="event-cards.css?v=20261201" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="event-cards.css?v=20261201"></noscript>
-    
+    <link rel="stylesheet" href="home-v2.css?v=2026120201">
+    <link rel="preload" as="image" href="/img/home/hero-1920.webp" imagesrcset="/img/home/hero-960.webp 960w, /img/home/hero-1920.webp 1920w" imagesizes="100vw">
+
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
     [
@@ -374,544 +372,267 @@
 
     <meta name="msvalidate.01" content="CDC518F62EDD051FE1738DD26855F058">
 </head>
-<body class="home-page">
+<body class="home-page home-v2">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9S42S4"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    
-    <!-- Skip Navigation for Accessibility -->
-    
-    <!-- Navigation Placeholder -->
-    <div id="nav-placeholder"></div>
 
-    <main id="main-content">
-    <div class="ai-summary" role="region" aria-label="Page summary">
+<a class="skip" href="#main-content">Vai al contenuto</a>
+
+<header class="nav" id="nav">
+<div class="w">
+<a class="brand" href="/" aria-label="NIUEXA, home"><img src="/img/pictogram-blue.webp" width="34" height="34" alt="">NIUEXA</a>
+<ul class="menu" id="menu">
+<li><a href="/" aria-current="page">Home</a></li>
+<li><a href="/chi-siamo.html">Chi siamo</a></li>
+<li><button type="button" aria-expanded="false" aria-controls="dd1">Soluzioni <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<ul class="drop" id="dd1" hidden>
+<li><a href="/consulting.html">Consulenza AI<span>Analisi del processo, roadmap e realizzazione</span></a></li>
+<li><a href="/training.html">Formazione AI<span>Percorsi pratici per team e responsabili</span></a></li>
+<li><a href="/products.html">Prodotti AI<span>Agenti per marketing, vendite e assistenza</span></a></li>
+</ul></li>
+<li><button type="button" aria-expanded="false" aria-controls="dd2">Risorse <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<ul class="drop" id="dd2" hidden>
+<li><a href="/research.html">Guide e articoli<span>Come partire con l'AI in azienda</span></a></li>
+<li><a href="/ai-metric-contract.html">AI Metric Contract<span>Le metriche del progetto, per iscritto</span></a></li>
+<li><a href="/ai-outcome-budget.html">AI Outcome Budget<span>Ragionare sul budget prima del fornitore</span></a></li>
+<li><a href="/roi-calculator.html">Calcolatore ROI<span>Quanto vale automatizzare un processo</span></a></li>
+<li><a href="/eventi-ai-aziende/">Eventi<span>Gli incontri NIUEXA a Milano</span></a></li>
+</ul></li>
+<li><a href="/contatti.html">Contatti</a></li>
+<li><a class="aeo" href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a></li>
+<li><a class="lang" href="/en/" hreflang="en" lang="en">EN</a></li>
+</ul>
+<a class="pill dark cta" href="#contact">Prenota la call gratuita</a>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Apri il menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<div class="mpanel" id="mpanel" hidden role="dialog" aria-modal="true" aria-label="Menu">
+<div class="top"><a class="brand" href="/"><img src="/img/pictogram-blue.webp" loading="lazy" decoding="async" alt="">NIUEXA</a><button class="x" id="mclose" type="button" aria-label="Chiudi il menu">×</button></div>
+<a href="/">Home</a>
+<a href="/chi-siamo.html">Chi siamo</a>
+<h4>Soluzioni</h4>
+<a href="/consulting.html">Consulenza AI</a>
+<a href="/training.html">Formazione AI</a>
+<a href="/products.html">Prodotti AI</a>
+<h4>Risorse</h4>
+<a href="/research.html">Guide e articoli</a>
+<a href="/ai-metric-contract.html">AI Metric Contract</a>
+<a href="/ai-outcome-budget.html">AI Outcome Budget</a>
+<a href="/roi-calculator.html">Calcolatore ROI</a>
+<a href="/eventi-ai-aziende/">Eventi</a>
+<h4>Altro</h4>
+<a href="/contatti.html">Contatti</a>
+<a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a>
+<a href="/en/" hreflang="en" lang="en">English</a>
+<a class="pill dark" href="#contact" id="mcta">Prenota la call gratuita</a>
+</div>
+
+<main id="main-content">
+<div class="ai-summary" role="region" aria-label="Page summary">
         <p>Niuexa (NIUEXA S.R.L.) è una società di consulenza AI con sedi a Torino e Milano, nata come progetto nel 2024 e costituita come S.r.l. nel 2026. Lavora su tre fronti: automazione dei processi con agenti AI costruiti sui sistemi che l'azienda usa già, visibilità sugli assistenti AI (AEO/GEO) e formazione pratica.</p>
         <p>Il metodo: prima si misura il processo com'è, poi lo si automatizza, si rimisura e si decide insieme se estendere, correggere o fermarsi. Le eccezioni passano a una persona: l'agente propone, la persona decide.</p>
         <p>Niuexa non pubblica prezzi e non garantisce percentuali di risparmio: il costo di un progetto è definito in un preventivo scritto dopo l'analisi. La prima chiamata di 30 minuti è gratuita.</p>
     </div>
 
-    <!-- Hero Section -->
-    <header id="home" class="hero">
-        <div class="hero-background">
-            <div class="hero-particles"></div>
-            <div class="hero-gradient"></div>
-        </div>
-        <div class="hero-container">
-            <div class="hero-content">
-                <p class="hero-badge">Formazione &middot; Consulenza &middot; Agenti AI</p>
-                <h1 class="hero-title">Realizziamo soluzioni AI per aumentare <span class="highlight">l'efficienza della tua azienda</span></h1>
-                <p class="hero-subtitle">Offriamo percorsi di formazione, automazione dei processi e agenti AI che si adattano all'infrastruttura aziendale.</p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary">
-                        Contattaci
-                    </a>
-                    <a href="https://aeo.niuexa.ai/?lang=it" class="btn btn-secondary" target="_blank" rel="noopener">
-                        Verifica l'AEO/GEO del tuo sito
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
+<section class="hero" aria-labelledby="h1">
+<img src="/img/home/hero-1920.webp" srcset="/img/home/hero-960.webp 960w, /img/home/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" decoding="async" alt="Un incontro NIUEXA a Milano: una persona presenta, una quindicina di partecipanti ascoltano attorno ai tavoli.">
+<div class="w">
+<h1 id="h1" class="rise">Portiamo l'AI dentro i processi della tua azienda.</h1>
+<p class="sub rise">Consulenza, formazione e prodotti AI per le PMI italiane. Partiamo da un processo, misuriamo quanto tempo costa oggi e lo automatizziamo sui sistemi che usi già.</p>
+<div class="acts rise">
+<a class="pill light" href="#contact">Prenota una call gratuita di 30 minuti</a>
+<a class="pill glass" href="#servizi">Vedi cosa facciamo</a>
+</div>
+<p class="note rise">Ti rispondiamo entro 24 ore lavorative. Sedi a Milano e Torino.</p>
+</div>
+<span class="cap">Un incontro NIUEXA a Milano</span>
+</section>
 
-    <!-- Chi Siamo Section -->
-    <section id="chi-siamo" class="company-section">
-        <div class="container">
-            <div class="company-content">
-                <div class="company-text">
-                    <h2 class="section-title">Chi Siamo</h2>
-                    <p class="company-description">
-                        Niuexa S.r.l. lavora con le PMI italiane su un processo alla volta. Prima misuriamo come funziona oggi: volumi, tempi, eccezioni, chi decide. Poi costruiamo l'automazione sui sistemi che l'azienda usa già, rimisuriamo e decidiamo insieme se estendere, correggere o fermarci.
-                    </p>
-                    <p class="company-description">
-                        Nata come progetto nel 2024 e costituita come S.r.l. nel 2026, Niuexa è guidata da Gregor Maric, CEO, che si occupa di automazione dei processi dal 2012, e da Roberto Botto, che guida Libera Brand Building Group. Niuexa è controllata da Libera, attiva da oltre 20 anni nella comunicazione digitale, e fa parte di AUSED, l'associazione dei CIO italiani. Da ottobre 2026 aderisce anche ad Assolombarda.
-                    </p>
-                    <a href="chi-siamo.html" class="company-link">Il metodo e le persone <span aria-hidden="true">→</span></a>
-                </div>
-                <div class="company-visual">
-                    <div class="team-image">
-                        <video data-deferred-video preload="none" poster="/img/founder-maric-480.webp" width="1664" height="1248" playsinline muted loop aria-hidden="true" class="team-photo">
-                            <source data-src="img/gregor_speach_webm.webm" type="video/webm">
-                        </video>
-                        <div class="ceo-banner">
-                            <span class="ceo-text">Gregor Maric CEO Niuexa</span>
-                        </div>
-                        <div class="ai-video-banner">
-                            <span class="ai-badge">AI</span>
-                            <span class="ai-text">Video generato con AI (Image-to-Video)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="logos" id="clienti" aria-labelledby="cl-h">
+<div class="w">
+<div class="head"><h2 id="cl-h" style="font:inherit;letter-spacing:0">Alcune aziende con cui abbiamo lavorato</h2><button type="button" id="pause" aria-pressed="false">Metti in pausa</button></div>
+<div class="marquee" id="marquee"><div class="track" id="track"><ul><li><img src="/img/clienti/gyala.webp" alt="Gyala" loading="lazy" decoding="async"></li><li><img src="/img/clienti/irca.svg" alt="IRCA Group" loading="lazy" decoding="async" class="sq"></li><li><img src="/img/clienti/arredo3.svg" alt="Arredo3" loading="lazy" decoding="async" class="sq"></li><li><img src="/img/clienti/barbieri-rubber-light.webp" alt="Barbieri Rubber" loading="lazy" decoding="async"></li><li><img src="/img/clienti/maxlube.webp" alt="Maxlube" loading="lazy" decoding="async"></li><li><img src="/img/clienti/framont.webp" alt="Framont &amp; Partners Management" loading="lazy" decoding="async"></li><li><img src="/img/clienti/galdabini.svg" alt="Galdabini" loading="lazy" decoding="async"></li><li><img src="/img/clienti/dialcos.webp" alt="Dialcos" loading="lazy" decoding="async"></li><li><img src="/img/clienti/n2o-light.webp" alt="N2O Sicurezza" loading="lazy" decoding="async"></li><li><img src="/img/clienti/segnifica.svg" alt="Segnifica" loading="lazy" decoding="async"></li><li><img src="/img/clienti/inthezon-light.svg" alt="Inthezon" loading="lazy" decoding="async"></li><li><img src="/img/clienti/anastasia.webp" alt="Amministrazioni Anastasia" loading="lazy" decoding="async"></li><li><img src="/img/clienti/aidopters-light.webp" alt="Aidopters" loading="lazy" decoding="async"></li></ul></div></div>
+</div>
+</section>
 
-    <!-- Services Overview -->
-    <section id="services" class="services-overview">
-        <div class="container">
-            <h2 class="section-title">I Nostri Servizi</h2>
-            <div class="services-grid">
-                <a href="consulting.html" class="service-card" data-service="consulting">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                    </div>
-                    <h3>Consulenza AI</h3>
-                    <p>Mappiamo e misuriamo il processo com'è, scegliamo i casi d'uso per priorità e fattibilità e definiamo una roadmap che parte dai sistemi già in uso.</p>
-                    <span class="service-link">Dettagli del servizio <span aria-hidden="true">→</span></span>
-                </a>
-                <a href="training.html" class="service-card" data-service="training">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                    </div>
-                    <h3>Formazione AI</h3>
-                    <p>Percorsi pratici per team e responsabili, in presenza o online, con esempi presi dal loro lavoro e metodi che restano all'azienda dopo il corso.</p>
-                    <span class="service-link">Dettagli del servizio <span aria-hidden="true">→</span></span>
-                </a>
-                <a href="products.html" class="service-card" data-service="product">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                    </div>
-                    <h3>Prodotti AI</h3>
-                    <p>Agenti AI per marketing, vendite e assistenza clienti, collegati a CRM e gestionali via API. Sui passaggi critici l'agente propone e la persona decide.</p>
-                    <span class="service-link">Dettagli del servizio <span aria-hidden="true">→</span></span>
-                </a>
-            </div>
-        </div>
-    </section>
+<section class="sec about" id="chi-siamo" aria-labelledby="ab-h">
+<div class="w">
+<p class="label">Chi siamo</p>
+<h2 id="ab-h" class="lead rise">Lavoriamo con le PMI su un processo alla volta. Lo misuriamo, lo automatizziamo, poi lo rimisuriamo insieme a te.</h2>
+<ul class="proof">
+<li class="rise"><b>Dal 2012</b><span>Gregor Maric, CEO, si occupa di automazione dei processi</span></li>
+<li class="rise"><b>Milano e Torino</b><span>Due sedi, e lavoriamo anche da remoto</span></li>
+<li class="rise"><b>Oltre 20 anni</b><span>di Libera Brand Building Group, il gruppo che controlla NIUEXA</span></li>
+<li class="rise"><b>Startup innovativa</b><span>NIUEXA S.R.L., iscritta alla sezione speciale dal 4 settembre 2026</span></li>
+</ul>
+<div class="people rise">
+<img src="/img/founder-maric-480.webp" loading="lazy" decoding="async" alt="Gregor Maric, CEO di NIUEXA">
+<div>
+<q>Prima di parlare di AI guardiamo il lavoro com'è oggi. A volte la risposta è che l'AI non serve, e in quel caso lo diciamo.</q>
+<p class="who">Gregor Maric, CEO e co-fondatore. Con lui Roberto Botto, co-fondatore e presidente.</p>
+<a class="more" href="/chi-siamo.html">Conosci il team e la nostra storia →</a>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Clienti -->
-    <section class="partners-section" aria-labelledby="clienti-title">
-        <div class="container">
-            <h2 class="section-title" id="clienti-title">Alcuni dei nostri clienti</h2>
-            <div class="partners-grid">
-                <figure class="partner-logo">
-                    <img src="img/clienti/gyala.webp" alt="Gyala, cliente Niuexa" loading="lazy" width="432" height="96" decoding="async">
-                    <figcaption>Gyala</figcaption>
-                </figure>
-                <figure class="partner-logo">
-                    <img src="img/clienti/irca.svg" alt="IRCA Group, cliente Niuexa" loading="lazy" width="276" height="283" decoding="async">
-                    <figcaption>IRCA Group</figcaption>
-                </figure>
-                <figure class="partner-logo">
-                    <img src="img/clienti/arredo3.svg" alt="Arredo3, cliente Niuexa" loading="lazy" width="169" height="129" decoding="async">
-                    <figcaption>Arredo3</figcaption>
-                </figure>
-                <figure class="partner-logo">
-                    <img src="img/clienti/framont.webp" alt="Framont &amp; Partners Management, cliente Niuexa" loading="lazy" width="440" height="91" decoding="async">
-                    <figcaption>Framont &amp; Partners Management</figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
+<section class="sec svc" id="servizi" aria-labelledby="sv-h">
+<div class="w">
+<div class="head"><div><p class="label">Cosa facciamo</p><h2 id="sv-h">Tre modi di lavorare con noi</h2></div><a class="more" href="/contatti.html">Non sai da dove partire? Scrivici →</a></div>
+<div class="rows">
+<article class="row rise">
+<div class="ph"><img src="/img/home/ufficio-1200.webp" loading="lazy" decoding="async" alt="Persone al lavoro in un ufficio a Milano"></div>
+<div class="txt"><div><h3>Consulenza AI</h3><p>Mappiamo il processo com'è, scegliamo da dove partire e costruiamo l'automazione sui sistemi già in uso.</p></div>
+<ul><li>Analisi del processo e misura di partenza</li><li>Roadmap con priorità e costi</li><li>Agenti AI, automazioni, integrazioni con CRM e gestionale</li></ul>
+<a class="more" href="/consulting.html">Scopri la consulenza →</a></div>
+</article>
+<article class="row rise">
+<div class="ph"><img src="/img/home/formazione-800.webp" loading="lazy" decoding="async" alt="Una sessione di formazione NIUEXA: due relatrici davanti a uno schermo, partecipanti ai tavoli"></div>
+<div class="txt"><div><h3>Formazione AI</h3><p>Percorsi pratici per team e responsabili, in presenza o online, con esempi presi dal loro lavoro quotidiano.</p></div>
+<ul><li>Workshop su misura per reparto</li><li>Programmi di adozione dopo il corso</li><li>Corsi a catalogo</li></ul>
+<a class="more" href="/training.html">Scopri la formazione →</a></div>
+</article>
+<article class="row rise">
+<div class="ph prod"><span class="chip">Prodotti NIUEXA</span><b>AEO Analyzer</b><p>Verifica se ChatGPT, Perplexity e gli altri assistenti AI trovano e citano la tua azienda.</p><a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Apri la piattaforma ↗</a></div>
+<div class="txt"><div><h3>Prodotti AI</h3><p>Agenti AI per marketing, vendite e assistenza clienti, collegati al CRM e al gestionale. Sui passaggi importanti l'agente propone e la persona decide.</p></div>
+<ul><li>Agente Marketing, Vendite, Vocale</li><li>AEO Analyzer per la visibilità sugli assistenti AI</li><li>DVR automatico: il Documento di Valutazione dei Rischi preparato dai dati aziendali e dalle schede di sicurezza</li><li>Libera Bot</li><li>ChatAziendale e Keel</li></ul>
+<a class="more" href="/products.html">Scopri i prodotti →</a></div>
+</article>
+</div>
+</div>
+</section>
 
-    <!-- Partners Section -->
-    <section class="partners-section">
-        <div class="container">
-            <h2 class="section-title">I Nostri Partner</h2>
-            <div class="partners-grid">
-                <figure class="partner-logo">
-                    <img src="img/logo_footer_libera.webp" alt="Libera Group - Partner strategico" loading="lazy" width="160" height="80" / decoding="async">
-                    <figcaption>Libera Group</figcaption>
-                </figure>
-                <figure class="partner-logo">
-                    <img src="img/logo_footer_bebit.webp" alt="Bebit - Partner tecnologico" loading="lazy" width="160" height="80" / decoding="async">
-                    <figcaption>Bebit</figcaption>
-                </figure>
-                <figure class="partner-logo">
-                    <img src="img/Automa.png" alt="Automa - Partner" loading="lazy" width="160" height="80" / decoding="async">
-                    <figcaption>Automa</figcaption>
-                </figure>
-                <figure class="partner-logo">
-                    <img src="img/aused-logo.png" alt="AUSED - Associazione Utenti Sistemi Evoluti Digitali, partner community CIO" loading="lazy" width="160" height="80" / decoding="async">
-                    <figcaption>AUSED</figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
+<section class="sec method" id="metodo" aria-labelledby="me-h">
+<div class="w grid">
+<div><p class="label">Come lavoriamo</p><h2 id="me-h">Quattro passi, ognuno con un risultato che puoi controllare</h2><p class="intro">Non promettiamo percentuali di risparmio prima di iniziare. Le misuriamo sul tuo processo.</p></div>
+<ol class="steps">
+<li class="rise"><div><h3>Misuriamo il processo com'è</h3><p>Quante pratiche, quanto tempo, quanti errori ed eccezioni. Questa è la base per giudicare il risultato.</p></div></li>
+<li class="rise"><div><h3>Progettiamo sui sistemi che usi già</h3><p>Niente cambi di gestionale. Decidiamo insieme dove serve il controllo di una persona.</p></div></li>
+<li class="rise"><div><h3>Realizziamo e verifichiamo</h3><p>Costruiamo la soluzione e la proviamo con chi la userà ogni giorno, prima di metterla in produzione.</p></div></li>
+<li class="rise"><div><h3>Rimisuriamo e decidiamo</h3><p>Confrontiamo prima e dopo con gli stessi criteri. Poi scegli tu: estendere, correggere o fermarsi.</p></div></li>
+</ol>
+</div>
+</section>
 
-    <!-- Iniziative europee -->
-    <section class="partners-section events-strip" aria-labelledby="ue-title">
-        <div class="container">
-            <h2 class="section-title" id="ue-title">Iniziative europee</h2>
-            <p class="events-strip__intro">Le community e le consultazioni europee sull'AI a cui Niuexa partecipa. <a href="riconoscimenti.html">Tutte le partecipazioni</a>.</p>
-            <div class="initiatives-marquee" data-marquee data-pause-label="Metti in pausa" data-resume-label="Riprendi lo scorrimento">
-                <ul class="events-strip__list">
-                    <li>
-                        <a class="event-card" href="https://futurium.ec.europa.eu/en/apply-ai-alliance" target="_blank" rel="noopener">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/apply-ai-alliance.png" alt="Apply AI Alliance" loading="lazy" width="160" height="160" decoding="async">
-                            </span>
-                            <span class="event-card__name">Apply AI Alliance</span>
-                            <span class="event-card__where">Commissione europea · Futurium</span>
-                            <span class="event-card__role">Membri da ottobre 2026</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://digital-strategy.ec.europa.eu/en/policies/ai-pact" target="_blank" rel="noopener">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/commissione-europea-it.svg" alt="Commissione europea" loading="lazy" width="291" height="73" decoding="async">
-                            </span>
-                            <span class="event-card__name">AI Pact</span>
-                            <span class="event-card__where">Ufficio europeo per l'IA · Commissione europea</span>
-                            <span class="event-card__role">Nella community AI Pact (Pillar I) da ottobre 2026</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://education.ec.europa.eu/focus-topics/digital-education/action-plan/european-digital-education-hub" target="_blank" rel="noopener">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/commissione-europea-it.svg" alt="Commissione europea" loading="lazy" width="291" height="73" decoding="async">
-                            </span>
-                            <span class="event-card__name">European Digital Education Hub</span>
-                            <span class="event-card__where">Commissione europea · Erasmus+</span>
-                            <span class="event-card__role">Membri da ottobre 2026</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.digitalsme.eu/groups/focus-group-artificial-intelligence/" target="_blank" rel="noopener">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/european-digital-sme-alliance.svg" alt="European DIGITAL SME Alliance" loading="lazy" width="951" height="475" decoding="async">
-                            </span>
-                            <span class="event-card__name">European DIGITAL SME Alliance</span>
-                            <span class="event-card__where">Focus Group Artificial Intelligence</span>
-                            <span class="event-card__role">Membri del focus group da ottobre 2026</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://digital-skills-jobs.europa.eu/en/community/organisations/niuexa" target="_blank" rel="noopener">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/digital-skills-jobs-platform.png" alt="Digital Skills and Jobs Platform" loading="lazy" width="600" height="211" decoding="async">
-                            </span>
-                            <span class="event-card__name">Digital Skills and Jobs Platform</span>
-                            <span class="event-card__where">Commissione europea</span>
-                            <span class="event-card__role">Organizzazione registrata, profilo pubblicato a ottobre 2026</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://codeweek.eu/view/1522563/dalla-risposta-ai-allazione-costruisci-un-flusso-che-puoi-controllare" target="_blank" rel="noopener" data-until="2026-10-22">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/eu-code-week.svg" alt="EU Code Week" loading="lazy" width="329" height="78" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">EU Code Week 2026</span>
-                            <span class="event-card__where">Attività ufficiale · online · 22 ottobre 2026, ore 17:00</span>
-                            <span class="event-card__role">Workshop gratuito in italiano: dalla risposta AI all'azione</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.edpb.europa.eu/public-consultations/guidelines-032026-on-web-scraping-in-the-context-of-generative-ai_en" target="_blank" rel="noopener">
-                            <span class="event-card__logo">
-                                <img src="img/iniziative-ue/edpb.svg" alt="EDPB" loading="lazy" width="120" height="71" decoding="async">
-                            </span>
-                            <span class="event-card__name">Consultazione pubblica EDPB</span>
-                            <span class="event-card__where">Comitato europeo per la protezione dei dati</span>
-                            <span class="event-card__role">Contributo alle Linee guida 03/2026 su web scraping e AI generativa</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<section class="sec events" id="eventi" aria-labelledby="ev-h">
+<div class="w">
+<div class="gal">
+<figure><img src="/img/home/ev-sala-800.webp" loading="lazy" decoding="async" alt="Incontro serale NIUEXA nella sala con travi in legno"></figure>
+<figure><img src="/img/home/ev-pubblico-600.webp" loading="lazy" decoding="async" alt="Pubblico di un incontro NIUEXA, visto da dietro i calici"></figure>
+<figure><img src="/img/home/ev-relatore-1200.webp" loading="lazy" decoding="async" alt="Un relatore NIUEXA presenta davanti a una platea seduta"></figure>
+<figure><img src="/img/home/ev-serata-600.webp" loading="lazy" decoding="async" alt="Partecipanti a un incontro NIUEXA"></figure>
+</div>
+<div class="ev">
+<div><p class="label" style="color:var(--sig)">Eventi</p><h2 id="ev-h">Gli incontri NIUEXA a Milano</h2></div>
+<div><p>Serate sull'AI in azienda nell'Ufficio Libera, <span class="when">Via Rutilia 10/8, alle 17:30</span>. Si parla di processi veri, con tempo per le domande.</p>
+<a class="pill light" href="/eventi-ai-aziende/">Vedi le prossime date</a></div>
+</div>
+<div class="fairs">
+<b>Fiere e conferenze</b>
+<ul><li>AI Festival 2026</li><li>A&amp;T Vicenza 2026</li><li>Italy-Canada Business Forum 2026</li><li>Web Summit 2026</li><li>CES 2027</li><li><a href="/riconoscimenti.html" style="color:var(--sig)">Tutte le partecipazioni →</a></li></ul>
+</div>
+<div class="fairs">
+<b>Partner e iniziative europee</b>
+<div class="plogos">
+<img src="/img/logo_footer_libera.webp" loading="lazy" decoding="async" alt="Libera Brand Building Group" class="tall">
+<img src="/img/logo_footer_bebit.webp" loading="lazy" decoding="async" alt="Bebit" class="tall">
+<img src="/img/Automa.png" loading="lazy" decoding="async" alt="Automa">
+<img src="/img/aused-logo.png" loading="lazy" decoding="async" alt="AUSED">
+<img src="/img/iniziative-ue/apply-ai-alliance.png" loading="lazy" decoding="async" alt="Apply AI Alliance" class="raw">
+<img src="/img/iniziative-ue/commissione-europea-it.svg" loading="lazy" decoding="async" alt="Commissione europea">
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Courses Section -->
-    <section class="courses-section">
-        <div class="container">
-            <div class="courses-header">
-                <h2 class="section-title">Guide gratuite per iniziare</h2>
-                <p class="courses-intro">Tre guide pratiche, senza registrazione, che si leggono in meno di mezz'ora.</p>
-            </div>
-            
-        
+<section class="sec guides" id="risorse" aria-labelledby="gu-h">
+<div class="w">
+<div class="head"><div><p class="label">Guide e strumenti gratuiti</p><h2 id="gu-h">Per prepararti prima di parlare con un fornitore</h2></div><a class="more" href="/research.html">Tutte le guide →</a></div>
+<ul class="links">
+<li><a href="/articolo-costi-automazione-guida.html"><span class="k">Guida</span><span class="t">Quanto costa automatizzare un processo con l'AI, e come leggere un preventivo</span><span class="go" aria-hidden="true">→</span></a></li>
+<li><a href="/articolo-processo-prima-ai-agent.html"><span class="k">Guida</span><span class="t">Prima il processo, poi l'agente AI: automatizzare senza sprecare budget</span><span class="go" aria-hidden="true">→</span></a></li>
+<li><a href="/ai-metric-contract.html"><span class="k">Modello da scaricare</span><span class="t">AI Metric Contract: le metriche del progetto messe per iscritto</span><span class="go" aria-hidden="true">→</span></a></li>
+<li><a href="/roi-calculator.html"><span class="k">Strumento</span><span class="t">Calcolatore ROI: quanto vale automatizzare un processo</span><span class="go" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+</section>
 
-            <div class="courses-grid">
-                <div class="course-card featured">
-                    <div class="course-badge">Da qui si parte</div>
-                    <div class="course-visual-header">
-                        <div class="course-gradient-bg automation"></div>
-                        <div class="course-icon-container">
-                            <div class="course-icon-bg">
-                                <span class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="course-content-wrapper">
-                        <h3>Automazione dei workflow con l'AI: i primi flussi</h3>
-                        <p class="course-description">Come scegliere il primo processo da automatizzare, costruire i flussi con Zapier e Make e verificare che funzionino.</p>
-                        <div class="course-highlights">
-                            <span class="highlight-tag">Zapier & Make</span>
-                            <span class="highlight-tag">Primo processo</span>
-                        </div>
-                        <div class="course-meta">
-                            <span class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>25 minuti</span>
-                            <span class="level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Business Focus</span>
-                        </div>
-                        <a href="/articolo-automazione-processi-manuali.html" class="course-btn course-btn-primary">Leggi la guida</a>
-                    </div>
-                </div>
-
-                <div class="course-card">
-                    <div class="course-visual-header">
-                        <div class="course-gradient-bg visual"></div>
-                        <div class="course-icon-container">
-                            <div class="course-icon-bg">
-                                <span class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="course-content-wrapper">
-                        <h3>Prima il processo, poi l'AI agent: automatizzare senza sprecare budget</h3>
-                        <p class="course-description">Come scegliere il processo giusto prima di investire in AI agent: mappa del workflow, dati, KPI, guardrail e controllo umano per automazioni misurabili.</p>
-                        <div class="course-highlights">
-                            <span class="highlight-tag">Mappa del processo</span>
-                            <span class="highlight-tag">KPI</span>
-                            <span class="highlight-tag">Guardrail</span>
-                        </div>
-                        <div class="course-meta">
-                            <span class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10 minuti</span>
-                            <span class="level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Per chi decide</span>
-                        </div>
-                        <a href="/articolo-processo-prima-ai-agent.html" class="course-btn">Leggi la guida</a>
-                    </div>
-                </div>
-
-                <div class="course-card">
-                    <div class="course-visual-header">
-                        <div class="course-gradient-bg video"></div>
-                        <div class="course-icon-container">
-                            <div class="course-icon-bg">
-                                <span class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="course-content-wrapper">
-                        <h3>Quanto costa automatizzare un processo con l'AI? Le voci di costo e come leggere un preventivo</h3>
-                        <p class="course-description">Le 10 voci di un preventivo per automatizzare un processo d'ufficio con l'AI e gli agenti, i costi ricorrenti e nascosti e come calcolare il rientro sui propri dati.</p>
-                        <div class="course-highlights">
-                            <span class="highlight-tag">Voci di costo</span>
-                            <span class="highlight-tag">Preventivo</span>
-                            <span class="highlight-tag">Rientro</span>
-                        </div>
-                        <div class="course-meta">
-                            <span class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>20 minuti</span>
-                            <span class="level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Per chi decide</span>
-                        </div>
-                        <a href="/articolo-costi-automazione-guida.html" class="course-btn">Leggi la guida</a>
-                    </div>
-                </div>
-            </div>
-
-           
-
-        </div>
-    </section>
-
-    <!-- Events Hero Section -->
-    <section class="events-hero-section">
-        <video data-deferred-video preload="none" poster="/img/landing/niuexa-session-milano-800.webp" width="1280" height="720" muted loop playsinline aria-hidden="true" class="events-background-video">
-            <source data-src="img/video_niexatemmeberspeaking.webm" type="video/webm">
-        </video>
-        <div class="ai-video-banner">
-            <span class="ai-badge">AI</span>
-            <span class="ai-text">Video generato con AI (Image-to-Video)</span>
-        </div>
-        <div class="events-video-overlay"></div>
-        
-        <div class="events-hero-container">
-            <div class="events-hero-content">
-                <h2 class="events-hero-title">Gli incontri <span class="highlight">NIUEXA</span> a Milano</h2>
-                <p class="events-hero-subtitle">Serate sull'AI in azienda nell'Ufficio Libera, Via Rutilia 10/8, alle 17:30. Si parla di processi veri, con tempo per le domande.</p>
-                <a href="eventi-ai-aziende/" class="btn btn-primary btn-large">Vedi le date</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fiere e conferenze -->
-    <section class="partners-section events-strip" aria-labelledby="fiere-title">
-        <div class="container">
-            <h2 class="section-title" id="fiere-title">Fiere e conferenze</h2>
-            <p class="events-strip__intro">Dove abbiamo presentato Niuexa e i prossimi appuntamenti dal vivo. <a href="riconoscimenti.html">Tutte le partecipazioni</a>.</p>
-            <div class="initiatives-marquee" data-marquee data-pause-label="Metti in pausa" data-resume-label="Riprendi lo scorrimento">
-                <ul class="events-strip__list">
-                    <li>
-                        <a class="event-card" href="https://www.ces.tech/" target="_blank" rel="noopener" data-until="2027-01-09">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/ces.svg" alt="CES" loading="lazy" width="131" height="32" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">CES 2027</span>
-                            <span class="event-card__where">Las Vegas · 6-9 gennaio 2027</span>
-                            <span class="event-card__role">Eureka Park · Padiglione Italia (ITA)</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://exporivaschuh.it/en/innovation-village-what" target="_blank" rel="noopener" data-until="2027-01-19">
-                            <span class="event-card__logo">
-                                <span class="event-card__wordmark">Expo Riva Schuh &amp; Gardabags</span>
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">Expo Riva Schuh &amp; Gardabags 2027</span>
-                            <span class="event-card__where">Riva del Garda · 16-19 gennaio 2027</span>
-                            <span class="event-card__role">Selezionati per l'Innovation Village Retail</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.worldaicannes.com/" target="_blank" rel="noopener" data-until="2027-02-11">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">World AI Cannes Festival 2027</span>
-                            <span class="event-card__where">Cannes · 10-11 febbraio 2027</span>
-                            <span class="event-card__role">Candidati al Padiglione Italia ICE</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener" data-until="2027-03-04">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">MWC Barcellona 2027</span>
-                            <span class="event-card__where">Barcellona · 1-4 marzo 2027</span>
-                            <span class="event-card__role">Candidati al Padiglione Italia ICE</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/312" target="_blank" rel="noopener" data-until="2026-11-23">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">Business Forum Italia-Azerbaigian</span>
-                            <span class="event-card__where">Baku · 23 novembre 2026</span>
-                            <span class="event-card__role">Incontri B2B con ICE-Agenzia</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://websummit.com/" target="_blank" rel="noopener" data-until="2026-11-12">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/web-summit.svg" alt="Web Summit" loading="lazy" width="156" height="77" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">Web Summit 2026</span>
-                            <span class="event-card__where">Lisbona · 9-12 novembre 2026</span>
-                            <span class="event-card__role">Partecipiamo</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/270" target="_blank" rel="noopener" data-until="2026-10-29">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">Italy-Canada Business Forum 2026</span>
-                            <span class="event-card__where">Toronto · 29 ottobre 2026</span>
-                            <span class="event-card__role">Partecipiamo con ICE-Agenzia</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.aetexpo.it/it/vicenza" target="_blank" rel="noopener" data-until="2026-10-29">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/aet-automation-testing.svg" alt="A&amp;T Automation &amp; Testing" loading="lazy" width="1103" height="218" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">A&amp;T Vicenza 2026</span>
-                            <span class="event-card__where">Fiera di Vicenza · 27-29 ottobre 2026</span>
-                            <span class="event-card__role">Stand Next 23 · intervento il 28 ottobre</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="event-card" href="https://www.aifestival.it/" target="_blank" rel="noopener" data-until="2026-01-22">
-                            <span class="event-card__logo">
-                                <img src="img/eventi/fiere/ai-festival.png" alt="AI Festival" loading="lazy" width="720" height="243" decoding="async">
-                                <span class="event-card__status">Prossimo</span>
-                            </span>
-                            <span class="event-card__name">AI Festival 2026</span>
-                            <span class="event-card__where">Università Bocconi, Milano · 21-22 gennaio 2026</span>
-                            <span class="event-card__role">Speaker: Gregor Maric</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <script>
-                (function () {
-                    var today = new Date().toISOString().slice(0, 10);
-                    document.querySelectorAll('.event-card[data-until]').forEach(function (card) {
-                        if (card.getAttribute('data-until') >= today) { card.classList.add('is-upcoming'); }
-                    });
-                })();
-            </script>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="faq-section">
-        <div class="container faq-container">
-            <h2 class="section-title">Domande Frequenti sull'AI per Aziende</h2>
-            <p class="author-attribution">A cura di <a href="gregor-maric.html">Gregor Maric</a>, CEO e Co-Fondatore di Niuexa, dal 2012 nell'automazione dei processi aziendali (<a href="https://www.linkedin.com/in/maricgregor/" target="_blank" rel="noopener">profilo LinkedIn</a>). Revisione a cura di Roberto Botto, Co-Fondatore. Ultimo aggiornamento: Ottobre 2026.</p>
-            <div class="faq-list">
+<section class="sec faq" id="faq" aria-labelledby="fq-h">
+<div class="w grid">
+<div><p class="label">Domande frequenti</p><h2 id="fq-h">Domande frequenti sull'AI per aziende</h2><p class="by">A cura di <a href="gregor-maric.html">Gregor Maric</a>, CEO e Co-Fondatore di Niuexa, dal 2012 nell'automazione dei processi aziendali (<a href="https://www.linkedin.com/in/maricgregor/" target="_blank" rel="noopener">profilo LinkedIn</a>). Revisione a cura di Roberto Botto, Co-Fondatore. Ultimo aggiornamento: Ottobre 2026.</p></div>
+<div class="faq-list">
                 <details class="faq-item" open>
-                    <summary><h3>Cos'è la consulenza AI di Niuexa?</h3></summary>
+                    <summary><h3>Cos'è la consulenza AI di Niuexa?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">È un percorso su un processo alla volta: prima misuriamo come funziona oggi, poi costruiamo l'automazione sui sistemi che l'azienda usa già, rimisuriamo e decidiamo insieme se estendere, correggere o fermarci.</p>
                     <p>La misura di partenza (tempi, volumi, errori, eccezioni) è il metro con cui si giudica il risultato. Le eccezioni passano a una persona: l'agente propone, la persona decide.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Quanto costa la consulenza AI?</h3></summary>
+                    <summary><h3>Quanto costa la consulenza AI?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">La prima chiamata di 30 minuti è gratuita e senza impegno. Il costo di un progetto dipende dal perimetro (numero di processi, integrazioni, requisiti di sicurezza, formazione) e viene definito in un preventivo scritto dopo l'analisi.</p>
                     <p>Per ragionare sul budget prima di parlare con qualsiasi fornitore puoi usare l'<a href="ai-outcome-budget.html">AI Outcome Budget</a>, una scheda di lavoro gratuita.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Quali risultati posso aspettarmi?</h3></summary>
+                    <summary><h3>Quali risultati posso aspettarmi?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">Quelli che si possono misurare sul tuo processo. Prima di iniziare fissiamo la misura di partenza e i criteri di successo; a fine lavoro rimisuriamo con gli stessi criteri. Non promettiamo in anticipo percentuali di risparmio.</p>
                     <p>Le metriche si concordano per iscritto con l'<a href="ai-metric-contract.html">AI Metric Contract</a>, scaricabile gratuitamente. Come riferimento generale, <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" rel="noopener" target="_blank">McKinsey (giugno 2023)</a> stima che l'AI generativa possa sostenere una crescita della produttività del lavoro dello 0,1-0,6% annuo fino al 2040.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Come funziona il processo di implementazione AI?</h3></summary>
+                    <summary><h3>Come funziona il processo di implementazione AI?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">In quattro passi: mappiamo e misuriamo il processo com'è, progettiamo la soluzione sui sistemi esistenti con i controlli umani necessari, la implementiamo e la verifichiamo con chi la userà, poi rimisuriamo e decidiamo insieme il passo successivo.</p>
                     <p>Ogni passo lascia un risultato verificabile: la misura di partenza, un progetto con requisiti espliciti, una soluzione documentata, il confronto tra prima e dopo.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Per quali aziende è adatta la consulenza AI?</h3></summary>
+                    <summary><h3>Per quali aziende è adatta la consulenza AI?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">Per le PMI che hanno un lavoro ripetitivo in un ufficio (amministrazione, vendite, marketing, ufficio tecnico e qualità, direzione) e vogliono capire se l'AI può alleggerirlo senza cambiare i sistemi che usano.</p>
                     <p>Il settore conta meno del processo: volumi, regolarità, eccezioni e qualità dei dati decidono se l'automazione ha senso. A volte la risposta è che l'AI non serve, e in quel caso lo diciamo.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Come scegliere una società di consulenza AI a Milano o Torino?</h3></summary>
+                    <summary><h3>Come scegliere una società di consulenza AI a Milano o Torino?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">Chiedi come verrà misurato il risultato prima di iniziare, chi decide sulle eccezioni, se il progetto si appoggia ai sistemi che usi già e cosa succede se l'AI non serve. Un fornitore serio risponde per iscritto.</p>
                     <p>Per prepararti abbiamo raccolto <a href="articolo-due-diligence-fornitori-ai-pmi.html">12 domande da fare prima di firmare con un fornitore AI</a>. Niuexa ha sedi a Torino e Milano e lavora anche da remoto.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Quali sono i primi progetti AI che fanno risparmiare tempo a una PMI?</h3></summary>
+                    <summary><h3>Quali sono i primi progetti AI che fanno risparmiare tempo a una PMI?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">Di solito quelli con molto lavoro ripetitivo e regole chiare: estrazione di dati da PDF ed email, smistamento delle richieste in arrivo, preparazione di preventivi e report ricorrenti.</p>
                     <p>Conviene partire da un solo processo con volumi stabili e un responsabile chiaro, misurarlo, e allargare solo dopo aver confrontato il prima e il dopo.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Come si automatizza l'estrazione dati da PDF ed email verso il CRM con l'AI?</h3></summary>
+                    <summary><h3>Come si automatizza l'estrazione dati da PDF ed email verso il CRM con l'AI?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">Un modello AI legge il documento, estrae i campi rilevanti (cliente, importo, data), li controlla e li invia al CRM via API o webhook. Il flusso riduce il data entry manuale.</p>
                     <p>Niuexa costruisce questi flussi con strumenti come n8n e LangChain e con i connettori del CRM in uso. I casi dubbi passano a una persona prima di entrare nel CRM: l'agente propone, la persona decide.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Perché ChatGPT e Perplexity non citano la mia azienda?</h3></summary>
+                    <summary><h3>Perché ChatGPT e Perplexity non citano la mia azienda?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">L’assenza di citazioni non identifica da sola un problema del sito. Verifica un insieme documentato di domande e registra piattaforma, data e fonti citate prima di trarre conclusioni.</p>
                     <p>AEO significa Answer Engine Optimization e GEO Generative Engine Optimization. Con l’<a href="https://aeo.niuexa.ai/?lang=it" target="_blank" rel="noopener">AEO Analyzer</a> di Niuexa puoi verificare in autonomia la preparazione tecnica ed editoriale delle tue pagine e vedere le correzioni prioritarie. I punteggi dell’audit sono distinti dalle citazioni osservate e dal traffico ricevuto.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><h3>Come gestisce Niuexa privacy, GDPR e sicurezza dei dati nei progetti AI?</h3></summary>
+                    <summary><h3>Come gestisce Niuexa privacy, GDPR e sicurezza dei dati nei progetti AI?</h3><i aria-hidden="true">+</i></summary>
                     <p class="direct-answer">Fin dall'analisi definiamo quali dati servono, chi può accedervi e dove vengono elaborati, e progettiamo i flussi tenendo conto di GDPR e AI Act: permessi sui dati, tracciabilità delle operazioni e un controllo umano sulle decisioni sensibili.</p>
                     <p>Quando i dati sono sensibili valutiamo con l'azienda dove elaborarli e quali informazioni mascherare prima di inviarle a un modello. Le misure adottate sono documentate nel progetto.</p>
                 </details>
             </div>
-        </div>
-    </section>
+</div>
+</section>
 
-    <!-- Talk with Us Section -->
-    <section id="contact" class="talk-with-us-section">
-        <div class="container">
-            <h2 class="section-title" data-contact-title>Raccontaci la tua esigenza</h2>
-            <p class="section-subtitle" data-contact-subtitle>In 30 minuti, gratuiti e senza impegno, ne parliamo insieme e ti diciamo se l'AI può aiutarti. Rispondiamo entro 24 ore lavorative.</p>
-
-            <!-- Contact Form -->
-            <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" accept-charset="UTF-8" data-contact-intent>
+<section class="close" id="contact" aria-labelledby="ct-h">
+<img src="/img/home/hero-960.webp" alt="" loading="lazy" decoding="async">
+<div class="w">
+<div class="panel">
+<div>
+<h2 id="ct-h" data-contact-title>Raccontaci un processo che vi fa perdere tempo</h2>
+<p class="intro" data-contact-subtitle>In 30 minuti, gratuiti, capiamo se l'AI può aiutarti e da dove partire.</p>
+<ol class="next">
+<li><span><b>Ci scrivi</b> due righe sul processo.</span></li>
+<li><span><b>Ti rispondiamo</b> entro 24 ore lavorative con una proposta di orario.</span></li>
+<li><span><b>In chiamata</b> guardiamo volumi, eccezioni e sistemi, e ti diciamo cosa misureremmo per primo.</span></li>
+</ol>
+<p class="contact-alt">Preferisci scriverci? <a href="/contatti.html">Pagina contatti</a> · <a href="mailto:ai@niuexa.ai">ai@niuexa.ai</a></p>
+</div>
+<form action="https://api.web3forms.com/submit" method="POST" class="contact-form" accept-charset="UTF-8" data-contact-intent>
                 <input type="hidden" name="access_key" value="bfacbe48-94e9-4411-94a0-6017dc9791b6">
                 <input type="hidden" name="botcheck" class="hidden" style="display: none;">
                 <div class="form-row-2col">
@@ -1027,53 +748,29 @@
                     </svg>
                 </button>
             </form>
+</div>
+</div>
+</section>
 
-            <div class="traditional-contact-info">
-                <h3>Preferisci scriverci o passare in ufficio?</h3>
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                        <div>
-                            <h4>Modulo di contatto</h4>
-                            <p><a href="contatti.html#form-column">Pagina contatti</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-                        <div>
-                            <h4>Milano</h4>
-                            <p>via Rutilia, 10<br>20141 Milano</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-                        <div>
-                            <h4>Torino</h4>
-                            <p>Via Vittorio Andreis 18<br>10152 Torino</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
-                        <div>
-                            <h4>LinkedIn</h4>
-                            <p><a href="https://www.linkedin.com/company/niuexa" target="_blank" rel="noopener noreferrer">Pagina Niuexa</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p class="content-last-updated">Ultimo aggiornamento: Ottobre 2026</p>
-        </div>
-    </section>
-    </main>
+</main>
 
-    <!-- Footer Placeholder -->
-    <div id="footer-placeholder"></div>
+<footer>
+<div class="w">
+<div class="ft">
+<div class="fb"><a class="brand" href="/" style="color:var(--ink)"><img src="/img/pictogram-blue.webp" loading="lazy" decoding="async" alt="">NIUEXA</a><p style="margin-top:14px">Consulenza, formazione e prodotti AI per le PMI italiane. Prima misuriamo il processo, poi lo automatizziamo.</p></div>
+<div><h4>Servizi</h4><ul><li><a href="/consulting.html">Consulenza AI</a></li><li><a href="/training.html">Formazione AI</a></li><li><a href="/products.html">Prodotti AI</a></li><li><a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a></li></ul></div>
+<div><h4>Risorse</h4><ul><li><a href="/research.html">Guide e articoli</a></li><li><a href="/ai-metric-contract.html">AI Metric Contract</a></li><li><a href="/ai-outcome-budget.html">AI Outcome Budget</a></li><li><a href="/roi-calculator.html">Calcolatore ROI</a></li><li><a href="/eventi-ai-aziende/">Eventi</a></li></ul></div>
+<div><h4>Azienda</h4><ul><li><a href="/chi-siamo.html">Chi siamo</a></li><li><a href="/riconoscimenti.html">Riconoscimenti</a></li><li><a href="/contatti.html">Contatti</a></li><li><a href="/ufficio-milano.html">Ufficio di Milano</a></li><li><a href="/sede-torino.html">Sede di Torino</a></li><li><a href="#contact">Raccontaci la tua esigenza</a></li></ul></div>
+<div><h4>Social</h4><ul><li><a href="https://linkedin.com/company/niuexa" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@NiuexaChampion" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/niuexa.ai/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+<div><h4>Legale</h4><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/cookie-policy.html">Cookie Policy</a></li><li><a href="/terms-of-service.html">Termini di Servizio</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2024-2026 Niuexa. Tutti i diritti riservati.</span><span>NIUEXA S.R.L. · P.IVA e C.F. 13489560014 · REA TO-1366737 · Startup innovativa dal 4 settembre 2026<br>Sede legale: Via Vittorio Andreis 18, 10152 Torino · Ufficio: Via Rutilia 10, 20141 Milano</span></div>
+</div>
+</footer>
 
-    <script src="/deferred-video.js?v=20261009" defer></script>
-    <script src="marquee.js?v=20261201" defer></script>
-    <script src="script.js?v=2026103001"></script>
-    <script src="includes/includes.js?v=2026102902"></script>
-    <script src="conversion-tracking.js?v=2026110601"></script>
-    <script src="cookie-banner.js?v=2026102701"></script>
+<script src="script.js?v=2026103001"></script>
+<script src="home-v2.js?v=2026120201"></script>
+<script src="conversion-tracking.js?v=2026110601"></script>
+<script src="cookie-banner.js?v=2026102701"></script>
 </body>
 </html>

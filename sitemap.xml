@@ -445,9 +445,11 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corsi-ai-in-pratica.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/corso-claude-in-pratica.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/claude-video.jpg</video:thumbnail_loc>
       <video:title>Claude al lavoro | Scrivi una mail difficile e crea il tuo primo progetto</video:title>
@@ -458,6 +460,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-gemini-in-pratica.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/gemini-video.jpg</video:thumbnail_loc>
       <video:title>Google Gemini al lavoro | Crea un Gem per i preventivi e verifica le fonti</video:title>
@@ -468,6 +471,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-copilot-in-pratica.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/copilot-video.jpg</video:thumbnail_loc>
       <video:title>Microsoft Copilot al lavoro | Dal report del lunedì all’automazione</video:title>

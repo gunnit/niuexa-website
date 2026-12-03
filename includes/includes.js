@@ -35,6 +35,7 @@ const navigationHTML = `
                 <button type="button" class="nav-link dropdown-toggle" data-page="risorse" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-risorse">Risorse <svg class="dropdown-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <ul class="dropdown-menu" id="dropdown-risorse">
                     <li><a href="/research.html" class="dropdown-link" data-page="research">Guide e articoli</a></li>
+                    <li><a href="/corsi-ai-in-pratica.html" class="dropdown-link" data-page="corsi-ai-in-pratica">Videocorsi AI</a></li>
                     <li><a href="/ai-metric-contract.html" class="dropdown-link" data-page="ai-metric-contract">AI Metric Contract</a></li>
                     <li><a href="/ai-outcome-budget.html" class="dropdown-link" data-page="ai-outcome-budget">AI Outcome Budget</a></li>
                     <li><a href="/roi-calculator.html" class="dropdown-link" data-page="roi-calculator">Calcolatore ROI</a></li>
@@ -83,6 +84,7 @@ const footerHTML = `
                     <h3>Risorse</h3>
                     <ul>
                         <li><a href="/research.html">Guide e articoli</a></li>
+                        <li><a href="/corsi-ai-in-pratica.html">Videocorsi AI</a></li>
                         <li><a href="/ai-metric-contract.html">AI Metric Contract</a></li>
                         <li><a href="/ai-outcome-budget.html">AI Outcome Budget</a></li>
                         <li><a href="/roi-calculator.html">Calcolatore ROI</a></li>

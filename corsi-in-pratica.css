@@ -11,6 +11,14 @@
   --paper: #fff;
   --night: #0b1326;
   --heading: "Space Grotesk", Arial, sans-serif;
+  /* Site tokens read by the shared cookie banner (values from styles.css). */
+  --primary-blue: #237DA6;
+  --dark-blue: #1F64AE;
+  --green-text: #2C7A45;
+  --white: #FFFFFF;
+  --medium-gray: #54697A;
+  --green-on-dark: #5CC98A;
+  --muted-on-dark: #ADB5BD;
   font: 400 17px/1.55 "Hanken Grotesk", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
