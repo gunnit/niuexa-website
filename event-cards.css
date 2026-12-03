@@ -105,3 +105,14 @@
     line-height: 1.4;
 }
 
+
+/* Text stand-in when an event has no logo file yet */
+.event-card__wordmark {
+    color: var(--medium-gray);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
