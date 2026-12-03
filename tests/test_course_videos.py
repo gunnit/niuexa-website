@@ -26,7 +26,8 @@ class CourseVideoTests(unittest.TestCase):
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
               "v": "http://www.google.com/schemas/sitemap-video/1.1"}
-        videos = {"claude": "lUNumvHEwOw", "copilot": "xoIk1w_VtcY", "gemini": "8iURM74cl-0"}
+        videos = {"claude": "lUNumvHEwOw", "copilot": "xoIk1w_VtcY", "gemini": "8iURM74cl-0",
+                  "chatgpt": "ZPL596gsOxM"}
         sitemap_fields = {"title": "name", "thumbnail_loc": "thumbnailUrl",
                           "player_loc": "embedUrl", "publication_date": "uploadDate"}
 
