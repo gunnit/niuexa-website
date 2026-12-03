@@ -449,7 +449,14 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-ai-marketing-agent.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/ai-marketing-agent.jpg</video:thumbnail_loc>
+      <video:title>AI Marketing Agent in pratica | Dal brief al piano editoriale con Claude</video:title>
+      <video:description>Prepara una bozza LinkedIn con Claude, organizza le approvazioni e verifica le fonti di un report. Videocorso in italiano con Gregor Maric, 30 slide ed esercizio.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/kOu43fAcO1Y</video:player_loc>
+      <video:publication_date>2026-12-03T04:09:55-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://niuexa.ai/corso-claude-in-pratica.html</loc>
