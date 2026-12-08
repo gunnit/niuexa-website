@@ -212,11 +212,10 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .ev .when{color:#fff;font-weight:600}
 .fairs{margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:200px 1fr;gap:24px;font-size:15px;color:var(--mutd)}
 .fairs b{color:#fff;font-weight:600}
-.fairs ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.fairs li{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;color:#e3eaef}
 .plogos{display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px}
 .plogos img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.78}
 .plogos img.tall{height:40px}
+.plogos img.short{height:24px}
 .plogos img.raw{filter:none;opacity:1;height:40px;border-radius:6px}
 
 /* GUIDES */
