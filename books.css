@@ -92,6 +92,25 @@
     flex-wrap: wrap;
 }
 
+.book-hero .btn.book-buy,
+.bundle-section .btn.book-buy {
+    background: #fff;
+    color: #123355;
+    border: 2px solid #fff;
+    box-shadow: none;
+}
+
+.book-hero .btn.book-buy:hover,
+.bundle-section .btn.book-buy:hover {
+    background: #123355;
+    color: #fff;
+}
+
+.btn.book-buy:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
 /* --- Series Landing Page --- */
 .series-intro {
     padding: var(--section-padding);
