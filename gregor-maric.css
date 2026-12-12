@@ -2,7 +2,7 @@
    Gregor Maric (gregor-maric.html, en/gregor-maric.html)
    The page reuses the Chi siamo components (chi-siamo.css, body
    .about-page) and adds only what the profile needs: portrait
-   framing, book cards with the link pinned to the bottom, the
+   framing, book cards with actions pinned to the bottom, the
    hairline FAQ and a solid closing CTA. Tokens from styles.css
    only; scoped to body.profile-page.
    ============================================================ */
@@ -44,6 +44,10 @@
     margin-bottom: 2.5rem;
 }
 
+.profile-page .publications-section .values-grid + .section-intro {
+    margin-top: 3rem;
+}
+
 .profile-page .book-card {
     display: flex;
     flex-direction: column;
@@ -53,13 +57,27 @@
     margin-bottom: 1.25rem;
 }
 
+.profile-page .book-card .btn-primary {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.65rem 1rem;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.profile-page .book-card .btn-primary + .btn-primary {
+    margin-top: 0.5rem;
+}
+
 .profile-page .book-card .book-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     align-self: flex-start;
     min-height: 44px;
-    margin-top: auto;
+    margin-top: 0.5rem;
     font-family: var(--font-primary);
     font-weight: 600;
     color: var(--blue-text);

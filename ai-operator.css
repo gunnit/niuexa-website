@@ -267,6 +267,27 @@ body.operator-page main .book-breadcrumb li a:not(.btn):hover {
     outline: none;
 }
 
+.operator-page #workbench {
+    background: var(--light-gray);
+}
+
+.operator-page #workbench .book-card-footer .btn {
+    flex-basis: 100%;
+    white-space: normal;
+    min-height: 44px;
+}
+
+.operator-page .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.operator-page .quiz-actions .btn {
+    text-align: center;
+    max-width: 100%;
+}
+
 .operator-page .quiz-restart {
     display: inline-flex;
     align-items: center;
