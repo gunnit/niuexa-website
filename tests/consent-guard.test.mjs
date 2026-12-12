@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { consentGuardScript, withConsentGuard } from '../build/inline-consent-guard.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const source = readFileSync(join(ROOT, 'consent-guard.js'), 'utf8');
 
 // Browser boundary only: a DOM node prototype, storage and window events.

@@ -7,12 +7,13 @@ const source = readFileSync(new URL('../cookie-banner.js', import.meta.url), 'ut
 const consentKey = 'niuexa_cookie_consent';
 
 // Browser boundary only: execute the full banner, including its public revoke method.
-function browser({ stored, blocked = false } = {}) {
+function browser({ stored, blocked = false, hostname = 'niuexa.ai' } = {}) {
   const local = new Map(stored === undefined ? [] : [[consentKey, stored]]);
   const session = new Map();
   const nodes = new Map();
   const applied = [];
   const events = [];
+  const scripts = [];
   const ready = [];
   let reloads = 0;
   function element() {
@@ -31,21 +32,91 @@ function browser({ stored, blocked = false } = {}) {
     querySelector() { return element(); },
     addEventListener(name, fn) { if (name === 'DOMContentLoaded') ready.push(fn); },
   };
+  document.head.appendChild = child => { if (child.src) scripts.push(child); };
   for (const id of ['cookie-accept-all', 'cookie-reject-all', 'cookie-customize', 'cookie-save-preferences', 'cookie-back', 'analytics-cookies', 'marketing-cookies']) nodes.set(id, element());
   const ctx = vm.createContext({ document, localStorage: storage(local), sessionStorage: storage(session),
     dataLayer: [], console,
+    addEventListener(name, fn) { if (name === 'storage') this.onstorage = fn; },
     gtag(...args) { applied.push(args); events.push({ type: 'gtag', args }); },
     dispatchEvent(event) { events.push({ type: event.type, detail: event.detail }); },
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
-    location: { reload() { reloads++; } },
+    location: { hostname, reload() { reloads++; } },
   });
   ctx.window = ctx;
   const originalPush = ctx.dataLayer.push.bind(ctx.dataLayer);
   ctx.dataLayer.push = value => { events.push({ type: 'dataLayer', value }); return originalPush(value); };
   vm.runInContext(source, ctx, { filename: 'cookie-banner.js' });
   for (const fn of ready) fn();
-  return { ctx, local, session, nodes, applied, events, get reloads() { return reloads; } };
+  return { ctx, local, session, nodes, applied, events, get reloads() { return reloads; },
+    get clarityTags() { return scripts.filter(script => script.src.includes('clarity.ms')); } };
 }
+
+test('Clarity stays unloaded for undecided, necessary-only, malformed and marketing-only choices', () => {
+  for (const stored of [undefined, '{invalid', JSON.stringify({ analytics: false, marketing: true, version: '3.0' })]) {
+    const page = browser({ stored });
+    assert.equal(page.ctx.clarity, undefined);
+    page.ctx.cookieBanner.acceptOnlyNecessary();
+    assert.equal(page.clarityTags.length, 0);
+  }
+});
+
+test('Clarity loads once on analytics opt-in, restores the choice and keeps ad storage separate', () => {
+  const page = browser();
+  page.nodes.get('analytics-cookies').checked = true;
+  page.ctx.cookieBanner.savePreferences();
+  const restored = browser({ stored: page.local.get(consentKey) });
+  for (const current of [page, restored]) {
+    current.ctx.cookieBanner.loadAcceptedCookies();
+    assert.equal(current.clarityTags.length, 1);
+    assert.equal(current.clarityTags[0].src, 'https://www.clarity.ms/tag/zs452p6zhm?ref=bwt');
+    assert.equal(current.clarityTags[0].async, true);
+    const [command, choice] = current.ctx.clarity.q[0];
+    assert.equal(command, 'consentv2');
+    assert.deepEqual({ ...choice }, { analytics_Storage: 'granted', ad_Storage: 'denied' });
+  }
+});
+
+test('an older analytics choice asks again before enabling session replay, a refusal stays saved', () => {
+  for (const analytics of [true, false]) {
+    const page = browser({ stored: JSON.stringify({ analytics, marketing: false, version: '2.0' }) });
+    assert.equal(page.clarityTags.length, 0);
+    assert.equal(page.nodes.has('cookie-banner'), analytics);
+    assert.equal(page.ctx.dataLayer.at(-1).consent_analytics, analytics);
+  }
+});
+
+test('Clarity receives both choices on accept-all and withdrawal before reload', () => {
+  const page = browser();
+  page.ctx.cookieBanner.acceptAllCookies();
+  assert.deepEqual({ ...page.ctx.clarity.q.at(-1)[1] }, { analytics_Storage: 'granted', ad_Storage: 'granted' });
+  page.session.set('_cltk', 'old');
+  page.ctx.revokeCookieConsent();
+  assert.deepEqual({ ...page.ctx.clarity.q.at(-2)[1] }, { analytics_Storage: 'denied', ad_Storage: 'denied' });
+  assert.equal(page.ctx.clarity.q.at(-1)[0], 'stop');
+  assert.equal(page.session.has('_cltk'), false);
+  assert.equal(page.reloads, 1);
+  assert.equal(page.clarityTags.length, 1);
+});
+
+test('withdrawing through another tab stops the active recording without reloading the current page', () => {
+  const page = browser();
+  page.ctx.cookieBanner.acceptAllCookies();
+  page.session.set('_cltk', 'old');
+  page.local.delete(consentKey);
+  page.ctx.onstorage({ key: consentKey });
+  assert.equal(page.ctx.clarity.q.at(-2)[1].analytics_Storage, 'denied');
+  assert.equal(page.ctx.clarity.q.at(-1)[0], 'stop');
+  assert.equal(page.session.has('_cltk'), false);
+  assert.equal(page.reloads, 0);
+});
+
+test('development and preview sites do not send sessions to the production Clarity project', () => {
+  for (const hostname of ['127.0.0.1', 'preview.workers.dev']) {
+    const page = browser({ hostname });
+    page.ctx.cookieBanner.acceptAllCookies();
+    assert.equal(page.clarityTags.length, 0);
+  }
+});
 
 test('a restored choice updates Google before exposing a boolean GTM consent event', () => {
   const page = browser({ stored: JSON.stringify({ analytics: false, marketing: true }) });

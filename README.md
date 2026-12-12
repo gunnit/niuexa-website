@@ -27,6 +27,7 @@ Every push to `master`/`main` runs `.github/workflows/github-pages.yml`. It chec
 
 ## Monitoring and Analytics
 
+- **Microsoft Clarity** (`zs452p6zhm`) loads through `cookie-banner.js` on `niuexa.ai` only. Version 3 of the banner asks for analytics consent before session replay starts and sends the marketing choice separately via Consent V2. Keep this tag out of GTM to avoid duplicate recordings.
 - **Google Tag Manager** (`GTM-KG9S42S4`): the single container loaded on every page (head snippet + `<noscript>` fallback). All Google tags — Google Analytics 4, Google Ads, etc. — are configured and fired inside GTM, not hard-coded in the page.
 - **Google Consent Mode**: each page sets consent defaults to `denied` before GTM loads; the cookie banner (`cookie-banner.js`) calls `gtag('consent', 'update', …)` once the visitor accepts, so GTM-managed tags only fire with consent.
 
