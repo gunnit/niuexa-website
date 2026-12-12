@@ -1,10 +1,11 @@
 // GDPR Cookie Banner Implementation
+const COOKIE_CONSENT_VERSION = '3.0';
 const COOKIE_BANNER_STRINGS = {
     it: {
         privacyHref: '/privacy-policy.html',
         title: '🍪 Utilizziamo i Cookie',
-        intro: 'Questo sito utilizza cookie tecnici, analitici e di marketing per migliorare la tua esperienza di navigazione. I dati sono trattati in conformità al',
-        privacyLink: 'GDPR',
+        intro: 'Usiamo cookie necessari. Con il tuo consenso usiamo anche cookie di marketing e analitici, incluse le registrazioni delle sessioni con Microsoft Clarity.',
+        privacyLink: 'Informativa sulla privacy',
         acceptAll: 'Accetta Tutti',
         rejectAll: 'Solo Necessari',
         customize: 'Personalizza',
@@ -12,7 +13,7 @@ const COOKIE_BANNER_STRINGS = {
         necessaryLabel: 'Cookie Necessari (Obbligatori)',
         necessaryDesc: 'Questi cookie sono essenziali per il funzionamento del sito web e non possono essere disabilitati.',
         analyticsLabel: 'Cookie Analitici',
-        analyticsDesc: 'Ci aiutano a capire come i visitatori interagiscono con il sito raccogliendo informazioni sulle visite e sulle azioni, associate a identificativi pseudonimi.',
+        analyticsDesc: 'Google Analytics misura le visite. Microsoft Clarity registra clic e scorrimenti per creare mappe di calore e ricostruire le sessioni. Il testo digitato nei moduli viene oscurato.',
         marketingLabel: 'Cookie Marketing',
         marketingDesc: 'Consentono di misurare campagne e conversioni LinkedIn e pubblicitarie. Si attivano solo con il tuo consenso.',
         save: 'Salva Preferenze',
@@ -21,8 +22,8 @@ const COOKIE_BANNER_STRINGS = {
     en: {
         privacyHref: '/en/privacy-policy.html',
         title: '🍪 We Use Cookies',
-        intro: 'This site uses technical, analytics and marketing cookies to improve your browsing experience. Data is processed in compliance with',
-        privacyLink: 'GDPR',
+        intro: 'We use necessary cookies. With your consent, we also use marketing and analytics cookies, including Microsoft Clarity session recordings.',
+        privacyLink: 'Privacy policy',
         acceptAll: 'Accept All',
         rejectAll: 'Only Necessary',
         customize: 'Customize',
@@ -30,7 +31,7 @@ const COOKIE_BANNER_STRINGS = {
         necessaryLabel: 'Necessary Cookies (Required)',
         necessaryDesc: 'These cookies are essential for the website to function and cannot be disabled.',
         analyticsLabel: 'Analytics Cookies',
-        analyticsDesc: 'These help us understand how visitors interact with the site by collecting visits and actions associated with pseudonymous identifiers.',
+        analyticsDesc: 'Google Analytics measures visits. Microsoft Clarity records clicks and scrolling to create heatmaps and replay visits. Text you type in forms is masked.',
         marketingLabel: 'Marketing Cookies',
         marketingDesc: 'These measure LinkedIn and advertising campaigns and conversions. They activate only with your consent.',
         save: 'Save Preferences',
@@ -50,7 +51,10 @@ class CookieBanner {
     init() {
         // Apply denied defaults or the saved choice before notifying tag consumers.
         this.loadAcceptedCookies();
-        if (!this.consentData) this.showBanner();
+        // Earlier analytics choices did not include session replay. Honour prior refusals.
+        if (!this.consentData || (this.consentData.analytics && this.consentData.version !== COOKIE_CONSENT_VERSION)) {
+            this.showBanner();
+        }
     }
 
     showBanner() {
@@ -147,7 +151,7 @@ class CookieBanner {
             analytics: true,
             marketing: true,
             timestamp: Date.now(),
-            version: '2.0'
+            version: COOKIE_CONSENT_VERSION
         };
         this.saveConsent(consent);
         this.loadAcceptedCookies();
@@ -160,7 +164,7 @@ class CookieBanner {
             analytics: false,
             marketing: false,
             timestamp: Date.now(),
-            version: '2.0'
+            version: COOKIE_CONSENT_VERSION
         };
         this.saveConsent(consent);
         this.loadAcceptedCookies();
@@ -185,7 +189,7 @@ class CookieBanner {
             analytics: analyticsConsent,
             marketing: marketingConsent,
             timestamp: Date.now(),
-            version: '2.0'
+            version: COOKIE_CONSENT_VERSION
         };
         this.saveConsent(consent);
         this.loadAcceptedCookies();
@@ -217,6 +221,7 @@ class CookieBanner {
         }
         if (!analyticsGranted) {
             try {
+                sessionStorage.removeItem('_cltk');
                 sessionStorage.removeItem('niuexa_pending_lead_v1');
                 for (let i = sessionStorage.length - 1; i >= 0; i--) {
                     const key = sessionStorage.key(i);
@@ -231,6 +236,7 @@ class CookieBanner {
         const marketingGranted = Boolean(this.consentData && this.consentData.marketing === true);
         this.clearUnconsentedStorage(analyticsGranted, marketingGranted);
         this.updateConsentMode(analyticsGranted, marketingGranted);
+        this.updateClarityConsent(this.consentData);
         // Lets scripts that store data only with consent (conversion-tracking.js)
         // apply the choice on this page, without waiting for a reload.
         window.dispatchEvent(new CustomEvent('niuexa:consent', {
@@ -262,6 +268,37 @@ class CookieBanner {
             consent_analytics: analyticsGranted,
             consent_marketing: marketingGranted
         });
+    }
+
+    updateClarityConsent(choice) {
+        if (window.location.hostname !== 'niuexa.ai') return;
+        const analyticsGranted = choice?.analytics === true && choice.version === COOKIE_CONSENT_VERSION;
+        // Clarity can collect cookieless metrics even when denied. Wait for opt-in
+        // before adding the script and queue the choice while it downloads.
+        if (analyticsGranted && !window.clarity) {
+            window.clarity = function () {
+                (window.clarity.q = window.clarity.q || []).push(arguments);
+            };
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.clarity.ms/tag/zs452p6zhm?ref=bwt';
+            document.head.appendChild(script);
+            // The cookie policy can be opened in a separate tab. Stop this
+            // recording too if consent is withdrawn there, without reloading a form.
+            window.addEventListener('storage', event => {
+                if (event.key === this.cookieName || event.key === null) this.updateClarityConsent(this.getConsentData());
+            });
+        }
+        if (typeof window.clarity === 'function') {
+            window.clarity('consentv2', {
+                analytics_Storage: analyticsGranted ? 'granted' : 'denied',
+                ad_Storage: analyticsGranted && choice.marketing ? 'granted' : 'denied'
+            });
+            if (!analyticsGranted) {
+                window.clarity('stop');
+                try { sessionStorage.removeItem('_cltk'); } catch (e) { /* storage unavailable */ }
+            }
+        }
     }
 
     loadLinkedInInsightTag() {
@@ -300,6 +337,10 @@ class CookieBanner {
 const cookieBannerCSS = `
 #cookie-banner {
     position: fixed;
+    max-height: 100vh;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    overflow-y: auto;
     bottom: 0;
     left: 0;
     right: 0;
