@@ -82,17 +82,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch -q origin master
-          head=$(git rev-parse origin/master)
-          author=$(git log -1 --format=%an origin/master)
-          # The latest deploy run on master that succeeded in full (Pages and Cloudflare: once
-          # DNS moves, Cloudflare is the live site), ignoring pull request runs.
-          live=$(gh run list --workflow github-pages.yml --branch master --status success --limit 20 --json headSha,event --jq 'map(select(.event != "pull_request")) | .[0].headSha // ""')
-          if [ "$author" != 'github-actions[bot]' ]; then
-            echo "master's latest commit ($head) is by $author; pushing it started its own deploy."
-          elif [ "$live" = "$head" ]; then
-            echo "The latest refresh ($head) is already live."
-          else
-            echo "Deploying $head (last successful deploy: ${live:-none})."
-            gh workflow run github-pages.yml --ref master
-          fi
+          # Keep the parent available as a bounded fallback on a first deploy.
+          git fetch -q --depth=2 origin master
+          node build/dispatch-event-refresh.mjs

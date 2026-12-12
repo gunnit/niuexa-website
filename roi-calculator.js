@@ -47,7 +47,7 @@ const ROI_STRINGS = {
         reportNote: 'Stima calcolata solo dai valori inseriti: non è una previsione né una garanzia di risultato.',
         reportFooter1: 'Stima generata con il calcolatore ROI di Niuexa',
         reportFooter2: 'Prima chiamata di 30 minuti gratuita: niuexa.ai/contatti.html',
-        contactUrl: 'contatti.html'
+        contactUrl: '/contatti.html#form-column'
     },
     en: {
         locale: 'en-GB',
@@ -89,7 +89,7 @@ const ROI_STRINGS = {
         reportNote: 'Estimate calculated only from the values entered: it is neither a forecast nor a guarantee of results.',
         reportFooter1: 'Estimate generated with the Niuexa ROI calculator',
         reportFooter2: 'Free 30-minute first call: niuexa.ai/en/contact.html',
-        contactUrl: '/en/contact.html'
+        contactUrl: '/en/contact.html#form-column'
     }
 };
 const roiT = ROI_STRINGS[(document.documentElement.lang || 'it').toLowerCase().startsWith('en') ? 'en' : 'it'];

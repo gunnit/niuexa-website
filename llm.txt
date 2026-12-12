@@ -115,11 +115,11 @@
 - [AI nel Retail in Italia](https://niuexa.ai/articolo-ai-retail-italia.html): AI in Italian retail sector
 
 ## Articles: English
-- [AI Consulting in Milan: How to Choose the Right Partner](https://niuexa.ai/en/article-ai-consulting-milan.html): Guide to selecting an AI consulting firm in Milan or Turin
+- [How to compare AI consultants in Milan](https://niuexa.ai/en/article-ai-consulting-milan.html) covers supplier selection, pilot design and project costs.
 - [How to Prepare for an AI Workshop](https://niuexa.ai/en/article-prepare-ai-workshop.html): Pre-workshop checklist for maximizing your AI consulting session
 - [First AI Projects for Small Businesses](https://niuexa.ai/en/article-first-ai-projects-smb.html): 10 realistic first AI projects that actually save time
 - [AI for Email, PDF & CRM Automation](https://niuexa.ai/en/article-ai-email-pdf-crm-automation.html): How to use AI to extract data from documents and route to CRM
-- [Why AI Platforms Don't Mention Your Company](https://niuexa.ai/en/article-why-ai-doesnt-mention-your-company.html): Guide to AEO: why ChatGPT and Perplexity ignore your brand and how to fix it
+- [Why Doesn’t ChatGPT Mention My Business? 10 Checks](https://niuexa.ai/en/article-why-ai-doesnt-mention-your-company.html) explains how to test crawler access and track mentions separately from citations.
 
 ## Tutorials (Italian)
 - [Lead Generation AI](https://niuexa.ai/tutorial-lead-generation-ai.html): AI lead generation tutorial
