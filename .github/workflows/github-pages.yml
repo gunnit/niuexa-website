@@ -21,13 +21,21 @@ on:
         description: 'Starting commit for a changed-URL retry (required when mode is changed)'
         type: string
         default: ''
+      indexnow_expected:
+        description: 'Optional event refresh SHA. Skip a stale dispatch if master advanced.'
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 # Production deploys queue one at a time; a pull request keeps only its latest run.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('preview-{0}', github.event.pull_request.number) || 'pages' }}
+  # A stale dispatch must not replace a pending production run before build.if.
+  group: >-
+    ${{ github.event_name == 'pull_request' && format('preview-{0}', github.event.pull_request.number)
+    || github.event_name == 'workflow_dispatch' && inputs.indexnow_expected != '' && inputs.indexnow_expected != github.sha && format('stale-refresh-{0}', github.run_id)
+    || 'pages' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -36,6 +44,7 @@ env:
 jobs:
   # Build job
   build:
+    if: github.event_name != 'workflow_dispatch' || inputs.indexnow_expected == '' || inputs.indexnow_expected == github.sha
     runs-on: ubuntu-latest
     # configure-pages reads the Pages site; the old top-level grant covered this.
     permissions:

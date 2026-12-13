@@ -23,24 +23,25 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
 
-    <title>AI Agent Framework Comparison 2026: DSPy vs LangGraph</title>
-    <meta name="description" content="Compare LangGraph, DSPy, CrewAI and agent SDKs by workflow, model support and evaluation needs. Includes Microsoft AutoGen, AG2 and migration considerations.">
+    <title>DSPy vs LangGraph | AI Agent Framework Comparison</title>
+    <meta name="description" content="Compare DSPy and LangGraph on one order email. See how to test extraction accuracy, pause for approval and retry a failed step without duplicating an order.">
     <meta name="keywords" content="AI agent framework comparison, DSPy vs LangGraph, LangChain vs CrewAI, Microsoft Agent Framework, Microsoft AutoGen, AG2, Semantic Kernel, OpenAI Agents SDK, Claude Agent SDK, Haystack">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Gregor Maric">
     <link rel="canonical" href="https://niuexa.ai/books/ai-agents-field-guide/frameworks.html">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="AI Agent Framework Comparison 2026: DSPy vs LangGraph">
-    <meta property="og:description" content="Compare LangGraph, DSPy, CrewAI and agent SDKs by workflow, model support and evaluation needs. Includes Microsoft AutoGen, AG2 and migration considerations.">
+    <meta property="article:modified_time" content="2026-12-13T00:00:00+01:00">
+    <meta property="og:title" content="DSPy vs LangGraph | AI Agent Framework Comparison">
+    <meta property="og:description" content="Compare DSPy and LangGraph on one order email. See how to test extraction accuracy, pause for approval and retry a failed step without duplicating an order.">
     <meta property="og:image" content="https://niuexa.ai/img/niuexalogo.png">
     <meta property="og:url" content="https://niuexa.ai/books/ai-agents-field-guide/frameworks.html">
     <meta property="og:site_name" content="Niuexa">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AI Agent Framework Comparison 2026: DSPy vs LangGraph">
-    <meta name="twitter:description" content="Compare LangGraph, DSPy, CrewAI and agent SDKs by workflow, model support and evaluation needs. Includes Microsoft AutoGen, AG2 and migration considerations.">
+    <meta name="twitter:title" content="DSPy vs LangGraph | AI Agent Framework Comparison">
+    <meta name="twitter:description" content="Compare DSPy and LangGraph on one order email. See how to test extraction accuracy, pause for approval and retry a failed step without duplicating an order.">
     <meta name="twitter:image" content="https://niuexa.ai/img/niuexalogo.png">
 
     <link rel="alternate" hreflang="en" href="https://niuexa.ai/books/ai-agents-field-guide/frameworks.html">
@@ -67,8 +68,8 @@
 {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "AI Agent Framework Comparison 2026: DSPy vs LangGraph",
-    "description": "Compare LangGraph, DSPy, CrewAI and agent SDKs by workflow, model support and evaluation needs. Includes Microsoft AutoGen, AG2 and migration considerations.",
+    "headline": "DSPy vs LangGraph | AI Agent Framework Comparison",
+    "description": "Compare DSPy and LangGraph on one order email. See how to test extraction accuracy, pause for approval and retry a failed step without duplicating an order.",
     "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://niuexa.ai/books/ai-agents-field-guide/frameworks.html"
@@ -82,7 +83,7 @@
         "name": "NIUEXA",
         "url": "https://niuexa.ai/"
     },
-    "dateModified": "2026-11-06",
+    "dateModified": "2026-12-13",
     "inLanguage": "en",
     "image": "https://niuexa.ai/img/niuexalogo.png"
 }
@@ -118,13 +119,13 @@
                         <li><span class="current">Framework Comparison</span></li>
                     </ol>
                 </nav>
-                <span class="hero-badge">UPDATED <time datetime="2026-11-06">6 NOVEMBER 2026</time></span>
-                <h1 class="hero-title">AI Agent Framework <span class="highlight">Comparison</span></h1>
-                <p class="hero-subtitle">Choose LangGraph for explicit workflow state, routing and recovery. Choose DSPy to optimize a model-driven task against examples and a metric. Compare these approaches with LangChain, CrewAI, Microsoft frameworks, agent SDKs and Haystack below.</p>
+                <span class="hero-badge">UPDATED <time datetime="2026-12-13">13 DECEMBER 2026</time></span>
+                <h1 class="hero-title">DSPy vs <span class="highlight">LangGraph</span></h1>
+                <p class="hero-subtitle">Choose DSPy to improve a model’s answers using examples and a scoring rule. Choose LangGraph when a workflow needs to pause for approval or resume after a failure. You can use both in the same agent.</p>
                 <p>By Gregor Maric. Maintainer documentation checked on <time datetime="2026-11-06">6 November 2026</time>.</p>
                 <div class="hero-buttons">
                     <a href="https://www.amazon.com/dp/B0GQN6G49M" class="btn btn-primary book-buy" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon (The AI Agents Field Guide)">Buy on Amazon</a>
-                    <a href="#dspy-vs-langgraph" class="btn btn-primary">DSPy vs LangGraph</a>
+                    <a href="#dspy-vs-langgraph" class="btn btn-primary">Compare DSPy and LangGraph</a>
                     <a href="#comparison" class="btn btn-secondary">Compare All Frameworks</a>
                     <a href="resources.html" class="btn btn-secondary">All Book Resources</a>
                 </div>
@@ -135,12 +136,12 @@
         <section class="resources-section" id="dspy-vs-langgraph">
             <div class="container">
                 <div class="section-header">
-                    <h2>DSPy vs LangGraph: Which Problem Are You Solving?</h2>
-                    <p>DSPy focuses on modular model programs and optimization. LangGraph focuses on orchestration and execution state. They overlap in agent building, but the first decision is whether your bottleneck is answer quality or workflow control.</p>
+                    <h2>Which part of your agent needs work?</h2>
+                    <p>An agent might read the wrong quantity from an email or create a duplicate order after a timeout. The first problem calls for an extraction test. The second calls for a recovery test.</p>
                 </div>
                 <div class="comparison-table-wrapper" role="region" aria-label="DSPy and LangGraph decision table" tabindex="0">
                     <table class="comparison-table">
-                        <caption>Practical selection guidance; these are design recommendations, not benchmark results.</caption>
+                        <caption>How to choose an AI agent framework based on the task and the evidence you need.</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Your requirement</th>
@@ -172,8 +173,15 @@
                         </tbody>
                     </table>
                 </div>
-                <p><strong>Can you use both?</strong> Yes, as an application design: a LangGraph node can call a DSPy program. For example, optimize the extraction step with DSPy and orchestrate validation and approval with LangGraph. This composition still needs integration tests; it does not transfer optimization gains or recovery guarantees automatically.</p>
-                <p>Capability references: <a href="https://dspy.ai/">DSPy overview</a>, <a href="https://dspy.ai/current/diving-deeper/metrics-and-evaluation/">DSPy metrics and evaluation</a>, <a href="https://dspy.ai/current/diving-deeper/choosing-an-optimizer/">DSPy optimizer selection</a> and <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a>.</p>
+                <h3>How would DSPy and LangGraph handle the same order?</h3>
+                <p>Suppose a customer writes, “Please change order 481 from 12 to 16 blue chairs. Keep the delivery date.” The correct result is one update to order 481, with a final quantity of 16 and the original date intact.</p>
+                <ol>
+                    <li><strong>Test extraction with DSPy.</strong> Give the model the current order and the email. Label the expected order ID, action and final quantity. Score an answer as correct only when all three match. Compare the original and optimized programs on examples you set aside before tuning. With 12 chairs on order, “add four” should yield 16 and “change the total to four” should yield 4.</li>
+                    <li><strong>Test recovery with LangGraph.</strong> Configure a checkpointer to save the proposed change and pause the workflow for approval. In a test system, simulate a timeout after the order service accepts the approved update. Resume the workflow and verify that the approval survives and the service records just one change. Use a unique request ID that the order service can recognize on retries.</li>
+                    <li><strong>Test both together.</strong> Call the DSPy program from a LangGraph node and compare its output with the current order. Route an ambiguous quantity to a reviewer. Check that a rejected change leaves the order untouched.</li>
+                </ol>
+                <p>For a related example, see <a href="/en/article-ai-email-pdf-crm-automation.html">how to route information from emails and PDFs into a CRM</a>. Use the <a href="#evaluation">evaluation checklist</a> to plan your own test.</p>
+                <p>See the <a href="https://dspy.ai/">DSPy overview</a>, <a href="https://dspy.ai/current/diving-deeper/metrics-and-evaluation/">metrics guide</a> and <a href="https://dspy.ai/current/diving-deeper/choosing-an-optimizer/">optimizer guide</a>, plus the LangGraph documentation on <a href="https://docs.langchain.com/oss/python/langgraph/overview">orchestration</a> and <a href="https://docs.langchain.com/oss/python/langgraph/persistence">persistence</a>.</p>
             </div>
         </section>
 
@@ -379,7 +387,7 @@
         <section class="book-cta">
             <div class="container">
                 <h2>Ready to Deploy Your Agent?</h2>
-                <p>Use your shortlist to build a representative proof of concept, record the results, and work through deployment and incident checks before release.</p>
+                <p>Run a pilot with representative cases and record the results. If you need help setting acceptance criteria, see <a href="/en/consulting.html" style="color: inherit; text-decoration: underline;">how Niuexa measures a pilot</a>.</p>
                 <div class="hero-buttons" style="justify-content: center;">
                     <a href="checklist.html" class="btn btn-primary">Production Checklist</a>
                     <a href="resources.html" class="btn btn-secondary">All Book Resources</a>

@@ -5,7 +5,38 @@ import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {EVENTS} from '../build/event-content.mjs';
+import {refreshDispatch} from '../build/dispatch-event-refresh.mjs';
 const root=resolve(import.meta.dirname,'..');
+const head='a'.repeat(40), parent='b'.repeat(40), live='c'.repeat(40);
+const refresh={head, parent, author:'github-actions[bot]', subject:'Refresh SIGNALS event pages for 2026-11-26'};
+const run=(headSha,overrides={})=>({headSha,event:'push',status:'completed',conclusion:'success',...overrides});
+const jobs=(outcome='success')=>[
+ {name:'deploy',conclusion:'success'},
+ {name:'cloudflare',conclusion:'success',steps:[{name:'Deploy to Cloudflare',conclusion:outcome}]},
+];
+const dispatch=before=>['workflow','run','github-pages.yml','--ref','master','-f','indexnow_mode=changed','-f','indexnow_before='+before,'-f','indexnow_expected='+head];
+
+test('scheduled refresh retries span failed deploys and ignore previews and skipped production uploads',()=>{
+ const runs=[run(head,{event:'pull_request'}),run(head,{conclusion:'failure'}),run(parent,{databaseId:2}),run(live,{databaseId:1,event:'workflow_dispatch'})];
+ assert.deepEqual(refreshDispatch(refresh,runs,id=>jobs(id===2?'skipped':'success')),dispatch(live));
+ assert.deepEqual(refreshDispatch(refresh,[run(parent),run(live)],()=>jobs()),dispatch(parent));
+});
+test('new deployment history uses the parent, never a full IndexNow backfill',()=>{
+ assert.deepEqual(refreshDispatch(refresh,[],()=>jobs()),dispatch(parent));
+ assert.deepEqual(refreshDispatch({...refresh,parent:''},[],()=>jobs()),['workflow','run','github-pages.yml','--ref','master','-f','indexnow_expected='+head]);
+});
+test('never redispatch a live or pending refresh, a human push, or another bot task',()=>{
+ for(const runs of [[run(head)],[run(head,{status:'in_progress',conclusion:null})],[run(head,{status:'queued',conclusion:null})]])
+  assert.equal(refreshDispatch(refresh,runs,()=>jobs()),null);
+ for(const change of [{author:'human'},{subject:'Update a dependency'}])
+  assert.equal(refreshDispatch({...refresh,...change},[],()=>jobs()),null);
+});
+test('scheduled dispatch is pinned to the checked SHA even if master moves',()=>{
+ const workflow=file=>readFileSync(join(root,'.github/workflows',file),'utf8');
+ assert.match(workflow('event-pages-refresh.yml'),/node build\/dispatch-event-refresh\.mjs/);
+ assert.match(workflow('github-pages.yml'),/if: .*inputs\.indexnow_expected == '' \|\| inputs\.indexnow_expected == github\.sha/);
+ assert.match(workflow('github-pages.yml'),/inputs\.indexnow_expected != github\.sha && format\('stale-refresh-\{0\}', github\.run_id\)/);
+});
 // Render the event pages as of a given day into a scratch copy; the committed pages are never touched.
 function renderAs(today,{hub}={}){
  const dir=mkdtempSync(join(tmpdir(),'events-'));
