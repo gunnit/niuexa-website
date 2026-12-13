@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Sala video · Niuexa</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Hanken;src:url('/assets/event-fonts/hanken-regular.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Hanken;src:url('/assets/event-fonts/hanken-semibold.woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Space;src:url('/assets/event-fonts/space-medium.woff2');font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--text:#f5f6f7;--ash:#a8aeb7;--rule:#303439;--lime:#def598;--bg:#101113}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.35 Hanken,Arial,sans-serif}
+[hidden]{display:none!important}main{margin:auto;width:min(93vw,1520px)}.row,header,button,.foot,.title,.tools,aside>div,footer,.switch,dialog h2,.lockup{display:flex;align-items:center;gap:12px}
+header,.title,.foot,aside>div,footer,dialog h2{justify-content:space-between}
+header{height:83px;border-bottom:1px solid var(--rule);margin-bottom:28px}.lockup{font-size:21px;letter-spacing:-.03em}.lockup svg{width:37px;height:37px;color:var(--lime)}.lockup b{font-size:23px;letter-spacing:-.04em}.lockup span{border-left:1px solid #44494d;padding-left:17px;margin-left:4px;color:#c1c7ce}
+button,a{cursor:pointer;color:inherit;text-decoration:none;font:inherit;letter-spacing:-.01em}button{border:none;background:none;padding:0;gap:8px;justify-content:center}button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover,a:hover{color:var(--lime)}:focus-visible{outline:2px solid white;outline-offset:3px}
+svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tools{gap:23px;font-weight:600;font-size:16px}.strong,.ghost{font-weight:600;border-radius:9px;padding:11px 16px}
+.strong,button.strong:not(:disabled):hover{color:#151c10;background:var(--lime)}.strong:hover{filter:brightness(1.09)}
+.ghost{border:1px solid #46494d;color:var(--text)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,24.5vw,360px);gap:clamp(25px,3vw,54px)}
+h1,h2,h3{font-family:Space,Hanken,Arial,sans-serif;letter-spacing:-.05em;line-height:1.1;margin:0;font-weight:500}
+h1{font-size:clamp(27px,2.7vw,44px)}
+.title,aside>div{min-height:51px;margin:0 0 15px}
+.switch{background:#242629;border-radius:10px;padding:4px;gap:4px}
+.switch button{border-radius:7px;min-height:36px;font-weight:600;padding:7px 13px;font-size:15px;color:#c4c7ce}
+.switch button[aria-pressed=true]{color:white;background:#45484d;box-shadow:0 1px 5px #1114}
+.switch button span{font-size:13px;font-weight:400;color:#ccd1d9;font-variant-numeric:tabular-nums}
+#frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#08090a;overflow:hidden;border-radius:13px;isolation:isolate}
+video{display:block;width:100%;height:auto;max-height:100%;aspect-ratio:16/9;object-fit:contain}
+#poster{position:absolute;inset:0;width:100%;height:100%;background:#000;overflow:hidden}
+#poster img{width:100%;height:100%;object-fit:cover}#poster:focus-visible{outline-offset:-5px}
+#poster span{position:absolute;bottom:5%;left:3%;display:flex;align-items:center;gap:9px;color:white;background:#11141ae6;box-shadow:0 4px 24px #0004;border:1px solid #ffffff3b;border-radius:30px;font-weight:600;padding:11px 19px;font-size:16px}
+#poster:hover span{color:#161916;background:var(--lime)}
+#notice{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:#101113f0;color:white;border-radius:10px;display:flex;align-items:center;padding:11px 16px;gap:12px;max-width:95%;text-align:center;pointer-events:none}
+#notice.bad{pointer-events:auto;cursor:pointer}
+.foot{border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:19px}
+#pick{padding:10px 15px;font-size:16px}#pick[aria-pressed=true]{color:var(--lime);border-color:#a1bb70}
+#pick[aria-pressed=true] svg,.picked svg{fill:currentColor}
+#detail{color:#b4bac2;font-size:16px;margin:0 0 24px}.note{font-size:12px;color:var(--ash);text-transform:uppercase;letter-spacing:.13em;font-weight:600}
+aside>div{border-bottom:1px solid var(--rule);margin-bottom:4px}
+nav button{width:100%;justify-content:flex-start;padding:15px 0;text-align:left;gap:15px;border-bottom:1px solid #2c3034}
+nav img{width:38%;max-width:145px;border-radius:7px;aspect-ratio:16/9;object-fit:cover}
+nav span{display:grid;gap:6px;flex:1}
+nav b{font-weight:600;letter-spacing:-.025em;font-size:clamp(17px,1.3vw,20px)}
+nav small{font-size:14px;color:var(--ash);letter-spacing:0}
+nav button[aria-pressed=true] img{outline:2px solid var(--lime);outline-offset:2px}
+nav button[aria-pressed=true] b,nav .picked{color:var(--lime)}
+nav svg{width:16px;visibility:hidden}nav .picked svg{visibility:visible}
+#next{margin-top:19px;width:100%;justify-content:space-between;font-size:16px;color:#c0c6ce}#next:hover{color:var(--lime)}
+footer{border-top:1px solid var(--rule);padding:18px 0 25px;margin-top:8px;color:var(--ash);font-size:14px}
+#locked{margin:10% auto;max-width:530px;text-align:center;padding:20px}#locked p{color:var(--ash)}
+dialog{background:#17191d;color:var(--text);border:1px solid #35373b;border-radius:19px;width:min(560px,94vw);padding:28px;max-height:93dvh}
+dialog::backdrop{background:#000c}dialog h2{font-size:30px}dialog p{margin:10px 0 16px;color:#c2c7d0;font-size:16px}
+#close{font:30px/1 Hanken;width:36px;height:36px}
+#answers button{display:flex;width:100%;justify-content:space-between;text-align:left;padding:13px 0;border-top:1px solid var(--rule);font-weight:600}
+#answers span{color:var(--lime);font-weight:400;text-align:right;font-size:15px}
+#answers .empty{color:var(--ash)}dialog label{font-weight:600;display:block;margin:16px 0 6px}
+textarea,select{border:1px solid #444951;background:#101114;color:white;width:100%;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px}
+dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-content:center;flex:1}#copied{margin-bottom:0;font-size:14px}
+@media(min-width:1200px) and (max-height:860px){main{max-width:max(1120px,calc((100vh - 272px)*1.78 + 390px))}header{height:68px;margin-bottom:16px}nav button{padding:11px 0}.title,aside>div{margin-bottom:10px}.foot{margin-bottom:14px;padding:12px 0}}
+@media(max-width:1050px){.grid{grid-template-columns:1fr;gap:0}nav{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}header{margin-bottom:17px}aside>div{min-height:28px;margin-bottom:0}#next{margin:12px 0 24px}nav img{width:31%}#detail{margin-bottom:15px}.title{margin-bottom:11px}}
+@media(max-width:670px){main{width:92%}header{height:66px;margin-bottom:13px}.lockup{gap:5px}.lockup b{font-size:18px}.lockup svg{width:29px;height:29px}.lockup span,.tools #all span,footer span:nth-child(2){display:none}
+.tools{gap:14px;font-size:14px}.tools .strong{padding:9px 11px}.tools svg{width:17px;height:17px}.tools #all{width:30px;height:36px}
+.title{flex-wrap:wrap;gap:13px;margin:16px 0 12px;min-height:0}h1{font-size:28px}#cuts{width:100%}#cuts button{flex:1;gap:10px}
+#frame{border-radius:8px}#poster span{padding:7px 12px;font-size:13px}#poster span svg{width:15px;height:15px}
+#notice{width:max-content;font-size:14px}.foot{padding:12px 0;gap:5px;margin-bottom:12px}
+.switch button,#pick{font-size:14px;padding:8px 10px}#pick svg{width:17px;height:17px}
+#pick{gap:6px;min-height:42px}
+#detail{font-size:15px;line-height:1.38;margin-bottom:19px}nav{grid-template-columns:1fr}nav button{padding:11px 0}nav img{width:29%}nav span{gap:4px}aside>div{font-size:11px}footer{margin-top:0;font-size:13px}dialog{padding:19px}dialog .row{gap:7px;flex-wrap:wrap}dialog .row>*{padding:11px 12px;font-size:15px}}
+@media(max-width:390px){#audio button,#pick{font-size:13px;padding:8px 7px}#answers button{font-size:15px}#answers span{font-size:14px}.tools{gap:7px}}
+</style></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 6.8 5 .4 10 5.2L12 7l2-1.8C19 .4 26 6.8 20.2 13Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z" fill="currentColor"/></symbol>
+</defs></svg>
+<main>
+<header>
+<div class="lockup"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 34 11 18 20 2 11Z M3 17l15 9 15-9 M3 23l15 9 15-9" stroke-width="2.6"/><circle cx="18" cy="11" r="2" fill="currentColor"/></svg><b>NIUEXA</b><span>Sala video</span></div>
+<div class="tools" hidden><button id="all" aria-label="Riproduci tutti i montaggi"><svg viewBox="0 0 24 24"><path d="M3 5h16M3 11h10M3 17h7"/><path d="M16 12v9l6-4.5z" fill="currentColor"/></svg><span>Riproduci tutti</span></button>
+<button id="show" class="strong"><svg><use href="#heart"/></svg>Le mie scelte <span id="count">0</span></button></div>
+</header>
+<div id="locked" role="status"><h1>Sala video</h1><p>Apertura della raccolta…</p><noscript>Attiva JavaScript per guardare i video.</noscript></div>
+<div id="studio" hidden>
+<div class="grid">
+<section>
+<div class="title"><h1 id="title"></h1><div id="cuts" class="switch" role="group" aria-label="Montaggio"></div></div>
+<div id="frame">
+<video playsinline controls preload="auto" aria-label="Video selezionato"></video>
+<button id="poster" aria-label="Riproduci il video selezionato"><img alt=""><span><svg><use href="#play"/></svg>Riproduci</span></button>
+<div id="notice" role="status" hidden></div></div>
+<div class="foot">
+<div id="audio" class="switch" role="group" aria-label="Audio"></div>
+<button class="ghost" id="pick" aria-pressed="false" aria-label="Scegli questa versione"><svg><use href="#heart"/></svg><span>Preferisco questa</span></button>
+</div>
+<p id="detail"></p>
+</section>
+<aside>
+<div class="note"><span>Raccolta</span><span>18 versioni</span></div><nav aria-label="Video"></nav>
+<button id="next"><span></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+</aside>
+</div>
+<footer><span>Le scelte restano su questo dispositivo finché non le condividi.</span><span>Niuexa · Revisione video</span></footer>
+</div>
+</main>
+<dialog id="choices" aria-labelledby="modalName">
+<h2 id="modalName">Le mie scelte<button id="close" aria-label="Chiudi">×</button></h2>
+<p>Seleziona un titolo per rivederlo. Puoi cambiare le tue preferenze in qualsiasi momento.</p>
+<div id="answers"></div>
+<label for="best">Il video migliore in assoluto</label><select id="best"><option value="">Da scegliere</option></select>
+<label for="notes">Commenti</label><textarea rows="2" id="notes" placeholder="Cosa funziona meglio? Cosa cambieresti?" maxlength="800"></textarea>
+<div class="row"><button id="copy" class="ghost">Copia risposte</button><a id="email" class="strong">Scrivi a Gregor ↗</a></div>
+<p id="copied" aria-live="polite">Copia le risposte o apri una bozza nel tuo programma di posta.</p>
+</dialog>
+<script type="module">
+const $=q=>document.querySelector(q), video=$('video'),nav=$('nav'), modal=$('#choices');
+const pressed=(b,state)=>b.setAttribute('aria-pressed',String(state));
+const setText=(q,t)=>$(q).textContent=t;
+const encoder=new TextEncoder(),decoder=new TextDecoder();
+let key;
+// Only encrypted objects are public. The fragment never enters a request.
+const raw=location.hash.slice(1);
+function decode(s){
+ if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s);
+ const b=atob(s),a=new Uint8Array(b.length);
+ for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+ return a;
+}
+async function read(id) {
+ const response=await fetch('./'+id+'.json',{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!response.ok)throw Error('Missing media');
+ const data=decode((await response.json()).payload);
+ const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:encoder.encode(id)},key,data.subarray(12));
+ return new Uint8Array(p);
+}
+// Both original MP4 layouts share one H.264 track. Reinsert the interleaved
+// packets byte for byte, keeping native seeking and a single AV clock.
+function movie(data,audio){
+ const n=new DataView(data.buffer).getUint32(0,true);
+ const info=JSON.parse(decoder.decode(data.subarray(4,n+4)));
+ const layout=info.lens[audio], bytes=new Uint8Array(layout.reduce((s,v)=>s+v,0));
+ let picture=n+4,sound=picture+info.size+(audio?info.split:0),out=0;
+ layout.forEach((v,i)=>{
+  const pos=i%2?picture:sound;
+  bytes.set(data.subarray(pos,pos+v),out); out+=v;
+  if(i%2)picture+=v;else sound+=v;
+ });
+ return new Blob([bytes],{type:'video/mp4'});
+}
+let collection=[],versions=[],address='',which=0,sequence=false;
+let cache,idCache,url,serial=0,wants=false,failed=false,ready=false;
+const selections={},storage='niuexa-screening-v1';
+const fmt=s=>String(s).replace('.',',')+' s';
+const item=()=>collection[which], current=()=>versions[which];
+const audioNames=o=>o.ces?['Senza audio','Con musica']:['Con musica','Solo effetti'];
+function describe(i,c,a){
+ const o=collection[i];
+ return (o.ces?'CES':'V'+(c+1))+' · '+audioNames(o)[a].toLowerCase();
+}
+function value(i=which){const z=versions[i];return [i,z.c,z.a].join('-')}
+function label(v){const [i,c,a]=v.split('-').map(Number);return describe(i,c,a)}
+function answer(v){return collection[Number(v.split('-')[0])].title+' — '+label(v)}
+function store(){
+ try{localStorage.setItem(storage,JSON.stringify({picks:selections,best:$('#best').value,notes:$('#notes').value}))}catch{}
+}
+function refresh(){
+ const mine=selections[which]===value();
+ pressed($('#pick'),mine);setText('#pick span',mine?'Scelta salvata':'Preferisco questa');
+ $('#pick').setAttribute('aria-label',mine?'Rimuovi preferenza':'Preferisco questa versione');
+ setText('#count',Object.keys(selections).length);
+ [...nav.children].forEach((el,i)=>{
+  pressed(el,i===which);
+  el.querySelector('i').classList.toggle('picked',!!selections[i]);
+  el.title=selections[i]?'Preferenza salvata · '+label(selections[i]):collection[i].title;
+ });
+}
+function makeChoice(parent,text,suffix,cb){
+ const b=document.createElement('button');b.textContent=text;
+ if(suffix){const t=document.createElement('span');t.textContent=suffix;b.append(t)}
+ b.onclick=cb;$(parent).append(b);return b
+}
+function draw(){
+ const o=item(), {c,a}=current(),cut=o.cuts[c];
+ setText('#title',o.title);
+ $('#cuts').replaceChildren(); $('#audio').replaceChildren();
+ if(o.ces){
+  const n=document.createElement('span');n.className='note';n.textContent='EN · 48 s · Loop';
+  $('#cuts').append(n);$('#cuts').classList.remove('switch')
+ }else{
+  $('#cuts').classList.add('switch');
+  o.cuts.forEach((m,j)=>pressed(makeChoice('#cuts','V'+(j+1),fmt(m.sec),()=>{
+   stopSequence();if(c!==j){current().c=j;load(true)}else play()
+  }),j===c));
+ }
+ audioNames(o).forEach((text,j)=>pressed(makeChoice('#audio',text,'',()=>{
+  if(a===j)return;
+  const time=video.ended?0:video.currentTime;
+  const start=wants||!video.paused||!$('#poster').hidden;
+  current().a=j; load(start,time);
+ }),a===j));
+ $('#poster img').src=cut.poster;
+ video.poster=cut.poster;
+ setText('#detail',o.ces?'Demo in inglese per il CES. Il video si ripete in automatico.':'V1 dura '+fmt(o.cuts[0].sec)+', V2 dura '+fmt(o.cuts[1].sec)+'. Cambia audio per confrontare i due mix allo stesso punto.');
+ setText('#next span','Successivo · '+collection[(which+1)%collection.length].title);
+ refresh();
+}
+function message(t,bad=false){
+ failed=bad;$('#notice').hidden=!t;$('#notice').classList.toggle('bad',bad);setText('#notice',t)
+}
+function stopSequence(){
+ sequence=false;video.loop=!!item()?.ces&&!video.ended;
+ setText('#all span','Riproduci tutti');$('#all').setAttribute('aria-label','Riproduci tutti i montaggi');
+}
+function failure(){
+ ready=false;wants=false;stopSequence();idCache=null;
+ $('#poster').hidden=false;message('Video non disponibile. Riprova',true);
+}
+function play(){
+ if(failed)return load(true);
+ if(item().ces&&!sequence)video.loop=true;
+ wants=true;
+ if(!ready){message('Caricamento…');return}
+ message('');$('#poster').hidden=true;
+ const token=serial;
+ video.play().catch(err=>{
+  if(token!==serial||err.name==='AbortError')return;
+  wants=false;$('#poster').hidden=false;
+  if(err.name==='NotAllowedError'){message('');return}
+  failure()
+ })
+}
+$('#poster').onclick=play;
+$('#notice').onclick=()=>{if(failed)load(true)};
+async function load(autoplay=false,start=0){
+ const token=++serial;
+ wants=autoplay;ready=false;message(autoplay?'Caricamento…':'');
+ video.pause();video.removeAttribute('src');video.load();
+ if(url){URL.revokeObjectURL(url);url=null}
+ $('#poster').hidden=false;draw();
+ const {c,a}=current(), ref=item().cuts[c].ref;
+ video.loop=item().ces&&!sequence;
+ video.setAttribute('aria-label',item().title+' · '+describe(which,c,a));
+ try{
+  if(idCache!==ref){idCache=ref;cache=read(ref)}
+  const data=await cache;
+  if(token!==serial)return;
+  url=URL.createObjectURL(movie(data,a));video.src=url;
+  if(start>0)video.currentTime=start;
+  ready=true;
+  if(wants)play()
+ }catch{if(token===serial)failure()}
+}
+video.addEventListener('play',()=>{if(ready)wants=true});
+video.addEventListener('pause',()=>{if(ready&&!video.ended)wants=false});
+video.addEventListener('error',()=>{if(ready&&video.error)failure()});
+video.addEventListener('ended',()=>{
+ wants=false;if(!sequence)return;
+ if(current().c+1<item().cuts.length)current().c++;
+ else if(which+1<collection.length){which++;current().c=0}
+ else {stopSequence();return}
+ load(true)
+});
+function go(i,exact){
+ stopSequence();which=i;
+ if(innerWidth<=1050)window.scrollTo(0,0);
+ if(exact){const [,c,a]=exact.split('-').map(Number);versions[i]={c,a}}
+ load(true)
+}
+$('#next').onclick=()=>go((which+1)%collection.length);
+$('#all').onclick=()=>{
+ if(innerWidth<=1050)window.scrollTo(0,0);
+ if(sequence){stopSequence();video.pause();wants=false;return}
+ sequence=true;which=0;current().c=0;
+ setText('#all span','Ferma sequenza');$('#all').setAttribute('aria-label','Ferma sequenza');
+ load(true)
+};
+$('#pick').onclick=()=>{
+ if(selections[which]===value())delete selections[which];else selections[which]=value();
+ refresh();store();
+};
+function summary(){
+ const lines=['Ciao Gregor,','',...collection.map((o,i)=>o.title+' — '+(selections[i]?label(selections[i]):'da valutare'))];
+ if($('#best').value)lines.push('','Il migliore in assoluto per me è '+answer($('#best').value)+'.');
+ if($('#notes').value.trim())lines.push('',$('#notes').value.trim());
+ return lines.join('\n')
+}
+function compose(){
+ $('#email').href='mailto:'+address+'?subject='+encodeURIComponent('Le mie preferenze sui video Niuexa')+'&body='+encodeURIComponent(summary());
+}
+$('#show').onclick=()=>{
+ wants=false;video.pause();stopSequence();
+ $('#answers').replaceChildren();
+ collection.forEach((o,i)=>{
+  const b=makeChoice('#answers',o.title,selections[i]?label(selections[i]):'Scegli →',()=>{modal.close();go(i,selections[i])});
+  if(!selections[i])b.querySelector('span').className='empty'
+ });
+ setText('#copied','Copia le risposte o apri una bozza nel tuo programma di posta.');
+ compose();modal.showModal()
+};
+$('#close').onclick=()=>modal.close();
+$('#notes').oninput=$('#best').onchange=()=>{store();compose()};
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(summary());setText('#copied','Risposte copiate. Incollale nella tua risposta a Gregor.')}
+ catch{const box=document.createElement('textarea');box.readOnly=true;box.value=summary();$('#copied').replaceChildren(box);box.select()}
+};
+async function init(){
+ if(!/^[A-Za-z0-9_-]{43}$/.test(raw)||!crypto.subtle)throw Error('Link');
+ key=await crypto.subtle.importKey('raw',decode(raw.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
+ const info=JSON.parse(decoder.decode(await read('library')));
+ collection=info.items;address=info.address;versions=collection.map(()=>({c:0,a:0}));
+ collection.forEach((o,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<img alt=""><span><b></b><small></small></span><i><svg><use href="#heart"/></svg></i>';
+  b.querySelector('img').src=o.thumb;b.querySelector('b').textContent=o.title;
+  b.querySelector('small').textContent=o.ces?'EN · 48 s · 2 versioni':'IT · 2 montaggi · 2 mix';
+  b.onclick=()=>go(i);nav.append(b);
+  o.cuts.forEach((m,c)=>[0,1].forEach(a=>{
+    const v=[i,c,a].join('-');$('#best').add(new Option(answer(v),v))
+  }));
+ });
+ try{
+  const saved=JSON.parse(localStorage.getItem(storage));
+  if(saved){
+   const valid=new Set([...$('#best').options].map(o=>o.value));
+   collection.forEach((_,i)=>{const v=saved.picks?.[i];if(v&&valid.has(v)&&v.startsWith(i+'-'))selections[i]=v});
+   if(valid.has(saved.best))$('#best').value=saved.best;
+   $('#notes').value=String(saved.notes||'').slice(0,800)
+  }
+ }catch{}
+ $('#locked').hidden=true;$('.tools').hidden=false;$('#studio').hidden=false;
+ await load();
+}
+window.addEventListener('hashchange',()=>location.reload());
+init().catch(()=>{setText('#locked p','Per accedere, apri il link completo ricevuto via email. Se il problema persiste, chiedi a chi lo ha condiviso di inviartelo di nuovo.')});
+</script></body></html>

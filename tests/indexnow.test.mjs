@@ -30,6 +30,7 @@ for (const file of ['deleted.html', 'already-noindex.html', 'private/deleted.htm
 git('mv', 'renamed-old.html', 'renamed-new.html');
 put('edited.html', html('updated'));
 put('added.html', html('new'));
+put('assets/screening/index.html', html('unlisted'));
 put('en/index.html', html('English'));
 put('becomes-noindex.html', '<meta content="noindex, follow" name="robots">retired from search');
 put('becomes-redirect.html', '<meta http-equiv="refresh" content="0; url=/added.html">moved');
@@ -38,7 +39,7 @@ put('build/event-content.mjs', "export const EVENTS = [{slug:'new-event'}];\nexp
 put('eventi-ai-aziende/new-event/index.html', html('new event'));
 git('add', '-A'); git('commit', '-qm', 'after');
 const afterRef = git('rev-parse', 'HEAD');
-const current = ['index.html', 'edited.html', 'added.html', 'renamed-new.html', 'becomes-noindex.html', 'becomes-redirect.html', 'en/index.html', 'eventi-ai-aziende/grazie/index.html', 'eventi-ai-aziende/new-event/index.html'];
+const current = ['assets/screening/index.html', 'index.html', 'edited.html', 'added.html', 'renamed-new.html', 'becomes-noindex.html', 'becomes-redirect.html', 'en/index.html', 'eventi-ai-aziende/grazie/index.html', 'eventi-ai-aziende/new-event/index.html'];
 for (const file of current) put('_site/' + file, readFileSync(join(root, file), 'utf8'));
 put('_site/404.html', html('not found'));
 
