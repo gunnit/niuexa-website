@@ -1,0 +1,133 @@
+/* Press archive. All sources and topic anchors work without JavaScript. */
+.press {
+    --press-ink: #0f2638;
+    --press-teal: #0b6b69;
+    color: var(--press-ink);
+    background: #f6f8f7;
+    padding: 70px 0 0;
+    font-size: 1.0625rem;
+}
+.press a {
+    color: var(--press-teal);
+    text-underline-offset: .22em;
+}
+.press a:focus-visible { outline: 3px solid var(--press-teal); outline-offset: 4px; }
+.press-lead {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    padding-block: clamp(50px, 6vw, 88px);
+}
+.press-label, .press-byline, .press-group time, .press-source small {
+    font: 500 .81rem/1.5 'JetBrains Mono', monospace;
+    color: var(--medium-gray);
+}
+.press .press-label {
+    text-transform: uppercase;
+    color: var(--press-teal);
+    letter-spacing: .12em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.press-label::before { content: ''; width: 35px; border-top: 2px solid currentColor; }
+.press h1 {
+    font-size: clamp(3rem, 6.4vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    font-weight: 500;
+    margin: 20px 0;
+}
+.press h1 span { color: var(--press-teal); display: block; }
+.press h1 + p {
+    max-width: 43ch;
+    font-size: clamp(1.1rem, 1.65vw, 1.32rem);
+    line-height: 1.5;
+}
+.press .press-byline { margin-top: 22px; font-size: .78rem; }
+.press-lead img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.45;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.press-index, .press-end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 24px;
+    align-items: center;
+    border-block: 1px solid var(--border-medium);
+    padding: 11px 0;
+}
+.press-index a, .press-end a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.press-index a::after { content: "↓"; font-size: .92em; }
+.press-index a:hover, .press-end a:hover, .press-group li a:hover .press-story {
+    text-decoration: underline;
+}
+.press-group {
+    display: grid;
+    grid-template-columns: 29% minmax(0, 1fr);
+    gap: 6%;
+    align-items: start;
+    padding-block: clamp(50px, 6vw, 82px);
+}
+.press-group + .press-group { border-top: 1px solid var(--border-medium); }
+.press-context h2 {
+    font-weight: 500;
+    font-size: clamp(1.85rem, 2.8vw, 2.58rem);
+    letter-spacing: -.04em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+.press-context p { margin: 18px 0; color: var(--medium-gray); }
+.press-context a { font-weight: 600; }
+.press-group ul { list-style: none; margin: 0; padding: 0; }
+.press-group li + li { border-top: 1px solid var(--border-light); }
+.press-group li a {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(115px, 22%) 1fr auto 24px;
+    column-gap: clamp(12px, 2vw, 27px);
+    padding: 23px 0;
+    color: inherit;
+    text-decoration: none;
+}
+.press-group li:first-child a { padding-top: 4px; }
+.press-group li:last-child a { padding-bottom: 4px; }
+.press-source { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.press-source small { display: block; font-size: .72rem; margin-top: .3em; }
+.press-story { font-size: 1.1rem; line-height: 1.4; }
+.press-group time { white-space: nowrap; font-size: .76rem; }
+.press-arrow { color: var(--press-teal); font-size: 1.45rem; text-align: right; }
+.press-end { padding-block: 23px 45px; border-bottom: 0; }
+@media (max-width: 990px) {
+    .press-group { grid-template-columns: 1fr; gap: 30px; }
+    .press-context { max-width: 65ch; }
+    .press-index { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+    .press-lead { grid-template-columns: 1fr; gap: 25px; padding-block: 36px 28px; }
+    .press h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); margin-block: 14px; }
+    .press h1 span { display: inline; }
+    .press .press-byline { margin-top: 15px; font-size: .72rem; }
+    .press-lead img { aspect-ratio: 1.85; }
+    .press-index { gap: 0 20px; font-size: 1rem; }
+    .press-group { padding-block: 38px; }
+    .press-group li a { grid-template-columns: 1fr auto 20px; gap: 8px 10px; padding: 20px 0; }
+    .press-source { color: var(--press-teal); }
+    .press-story { grid-row: 2; grid-column: 1 / 3; }
+    .press-arrow { grid-column: 3; grid-row: 1 / 3; }
+    .press-group time { grid-column: 2; grid-row: 1; }
+    .press-context p { margin-block: 12px; }
+}
