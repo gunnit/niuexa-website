@@ -43,12 +43,12 @@ video{display:block;width:100%;height:auto;max-height:100%;aspect-ratio:16/9;obj
 .foot{border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:19px}
 #pick{padding:10px 15px;font-size:16px}#pick[aria-pressed=true]{color:var(--lime);border-color:#a1bb70}
 #pick[aria-pressed=true] svg,.picked svg{fill:currentColor}
-#detail{color:#b4bac2;font-size:16px;margin:0 0 24px}.note{font-size:12px;color:var(--ash);text-transform:uppercase;letter-spacing:.13em;font-weight:600}
+#cuts{flex-shrink:0}.track{font-size:15px;color:#c5cbd0}.title{flex-wrap:wrap}#detail{line-height:1.45;color:#b4bac2;font-size:16px;margin:0 0 24px}.note{font-size:12px;color:var(--ash);text-transform:uppercase;letter-spacing:.13em;font-weight:600}
 aside>div{border-bottom:1px solid var(--rule);margin-bottom:4px}
 nav button{width:100%;justify-content:flex-start;padding:15px 0;text-align:left;gap:15px;border-bottom:1px solid #2c3034}
 nav img{width:38%;max-width:145px;border-radius:7px;aspect-ratio:16/9;object-fit:cover}
 nav span{display:grid;gap:6px;flex:1}
-nav b{font-weight:600;letter-spacing:-.025em;font-size:clamp(17px,1.3vw,20px)}
+nav b{overflow-wrap:anywhere;font-weight:600;letter-spacing:-.025em;font-size:clamp(17px,1.3vw,20px)}
 nav small{font-size:14px;color:var(--ash);letter-spacing:0}
 nav button[aria-pressed=true] img{outline:2px solid var(--lime);outline-offset:2px}
 nav button[aria-pressed=true] b,nav .picked{color:var(--lime)}
@@ -84,7 +84,7 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 <main>
 <header>
 <div class="lockup"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 34 11 18 20 2 11Z M3 17l15 9 15-9 M3 23l15 9 15-9" stroke-width="2.6"/><circle cx="18" cy="11" r="2" fill="currentColor"/></svg><b>NIUEXA</b><span>Sala video</span></div>
-<div class="tools" hidden><button id="all" aria-label="Riproduci tutti i montaggi"><svg viewBox="0 0 24 24"><path d="M3 5h16M3 11h10M3 17h7"/><path d="M16 12v9l6-4.5z" fill="currentColor"/></svg><span>Riproduci tutti</span></button>
+<div class="tools" hidden><button id="all" aria-label="Riproduci i cinque video"><svg viewBox="0 0 24 24"><path d="M3 5h16M3 11h10M3 17h7"/><path d="M16 12v9l6-4.5z" fill="currentColor"/></svg><span>Riproduci tutti</span></button>
 <button id="show" class="strong"><svg><use href="#heart"/></svg>Le mie scelte <span id="count">0</span></button></div>
 </header>
 <div id="locked" role="status"><h1>Sala video</h1><p>Apertura della raccolta…</p><noscript>Attiva JavaScript per guardare i video.</noscript></div>
@@ -103,7 +103,7 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 <p id="detail"></p>
 </section>
 <aside>
-<div class="note"><span>Raccolta</span><span>18 versioni</span></div><nav aria-label="Video"></nav>
+<div class="note"><span>Nuova selezione</span><span>5 video</span></div><nav aria-label="Video"></nav>
 <button id="next"><span></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
 </aside>
 </div>
@@ -114,7 +114,7 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 <h2 id="modalName">Le mie scelte<button id="close" aria-label="Chiudi">×</button></h2>
 <p>Seleziona un titolo per rivederlo. Puoi cambiare le tue preferenze in qualsiasi momento.</p>
 <div id="answers"></div>
-<label for="best">Il video migliore in assoluto</label><select id="best"><option value="">Da scegliere</option></select>
+<label for="best">Il video che preferisci</label><select id="best"><option value="">Da scegliere</option></select>
 <label for="notes">Commenti</label><textarea rows="2" id="notes" placeholder="Cosa funziona meglio? Cosa cambieresti?" maxlength="800"></textarea>
 <div class="row"><button id="copy" class="ghost">Copia risposte</button><a id="email" class="strong">Scrivi a Gregor ↗</a></div>
 <p id="copied" aria-live="polite">Copia le risposte o apri una bozza nel tuo programma di posta.</p>
@@ -156,13 +156,13 @@ function movie(data,audio){
 }
 let collection=[],versions=[],address='',which=0,sequence=false;
 let cache,idCache,url,serial=0,wants=false,failed=false,ready=false;
-const selections={},storage='niuexa-screening-v1';
+const selections={},storage='niuexa-screening-r3';
 const fmt=s=>String(s).replace('.',',')+' s';
 const item=()=>collection[which], current=()=>versions[which];
-const audioNames=o=>o.ces?['Senza audio','Con musica']:['Con musica','Solo effetti'];
+const audioNames=o=>o.single?[o.ces?'Senza audio':'Con musica']:['Con musica','Solo effetti'];
 function describe(i,c,a){
  const o=collection[i];
- return (o.ces?'CES':'V'+(c+1))+' · '+audioNames(o)[a].toLowerCase();
+ return o.single?fmt(o.cuts[c].sec)+' · '+audioNames(o)[a].toLowerCase():'V'+(c+1)+' · '+audioNames(o)[a].toLowerCase();
 }
 function value(i=which){const z=versions[i];return [i,z.c,z.a].join('-')}
 function label(v){const [i,c,a]=v.split('-').map(Number);return describe(i,c,a)}
@@ -172,8 +172,8 @@ function store(){
 }
 function refresh(){
  const mine=selections[which]===value();
- pressed($('#pick'),mine);setText('#pick span',mine?'Scelta salvata':'Preferisco questa');
- $('#pick').setAttribute('aria-label',mine?'Rimuovi preferenza':'Preferisco questa versione');
+ pressed($('#pick'),mine);setText('#pick span',mine?'Scelta salvata':item().single?'Mi piace':'Preferisco questa');
+ $('#pick').setAttribute('aria-label',mine?'Rimuovi preferenza':item().single?'Mi piace':'Preferisco questa versione');
  setText('#count',Object.keys(selections).length);
  [...nav.children].forEach((el,i)=>{
   pressed(el,i===which);
@@ -190,8 +190,8 @@ function draw(){
  const o=item(), {c,a}=current(),cut=o.cuts[c];
  setText('#title',o.title);
  $('#cuts').replaceChildren(); $('#audio').replaceChildren();
- if(o.ces){
-  const n=document.createElement('span');n.className='note';n.textContent='EN · 48 s · Loop';
+ if(o.single){
+  const n=document.createElement('span');n.className='note';n.textContent=(o.ces?'EN · ':'IT · ')+fmt(cut.sec)+(o.ces?' · Loop':'');
   $('#cuts').append(n);$('#cuts').classList.remove('switch')
  }else{
   $('#cuts').classList.add('switch');
@@ -199,7 +199,12 @@ function draw(){
    stopSequence();if(c!==j){current().c=j;load(true)}else play()
   }),j===c));
  }
- audioNames(o).forEach((text,j)=>pressed(makeChoice('#audio',text,'',()=>{
+ $('#audio').classList.toggle('switch',!o.single);
+ if(o.single){
+  const n=document.createElement('span');n.className='track';
+  n.textContent=o.ces?'Senza audio · Loop':'Con musica';
+  $('#audio').append(n);
+ }else audioNames(o).forEach((text,j)=>pressed(makeChoice('#audio',text,'',()=>{
   if(a===j)return;
   const time=video.ended?0:video.currentTime;
   const start=wants||!video.paused||!$('#poster').hidden;
@@ -207,7 +212,7 @@ function draw(){
  }),a===j));
  $('#poster img').src=cut.poster;
  video.poster=cut.poster;
- setText('#detail',o.ces?'Demo in inglese per il CES. Il video si ripete in automatico.':'V1 dura '+fmt(o.cuts[0].sec)+', V2 dura '+fmt(o.cuts[1].sec)+'. Cambia audio per confrontare i due mix allo stesso punto.');
+ setText('#detail',o.detail);
  setText('#next span','Successivo · '+collection[(which+1)%collection.length].title);
  refresh();
 }
@@ -216,7 +221,7 @@ function message(t,bad=false){
 }
 function stopSequence(){
  sequence=false;video.loop=!!item()?.ces&&!video.ended;
- setText('#all span','Riproduci tutti');$('#all').setAttribute('aria-label','Riproduci tutti i montaggi');
+ setText('#all span','Riproduci tutti');$('#all').setAttribute('aria-label','Riproduci i cinque video');
 }
 function failure(){
  ready=false;wants=false;stopSequence();idCache=null;
@@ -251,7 +256,7 @@ async function load(autoplay=false,start=0){
   if(idCache!==ref){idCache=ref;cache=read(ref)}
   const data=await cache;
   if(token!==serial)return;
-  url=URL.createObjectURL(movie(data,a));video.src=url;
+  url=URL.createObjectURL(item().single?new Blob([data],{type:'video/mp4'}):movie(data,a));video.src=url;
   if(start>0)video.currentTime=start;
   ready=true;
   if(wants)play()
@@ -262,8 +267,7 @@ video.addEventListener('pause',()=>{if(ready&&!video.ended)wants=false});
 video.addEventListener('error',()=>{if(ready&&video.error)failure()});
 video.addEventListener('ended',()=>{
  wants=false;if(!sequence)return;
- if(current().c+1<item().cuts.length)current().c++;
- else if(which+1<collection.length){which++;current().c=0}
+ if(which+1<collection.length){which++}
  else {stopSequence();return}
  load(true)
 });
@@ -313,15 +317,15 @@ $('#copy').onclick=async()=>{
 async function init(){
  if(!/^[A-Za-z0-9_-]{43}$/.test(raw)||!crypto.subtle)throw Error('Link');
  key=await crypto.subtle.importKey('raw',decode(raw.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
- const info=JSON.parse(decoder.decode(await read('library')));
- collection=info.items;address=info.address;versions=collection.map(()=>({c:0,a:0}));
+ const info=JSON.parse(decoder.decode(await read('collection-r3')));
+ collection=info.items;address=info.address;versions=collection.map(o=>({c:o.cuts.length-1,a:0}));
  collection.forEach((o,i)=>{
   const b=document.createElement('button');
   b.innerHTML='<img alt=""><span><b></b><small></small></span><i><svg><use href="#heart"/></svg></i>';
   b.querySelector('img').src=o.thumb;b.querySelector('b').textContent=o.title;
-  b.querySelector('small').textContent=o.ces?'EN · 48 s · 2 versioni':'IT · 2 montaggi · 2 mix';
+  b.querySelector('small').textContent=o.single?(o.ces?'EN · ':'IT · ')+fmt(o.cuts[0].sec)+' · '+o.tag:'IT · 2 montaggi · 2 mix';
   b.onclick=()=>go(i);nav.append(b);
-  o.cuts.forEach((m,c)=>[0,1].forEach(a=>{
+  o.cuts.forEach((m,c)=>audioNames(o).forEach((_,a)=>{
     const v=[i,c,a].join('-');$('#best').add(new Option(answer(v),v))
   }));
  });
