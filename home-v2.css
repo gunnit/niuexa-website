@@ -225,6 +225,7 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .plogos img.raw{filter:none;opacity:1;height:40px;border-radius:6px}
 
 /* GUIDES */
+#stampa{background:var(--card)}
 .guides .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
 .guides h2{font-size:clamp(30px,3.4vw,44px);font-weight:400}
 .links{list-style:none;margin:0;padding:0}

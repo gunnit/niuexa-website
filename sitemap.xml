@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://niuexa.ai/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/consulenza-aeo-geo.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -162,17 +162,22 @@
   </url>
   <url>
     <loc>https://niuexa.ai/chi-siamo.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://niuexa.ai/rassegna-stampa.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://niuexa.ai/riconoscimenti.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/consulting.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -352,7 +357,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/gregor-maric.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -362,6 +367,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/eventi-ai-aziende/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/seo-in-pensione-aeo-geo/</loc></url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/ai-agent-processi-aziendali/</loc></url>

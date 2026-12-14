@@ -96,6 +96,7 @@ const footerHTML = `
                     <ul>
                         <li><a href="/chi-siamo.html">Chi Siamo</a></li>
                         <li><a href="/riconoscimenti.html">Riconoscimenti</a></li>
+                        <li><a href="/rassegna-stampa.html">Rassegna stampa</a></li>
                         <li><a href="/contatti.html">Contatti</a></li>
                         <li><a href="/ufficio-milano.html">Ufficio di Milano</a></li>
                         <li><a href="/sede-torino.html">Sede di Torino</a></li>
