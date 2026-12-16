@@ -12,6 +12,7 @@ const catalog = site + '/products.html';
 const org = { '@type': 'Organization', '@id': site + '/#organization', name: 'Niuexa', url: site + '/' };
 const watch = p => `/video-${p.clip}.html`;
 const media = p => `/assets/products/${p.clip}`;
+const asset = (p, ext) => media(p) + ext + (p.revision ? '?v=' + p.revision : '');
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const jsonld = data => `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', ...data }, null, 2).replaceAll('<', '\\u003c')}\n    </script>`;
 
@@ -34,7 +35,7 @@ function video(p) {
   return {
     '@type': 'VideoObject', '@id': url + '#video', url,
     name: p.title, description: p.summary, inLanguage: 'it-IT',
-    thumbnailUrl: site + media(p) + '.webp', contentUrl: site + media(p) + '.mp4',
+    thumbnailUrl: site + asset(p, '.webp'), contentUrl: site + asset(p, '.mp4'),
     duration: `PT${p.seconds}S`, uploadDate: published,
     publisher: org, about: { '@id': catalog + '#' + p.id, name: p.name }
   };
@@ -44,8 +45,8 @@ function player(p, lazy = false) {
   const label = escape(p.title);
   return `<div class="product-film">
         <video playsinline controls preload="none"${lazy ? ' loading="lazy"' : ''} width="1280" height="720" aria-label="${label}"
-               poster="${media(p)}.webp" src="${media(p)}.mp4">
-          <a href="${media(p)}.mp4">Guarda il video di ${escape(p.name)}</a>
+               poster="${asset(p, '.webp')}" src="${asset(p, '.mp4')}">
+          <a href="${asset(p, '.mp4')}">Guarda il video di ${escape(p.name)}</a>
         </video>
         <button type="button" class="film-start" hidden aria-label="Riproduci il video di ${escape(p.name)}, ${p.seconds} secondi">
           <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="white"/><path d="M19 14.5 35 24 19 33.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -75,13 +76,13 @@ function page({ title, summary, url, graph, main, preview, extra = '' }) {
     <meta property="og:url" content="${url}">
     <meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(summary)}">
-    <meta property="og:image" content="${site + media(preview)}.webp">
+    <meta property="og:image" content="${site + asset(preview, '.webp')}">
     <meta property="og:image:alt" content="${escape(preview.title)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@niuexa">
     <meta name="twitter:title" content="${escape(title)}">
     <meta name="twitter:description" content="${escape(summary)}">
-    <meta name="twitter:image" content="${site + media(preview)}.webp">
+    <meta name="twitter:image" content="${site + asset(preview, '.webp')}">
     ${jsonld({ '@graph': [org, ...graph] })}`;
   emit(url.slice(site.length + 1), template.replace('{{head}}', () => head).replace('{{main}}', () => main));
 }

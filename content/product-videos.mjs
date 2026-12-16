@@ -53,45 +53,48 @@ export const products = [
     id: 'marketing-agent', name: 'Agente Marketing AI', short: 'Marketing', category: 'Contenuti e campagne',
     description: 'Da un unico brief, l’agente prepara bozze diverse per il blog, la newsletter e i social. Il team controlla i contenuti, li adatta al tono del marchio e decide cosa pubblicare.',
     links: [['Scopri l’agente', '/landing-marketing-agent.html'], ['Guarda il corso', '/corso-ai-marketing-agent.html']],
-    clip: 'marketing', seconds: 16, title: 'Agente Marketing AI, da un brief a tre bozze',
-    summary: 'Un webinar sui resi da promuovere su tre canali. L’Agente Marketing AI prepara bozze per blog, newsletter e LinkedIn che il team può rivedere.',
+    clip: 'marketing', revision: 2, seconds: 32, title: 'Agente Marketing AI, da un brief a tre bozze',
+    summary: 'Come si lancia una nuova aranciata? Da un brief l’Agente Marketing AI prepara tre bozze per blog, newsletter e social. Il team le rilegge e le approva.',
     story: [
-      'Il team marketing vuole invitare i negozianti a un webinar sulla gestione dei resi. Prepara un solo brief con pubblico, tema e obiettivo.',
-      'L’agente usa le stesse informazioni per tre bozze diverse. Prepara un testo per il blog, un invito per la newsletter e un post per LinkedIn.',
-      'Il team rivede i messaggi prima di approvarli per la pubblicazione.'
+      'Venerdì alle 18 il chiosco sulla spiaggia organizza un assaggio di Ora!, un’aranciata immaginaria. Il team chiede all’Agente Marketing AI di preparare il lancio.',
+      'Per il blog l’agente propone il titolo «Come nasce l’aranciata Ora!». Nella newsletter invita i lettori al chiosco indicando giorno e ora.',
+      'Il post social si apre con una domanda. «Hai mai bevuto un tramonto?» Il team rilegge i tre testi e li approva.'
     ]
   },
   {
     id: 'sales-agent', name: 'Agente Vendite AI', short: 'Vendite', category: 'Gestione dei contatti commerciali',
     description: 'L’agente ordina le richieste in base alle priorità del team commerciale. Raccoglie i dettagli nel CRM e propone una risposta che il venditore può modificare prima dell’invio.',
     links: [['Scopri l’agente', '/landing-sales-agent.html'], ['Richiedi una demo', '/landing-sales-agent.html#demo']],
-    clip: 'vendite', seconds: 16, title: 'Agente Vendite AI, dal modulo alla risposta',
-    summary: 'Un cliente chiede una demo dal sito. L’Agente Vendite AI segnala la priorità nel CRM e propone una risposta che il commerciale può approvare.',
+    clip: 'vendite', revision: 2, seconds: 32, title: 'Agente Vendite AI, un preventivo per 12 bici',
+    summary: 'Un rivenditore chiede un preventivo per 12 bici da corsa entro domani. L’Agente Vendite AI nota che mancano le taglie e prepara una domanda per il cliente.',
     story: [
-      'Dal modulo sul sito arriva una richiesta. «Vorremmo una demo del CRM entro venerdì.»',
-      'L’agente registra la richiesta nel CRM e le assegna priorità alta perché la scadenza è vicina. Propone di rispondere «Giovedì alle 10 va bene?». Il commerciale decide se inviare il messaggio.'
+      'Giovedì 15 aprile un rivenditore chiede a un’officina un preventivo per 12 bici da corsa entro il giorno successivo.',
+      'L’Agente Vendite AI segnala nel CRM che la richiesta va seguita in giornata. Mancano le taglie dei telai. L’agente propone di chiedere «Quante bici vi servono per ciascuna taglia?».',
+      'Il commerciale approva e invia la domanda. Il rivenditore risponde indicando 4 bici di taglia S, 6 di taglia M e 2 di taglia L. Ora l’officina può preparare il preventivo.'
     ]
   },
   {
     id: 'voice-agent', name: 'Agente Vocale AI', short: 'Voce', category: 'Assistenza telefonica',
     description: 'L’agente risponde al telefono, raccoglie la richiesta e prepara le modifiche a ordini o appuntamenti. Una persona le conferma prima che entrino nel CRM o nel gestionale.',
     links: [['Scopri l’agente', '/landing-voice-agent.html'], ['Richiedi una demo', '/landing-voice-agent.html#demo']],
-    clip: 'voce', seconds: 16, title: 'Agente Vocale AI, cambio di appuntamento al telefono',
-    summary: 'Un cliente chiama per spostare un appuntamento. L’Agente Vocale AI prepara la variazione e un operatore la conferma prima di aggiornare il CRM.',
+    clip: 'voce', revision: 2, seconds: 32, title: 'Agente Vocale AI, come spostare una prenotazione',
+    summary: 'Il treno è in ritardo. Un cliente telefona al ristorante per spostare la cena. L’Agente Vocale AI prepara la modifica e un operatore conferma il nuovo orario.',
     story: [
-      'Un cliente telefona per spostare l’appuntamento di mercoledì dalle 10 alle 15. L’agente raccoglie la richiesta e prepara il nuovo orario.',
-      'L’operatore può confrontare i due orari. La modifica entra nel CRM dopo la sua conferma.'
+      'Il treno è in ritardo e il tavolo per due è prenotato per venerdì alle 19:30. Il cliente chiama il ristorante e chiede «Possiamo fare alle 20:30?».',
+      'L’Agente Vocale AI raccoglie la richiesta e prepara il cambio di orario. Un operatore controlla la prenotazione e conferma la modifica.',
+      'Solo a quel punto si aggiorna il CRM. Alle 20:30 il tavolo sul lago è pronto per due.'
     ]
   },
   {
     id: 'dvr-automatico', name: 'DVR automatico', category: 'Documenti per la sicurezza sul lavoro',
     description: 'DVR automatico organizza i dati aziendali e le schede di sicurezza per preparare una bozza del Documento di Valutazione dei Rischi (DVR). Il professionista verifica le informazioni e completa il documento.',
     links: [['Parliamo del tuo DVR', '/contatti.html#form-column']],
-    clip: 'dvr', seconds: 16, title: 'DVR automatico, dalle schede alla bozza',
-    summary: 'Dai dati di un’officina e dalle schede di sicurezza alla bozza del Documento di Valutazione dei Rischi, da verificare con il professionista.',
+    clip: 'dvr', revision: 2, seconds: 32, title: 'DVR automatico, la bozza per una falegnameria',
+    summary: 'Una falegnameria con sei addetti raccoglie i dati del laboratorio e le schede di sicurezza. DVR automatico prepara una bozza che il professionista verifica.',
     story: [
-      'L’esempio parte dai dati di un’officina immaginaria e dalle sue schede di sicurezza. DVR automatico raccoglie le informazioni in una bozza del Documento di Valutazione dei Rischi.',
-      'Il professionista confronta la bozza con le fonti e verifica quali informazioni occorre integrare prima di completare il documento.'
+      'Da dove si parte per preparare il Documento di Valutazione dei Rischi (DVR) di una falegnameria? Nell’esempio il laboratorio ha sei addetti e usa colla e vernice.',
+      'DVR automatico riunisce in una bozza i dati aziendali e le informazioni delle schede di sicurezza dei due prodotti.',
+      'Il professionista controlla i dati, tra cui il numero degli addetti, e completa il documento.'
     ]
   }
 ];

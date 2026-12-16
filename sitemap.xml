@@ -363,11 +363,11 @@
     <loc>https://niuexa.ai/video-marketing.html</loc>
     <lastmod>2026-12-16</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://niuexa.ai/assets/products/marketing.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/marketing.webp?v=2</video:thumbnail_loc>
       <video:title>Agente Marketing AI, da un brief a tre bozze</video:title>
-      <video:description>Un webinar sui resi da promuovere su tre canali. L’Agente Marketing AI prepara bozze per blog, newsletter e LinkedIn che il team può rivedere.</video:description>
-      <video:content_loc>https://niuexa.ai/assets/products/marketing.mp4</video:content_loc>
-      <video:duration>16</video:duration>
+      <video:description>Come si lancia una nuova aranciata? Da un brief l’Agente Marketing AI prepara tre bozze per blog, newsletter e social. Il team le rilegge e le approva.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/marketing.mp4?v=2</video:content_loc>
+      <video:duration>32</video:duration>
       <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
@@ -375,11 +375,11 @@
     <loc>https://niuexa.ai/video-vendite.html</loc>
     <lastmod>2026-12-16</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://niuexa.ai/assets/products/vendite.webp</video:thumbnail_loc>
-      <video:title>Agente Vendite AI, dal modulo alla risposta</video:title>
-      <video:description>Un cliente chiede una demo dal sito. L’Agente Vendite AI segnala la priorità nel CRM e propone una risposta che il commerciale può approvare.</video:description>
-      <video:content_loc>https://niuexa.ai/assets/products/vendite.mp4</video:content_loc>
-      <video:duration>16</video:duration>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/vendite.webp?v=2</video:thumbnail_loc>
+      <video:title>Agente Vendite AI, un preventivo per 12 bici</video:title>
+      <video:description>Un rivenditore chiede un preventivo per 12 bici da corsa entro domani. L’Agente Vendite AI nota che mancano le taglie e prepara una domanda per il cliente.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/vendite.mp4?v=2</video:content_loc>
+      <video:duration>32</video:duration>
       <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
@@ -387,11 +387,11 @@
     <loc>https://niuexa.ai/video-voce.html</loc>
     <lastmod>2026-12-16</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://niuexa.ai/assets/products/voce.webp</video:thumbnail_loc>
-      <video:title>Agente Vocale AI, cambio di appuntamento al telefono</video:title>
-      <video:description>Un cliente chiama per spostare un appuntamento. L’Agente Vocale AI prepara la variazione e un operatore la conferma prima di aggiornare il CRM.</video:description>
-      <video:content_loc>https://niuexa.ai/assets/products/voce.mp4</video:content_loc>
-      <video:duration>16</video:duration>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/voce.webp?v=2</video:thumbnail_loc>
+      <video:title>Agente Vocale AI, come spostare una prenotazione</video:title>
+      <video:description>Il treno è in ritardo. Un cliente telefona al ristorante per spostare la cena. L’Agente Vocale AI prepara la modifica e un operatore conferma il nuovo orario.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/voce.mp4?v=2</video:content_loc>
+      <video:duration>32</video:duration>
       <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
@@ -399,11 +399,11 @@
     <loc>https://niuexa.ai/video-dvr.html</loc>
     <lastmod>2026-12-16</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://niuexa.ai/assets/products/dvr.webp</video:thumbnail_loc>
-      <video:title>DVR automatico, dalle schede alla bozza</video:title>
-      <video:description>Dai dati di un’officina e dalle schede di sicurezza alla bozza del Documento di Valutazione dei Rischi, da verificare con il professionista.</video:description>
-      <video:content_loc>https://niuexa.ai/assets/products/dvr.mp4</video:content_loc>
-      <video:duration>16</video:duration>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/dvr.webp?v=2</video:thumbnail_loc>
+      <video:title>DVR automatico, la bozza per una falegnameria</video:title>
+      <video:description>Una falegnameria con sei addetti raccoglie i dati del laboratorio e le schede di sicurezza. DVR automatico prepara una bozza che il professionista verifica.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/dvr.mp4?v=2</video:content_loc>
+      <video:duration>32</video:duration>
       <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
