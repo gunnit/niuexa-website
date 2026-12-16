@@ -1,0 +1,104 @@
+/* Only the rows that include the association marks. Keep their original
+   colours on white, including on the dark Italian homepage. */
+.affiliations .membership {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    padding: 8px;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+    text-decoration: none;
+}
+
+.affiliations .membership img {
+    width: 100%;
+    max-width: 154px;
+    height: 56px;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+}
+
+.affiliations .membership span {
+    max-width: 18ch;
+}
+
+.membership:hover span,
+.membership:focus-visible span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.membership:focus-visible {
+    outline: 3px solid #0e9c9a;
+    outline-offset: 3px;
+}
+
+.partners-grid.affiliations {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.partners-grid.affiliations .partner-logo {
+    width: auto;
+    height: auto;
+    min-height: 100px;
+}
+
+.partners-grid.affiliations .membership {
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--dark-gray);
+}
+
+.fairs:has(.affiliations) {
+    align-items: center;
+}
+
+.plogos.affiliations {
+    display: grid;
+    grid-template-columns: 1fr 1fr .8fr .65fr 1.85fr 1.85fr .55fr 1.25fr;
+    gap: 14px;
+    align-items: center;
+}
+
+.plogos.affiliations > img {
+    justify-self: center;
+    object-fit: contain;
+}
+
+.plogos.affiliations .membership {
+    padding: 0;
+    color: #fff;
+}
+
+.plogos.affiliations .membership img {
+    padding: 3px 6px;
+    height: 60px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+@media (max-width: 1179px) {
+    .plogos.affiliations {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .partners-grid.affiliations {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .plogos.affiliations,
+    .partners-grid.affiliations {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
