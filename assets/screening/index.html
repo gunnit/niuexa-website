@@ -28,6 +28,9 @@ svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 h1,h2,h3{font-family:Space,Hanken,Arial,sans-serif;letter-spacing:-.05em;line-height:1.1;margin:0;font-weight:500}
 h1{font-size:clamp(27px,2.7vw,44px)}
 .title,aside>div{min-height:51px;margin:0 0 15px}
+.edition{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--lime)}
+.edition time{color:#c6cbd0;font-weight:400;border-left:1px solid #494f53;padding-left:12px}
+aside .note span:first-child{color:var(--lime)}
 .switch{background:#242629;border-radius:10px;padding:4px;gap:4px}
 .switch button{border-radius:7px;min-height:36px;font-weight:600;padding:7px 13px;font-size:15px;color:#c4c7ce}
 .switch button[aria-pressed=true]{color:white;background:#45484d;box-shadow:0 1px 5px #1114}
@@ -89,6 +92,7 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 </header>
 <div id="locked" role="status"><h1>Sala video</h1><p>Apertura della raccolta…</p><noscript>Attiva JavaScript per guardare i video.</noscript></div>
 <div id="studio" hidden>
+<div class="edition"><span>Revisione 3</span><time datetime="2026-12-14">14 dicembre 2026</time></div>
 <div class="grid">
 <section>
 <div class="title"><h1 id="title"></h1><div id="cuts" class="switch" role="group" aria-label="Montaggio"></div></div>
@@ -103,7 +107,7 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 <p id="detail"></p>
 </section>
 <aside>
-<div class="note"><span>Nuova selezione</span><span>5 video</span></div><nav aria-label="Video"></nav>
+<div class="note"><span>4 nuovi · 1 invariato</span><span>5 video</span></div><nav aria-label="Video"></nav>
 <button id="next"><span></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
 </aside>
 </div>
@@ -134,7 +138,7 @@ function decode(s){
  return a;
 }
 async function read(id) {
- const response=await fetch('./'+id+'.json',{credentials:'omit',referrerPolicy:'no-referrer'});
+ const response=await fetch('./'+id+'.json',{credentials:'omit',referrerPolicy:'no-referrer',cache:id.startsWith('collection-')?'no-store':'default'});
  if(!response.ok)throw Error('Missing media');
  const data=decode((await response.json()).payload);
  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:encoder.encode(id)},key,data.subarray(12));
@@ -323,7 +327,7 @@ async function init(){
   const b=document.createElement('button');
   b.innerHTML='<img alt=""><span><b></b><small></small></span><i><svg><use href="#heart"/></svg></i>';
   b.querySelector('img').src=o.thumb;b.querySelector('b').textContent=o.title;
-  b.querySelector('small').textContent=o.single?(o.ces?'EN · ':'IT · ')+fmt(o.cuts[0].sec)+' · '+o.tag:'IT · 2 montaggi · 2 mix';
+  b.querySelector('small').textContent=o.single?(o.ces?'EN · ':'IT · ')+fmt(o.cuts[0].sec)+' · '+o.tag:'Invariato · 2 montaggi · 2 mix';
   b.onclick=()=>go(i);nav.append(b);
   o.cuts.forEach((m,c)=>audioNames(o).forEach((_,a)=>{
     const v=[i,c,a].join('-');$('#best').add(new Option(answer(v),v))
