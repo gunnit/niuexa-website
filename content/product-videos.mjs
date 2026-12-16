@@ -62,6 +62,20 @@ export const products = [
     ]
   },
   {
+    id: 'retail-intelligence', name: 'Retail Intelligence', short: 'Retail', category: 'Moda e accessori · Progetto pilota',
+    description: 'Quali borse o scarpe rischiano di restare in magazzino? Questo modulo dell’Agente Marketing AI analizza scorte, vendite e fonti citate da ChatGPT, Gemini e Perplexity. Crea e pubblica in automatico guide basate sul tuo catalogo, poi verifica se le risposte citano il tuo sito.',
+    links: [['Richiedi una demo', '/landing-marketing-agent.html#demo'], ['Scopri l’Agente Marketing AI', '/landing-marketing-agent.html']],
+    clip: 'retail-intelligence', seconds: 76, title: 'Retail Intelligence, 84 borse da vendere in 6 settimane',
+    summary: 'Con dati simulati, segui la boutique Via Nove dalle scorte di fine stagione alla pubblicazione di una guida e alla verifica delle citazioni nelle risposte AI.',
+    story: [
+      'Mancano sei settimane alla fine della stagione. La boutique immaginaria Via Nove ha in magazzino 84 borse Livia a 189 € l’una. Ne vende tre a settimana. A questo ritmo ne resteranno 66.',
+      '«Quale borsa in pelle nera scegliere per l’ufficio sotto i 200 €?» È una delle dieci domande che Retail Intelligence pone a ChatGPT, Gemini e Perplexity. AEO Analyzer rileva che nessuna delle 30 risposte cita Via Nove. Le guide citate spiegano cosa entra nella borsa.',
+      'Dalle foto e dalle misure del catalogo, l’Agente Marketing AI prepara una guida originale con un link a Livia. Mostra che nella borsa entrano un’agenda A5, un portafoglio e un ombrello pieghevole. Se la guida supera i controlli concordati con il negozio, l’agente la pubblica in automatico.',
+      'Nella simulazione, quando il modulo ripete le domande, 5 risposte su 30 citano la guida. Il negozio registra anche 42 visite dagli assistenti AI e 3 ordini durante quelle visite. Per misurare l’effetto sulle vendite occorre un confronto con articoli simili.',
+      'Quando le scorte di Livia scendono sotto la soglia stabilita dal negozio, l’agente sospende la promozione della borsa e dà la precedenza ai mocassini Dario.'
+    ]
+  },
+  {
     id: 'sales-agent', name: 'Agente Vendite AI', short: 'Vendite', category: 'Gestione dei contatti commerciali',
     description: 'L’agente ordina le richieste in base alle priorità del team commerciale. Raccoglie i dettagli nel CRM e propone una risposta che il venditore può modificare prima dell’invio.',
     links: [['Scopri l’agente', '/landing-sales-agent.html'], ['Richiedi una demo', '/landing-sales-agent.html#demo']],
@@ -100,7 +114,7 @@ export const products = [
 ];
 
 export const questions = [
-  ['Quale prodotto AI fa per me?', 'Per capire se gli assistenti AI citano la tua azienda, scegli AEO Analyzer. Per rispondere ai clienti usando i tuoi documenti, scegli ChatAziendale. Keel serve a interrogare i dati Amazon e Liberabot a gestire gli inviti. Gli agenti coprono marketing, vendite e telefonate. DVR automatico prepara una bozza da verificare.'],
+  ['Quale prodotto AI fa per me?', 'Per capire se gli assistenti AI citano la tua azienda, scegli AEO Analyzer. Per rispondere ai clienti usando i tuoi documenti, scegli ChatAziendale. Keel serve a interrogare i dati Amazon e Liberabot a gestire gli inviti. Gli agenti coprono marketing, vendite e telefonate. Retail Intelligence ti aiuta a promuovere gli articoli che si vendono più lentamente. DVR automatico prepara una bozza da verificare.'],
   ['Quanto costa un agente AI?', 'La prima chiamata di 30 minuti è gratuita. Dopo aver verificato il volume di lavoro, i sistemi da collegare e le regole di approvazione, Niuexa prepara un preventivo scritto con i costi di avvio, utilizzo e assistenza.'],
   ['Si integra con il mio CRM?', 'Sì, se il CRM offre le API o i connettori necessari. Prima di iniziare verifichiamo quali dati l’agente può leggere, quali può modificare e quali azioni richiedono l’approvazione di una persona.'],
   ['Come si gestiscono i dati?', 'Prima di attivare l’agente definiamo con te quali fonti può usare, chi può accedere ai dati, dove vengono trattati e per quanto tempo si conservano. Per la prova possiamo usare dati di esempio o anonimizzati.'],
