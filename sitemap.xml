@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://niuexa.ai/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -307,9 +307,107 @@
   </url>
   <url>
     <loc>https://niuexa.ai/products.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
+  <!-- Product videos -->
+  <url>
+    <loc>https://niuexa.ai/video-aeo-analyzer.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/aeo-analyzer.webp</video:thumbnail_loc>
+      <video:title>AEO Analyzer e la domanda sul caffè per la moka</video:title>
+      <video:description>Una domanda sul caffè per la moka diventa un brief per una guida. AEO Analyzer confronta le citazioni del marchio in cinque assistenti AI. Dati simulati.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/aeo-analyzer.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-chataziendale.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/chataziendale.webp</video:thumbnail_loc>
+      <video:title>ChatAziendale e la valigia dopo il check-out</video:title>
+      <video:description>Un ospite vuole lasciare la valigia dopo il check-out. ChatAziendale trova la regola nella guida dell’hotel e indica il passaggio nel PDF.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/chataziendale.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-keel.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/keel.webp</video:thumbnail_loc>
+      <video:title>Keel trova le campagne Amazon Ads sopra soglia</video:title>
+      <video:description>Quali campagne Amazon Ads superano il 30% di ACOS? Keel collega l’agente AI ai dati pubblicitari per preparare un report in Google Sheets.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/keel.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-liberabot.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/liberabot.webp</video:thumbnail_loc>
+      <video:title>Liberabot trova gli invitati che non hanno risposto</video:title>
+      <video:description>Su 120 invitati, 16 devono ancora rispondere. Liberabot distingue le conferme dalle rinunce e attiva un promemoria solo per chi è in attesa.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/liberabot.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-marketing.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/marketing.webp</video:thumbnail_loc>
+      <video:title>Agente Marketing AI, da un brief a tre bozze</video:title>
+      <video:description>Un webinar sui resi da promuovere su tre canali. L’Agente Marketing AI prepara bozze per blog, newsletter e LinkedIn che il team può rivedere.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/marketing.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-vendite.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/vendite.webp</video:thumbnail_loc>
+      <video:title>Agente Vendite AI, dal modulo alla risposta</video:title>
+      <video:description>Un cliente chiede una demo dal sito. L’Agente Vendite AI segnala la priorità nel CRM e propone una risposta che il commerciale può approvare.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/vendite.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-voce.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/voce.webp</video:thumbnail_loc>
+      <video:title>Agente Vocale AI, cambio di appuntamento al telefono</video:title>
+      <video:description>Un cliente chiama per spostare un appuntamento. L’Agente Vocale AI prepara la variazione e un operatore la conferma prima di aggiornare il CRM.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/voce.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-dvr.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/dvr.webp</video:thumbnail_loc>
+      <video:title>DVR automatico, dalle schede alla bozza</video:title>
+      <video:description>Dai dati di un’officina e dalle schede di sicurezza alla bozza del Documento di Valutazione dei Rischi, da verificare con il professionista.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/dvr.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <!-- End Product videos -->
   <url>
     <loc>https://niuexa.ai/research.html</loc>
     <lastmod>2026-11-06</lastmod>

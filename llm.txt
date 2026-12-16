@@ -39,12 +39,15 @@
 - Project length depends on scope, data quality, integrations and testing; it is set after the analysis, together with the work plan
 
 ### AI Products & Agents
-- [AI Products](https://niuexa.ai/products.html): AI agents for sales, marketing and customer service, connected to CRM and management software
+- [Prodotti AI per le aziende](https://niuexa.ai/products.html): otto soluzioni Niuexa, con un video e una descrizione in italiano per ciascun caso d’uso. I video sono esempi illustrativi.
 - [AI Products (English)](https://niuexa.ai/en/products.html): Products page in English
-- Sales Agent: automation of steps in the sales funnel, with a person approving critical actions
-- Marketing Agent: drafting content for several channels and supporting campaigns, with human approval of messages
-- Voice Agent: AI phone agent for well-defined customer-service requests; languages, telephony and hours covered depend on the configuration and are tested on representative calls before go-live
-- [ChatAziendale](https://niuexa.ai/chat-aziendale.html): No-code AI chatbot trained on your business documents and website. Answers grounded in your content, with sources cited; encrypted data. Free / €29 Pro / €149 Business. Live product at chataziendale.it
+- [AEO Analyzer](https://aeo.niuexa.ai/?lang=it): checks site readiness for AI search and tracks brand mentions in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. [Video example](https://niuexa.ai/video-aeo-analyzer.html) with simulated data.
+- [Agente Vendite AI](https://niuexa.ai/landing-sales-agent.html): lead prioritization in the CRM and suggested replies for a salesperson to review.
+- [Agente Marketing AI](https://niuexa.ai/landing-marketing-agent.html): drafting content for several channels with human approval before publication.
+- [Agente Vocale AI](https://niuexa.ai/landing-voice-agent.html): customer calls and appointment requests. A person approves changes to customer records.
+- [Liberabot](https://niuexa.ai/products.html#liberabot): event invitations, registration, RSVPs and reminders for guests who have yet to respond.
+- [DVR automatico](https://niuexa.ai/products.html#dvr-automatico): prepares a draft Italian Documento di Valutazione dei Rischi from company information and safety data sheets for professional review.
+- [ChatAziendale](https://niuexa.ai/chat-aziendale.html): No-code AI chatbot trained on your business documents and website. Answers grounded in your content, with sources cited; encrypted data. Live product at chataziendale.it
 - [Keel](https://niuexa.ai/keel.html): MCP layer connecting Amazon Seller Central, Vendor Central, SP-API, Ads API and Brand Analytics to AI agents like Claude and ChatGPT. Multi-account, multi-marketplace natural-language queries. Live product at keelai.it
 
 ### AI Training Programs

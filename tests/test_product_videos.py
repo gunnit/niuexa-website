@@ -1,0 +1,75 @@
+"""Product videos must be discoverable and playable from the shipped HTML alone."""
+import json
+import subprocess
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://niuexa.ai"
+NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+      "v": "http://www.google.com/schemas/sitemap-video/1.1"}
+
+
+class Players(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.players = []
+        self.links = []
+        self.schema = []
+        self.is_schema = False
+        self.feed((ROOT / path).read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "video":
+            self.players.append(attrs)
+        elif tag == "a":
+            self.links.append(attrs.get("href"))
+        elif tag == "script":
+            self.is_schema = attrs.get("type") == "application/ld+json"
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.is_schema = False
+
+    def handle_data(self, data):
+        if self.is_schema:
+            obj = json.loads(data)
+            self.schema.extend(obj if isinstance(obj, list) else obj.get("@graph", [obj]))
+
+
+class ProductVideoTests(unittest.TestCase):
+    def test_generated_pages_are_current(self):
+        subprocess.run(["node", "build/product-videos.mjs", "--check"], cwd=ROOT, check=True)
+
+    def test_catalog_watch_pages_and_sitemap_agree(self):
+        catalog = Players("products.html")
+        home = Players("index.html")
+        sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+        listing, = (item for item in catalog.schema if item.get("@type") == "ItemList")
+        self.assertEqual(len(catalog.players), listing["numberOfItems"])
+        self.assertEqual(len({p["src"] for p in catalog.players}), 8)
+        self.assertEqual([p["src"] for p in home.players], ["/assets/products/aeo-analyzer.mp4"])
+        for player, item in zip(catalog.players, listing["itemListElement"], strict=True):
+            with self.subTest(product=item["item"]["name"]):
+                url = item["item"]["subjectOf"]["@id"].split("#")[0]
+                self.assertIn(url.removeprefix(SITE), catalog.links)
+                watch = Players(url.removeprefix(SITE + "/"))
+                video, = (node for node in watch.schema if node.get("@type") == "VideoObject")
+                entry, = sitemap.findall(f"s:url[s:loc='{url}']/v:video", NS)
+                for prop, field in [("contentUrl", "content_loc"), ("thumbnailUrl", "thumbnail_loc"),
+                                    ("name", "title"), ("uploadDate", "publication_date")]:
+                    self.assertEqual(video[prop], entry.findtext(f"v:{field}", namespaces=NS))
+                seconds = entry.findtext("v:duration", namespaces=NS)
+                self.assertEqual(video["duration"], f"PT{seconds}S")
+                self.assertEqual(len(watch.players), 1)
+                for media in [player, watch.players[0]]:
+                    self.assertEqual(media["preload"], "none")
+                    self.assertNotIn("autoplay", media)
+                    self.assertIn("controls", media)
+                    self.assertIn("playsinline", media)
+                    self.assertEqual(SITE + media["src"], video["contentUrl"])
+                    self.assertEqual(SITE + media["poster"], video["thumbnailUrl"])

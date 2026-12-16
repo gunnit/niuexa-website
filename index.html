@@ -88,7 +88,9 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="home-v2.css?v=2026121601">
+    <link rel="stylesheet" href="home-v2.css?v=2026121602">
+    <link rel="stylesheet" href="/product-film.css?v=2026121601">
+    <script defer src="/product-film.js?v=2026121601"></script>
     <link rel="preload" as="image" href="/img/home/hero-1920.webp" imagesrcset="/img/home/hero-960.webp 960w, /img/home/hero-1920.webp 1920w" imagesizes="100vw">
 
     <!-- Schema.org JSON-LD -->
@@ -269,15 +271,16 @@
             "isPartOf": {"@id": "https://niuexa.ai/#website"},
             "about": {"@id": "https://niuexa.ai/#organization"},
             "datePublished": "2026-07-14",
-            "dateModified": "2026-12-14",
+            "dateModified": "2026-12-16",
             "description": "Niuexa misura un processo aziendale com'è, lo automatizza con agenti AI sui sistemi già in uso e rimisura il risultato.",
+            "video": {"@id": "https://niuexa.ai/video-aeo-analyzer.html#video"},
             "primaryImageOfPage": {
                 "@type": "ImageObject",
                 "url": "https://niuexa.ai/img/niuexalogo.png"
             },
             "speakable": {
                 "@type": "SpeakableSpecification",
-                "cssSelector": [".hero-title", ".hero-subtitle"]
+                "cssSelector": ["#h1", ".hero .sub"]
             }
         },
         {
@@ -370,6 +373,33 @@
     </script>
 
 
+    <!-- AEO film metadata -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://niuexa.ai/video-aeo-analyzer.html#video",
+  "url": "https://niuexa.ai/video-aeo-analyzer.html",
+  "name": "AEO Analyzer e la domanda sul caffè per la moka",
+  "description": "Una domanda sul caffè per la moka diventa un brief per una guida. AEO Analyzer confronta le citazioni del marchio in cinque assistenti AI. Dati simulati.",
+  "inLanguage": "it-IT",
+  "thumbnailUrl": "https://niuexa.ai/assets/products/aeo-analyzer.webp",
+  "contentUrl": "https://niuexa.ai/assets/products/aeo-analyzer.mp4",
+  "duration": "PT40S",
+  "uploadDate": "2026-12-16",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://niuexa.ai/#organization",
+    "name": "Niuexa",
+    "url": "https://niuexa.ai/"
+  },
+  "about": {
+    "@id": "https://niuexa.ai/products.html#aeo-analyzer",
+    "name": "AEO Analyzer"
+  }
+}
+    </script>
+    <!-- End AEO film metadata -->
     <meta name="msvalidate.01" content="CDC518F62EDD051FE1738DD26855F058">
 </head>
 <body class="home-page home-v2">
@@ -499,9 +529,23 @@
 <a class="more" href="/training.html">Scopri la formazione →</a></div>
 </article>
 <article class="row rise">
-<div class="ph prod"><span class="chip">Prodotti NIUEXA</span><b>AEO Analyzer</b><p>Verifica se ChatGPT, Perplexity e gli altri assistenti AI trovano e citano la tua azienda.</p><a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Apri la piattaforma ↗</a></div>
-<div class="txt"><div><h3>Prodotti AI</h3><p>Agenti AI per marketing, vendite e assistenza clienti, collegati al CRM e al gestionale. Sui passaggi importanti l'agente propone e la persona decide.</p></div>
-<ul><li>Agente Marketing, Vendite, Vocale</li><li>AEO Analyzer per la visibilità sugli assistenti AI</li><li>DVR automatico: il Documento di Valutazione dei Rischi preparato dai dati aziendali e dalle schede di sicurezza</li><li>Libera Bot</li><li>ChatAziendale e Keel</li></ul>
+<div class="home-product" id="prodotti-ai">
+<!-- AEO film -->
+<div class="product-film">
+        <video playsinline controls preload="none" loading="lazy" width="1280" height="720" aria-label="AEO Analyzer e la domanda sul caffè per la moka"
+               poster="/assets/products/aeo-analyzer.webp" src="/assets/products/aeo-analyzer.mp4">
+          <a href="/assets/products/aeo-analyzer.mp4">Guarda il video di AEO Analyzer</a>
+        </video>
+        <button type="button" class="film-start" hidden aria-label="Riproduci il video di AEO Analyzer, 40 secondi">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="white"/><path d="M19 14.5 35 24 19 33.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>0:40</span>
+        </button>
+      </div>
+<!-- End AEO film -->
+<a class="more" href="https://aeo.niuexa.ai/?lang=it" target="_blank" rel="noopener">Apri AEO Analyzer ↗</a>
+</div>
+<div class="txt"><div><h3>Prodotti AI</h3><p>Guarda come AEO Analyzer verifica se gli assistenti AI citano il tuo marchio. Nel catalogo trovi un video per ciascuna delle otto soluzioni Niuexa.</p></div>
+<ul><li>Agenti AI per marketing, vendite e assistenza telefonica</li><li>ChatAziendale per rispondere ai clienti e Keel per analizzare i dati Amazon</li><li>Liberabot per gli inviti e DVR automatico per preparare una bozza del Documento di Valutazione dei Rischi</li></ul>
 <a class="more" href="/products.html">Scopri i prodotti →</a></div>
 </article>
 </div>

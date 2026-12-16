@@ -192,11 +192,8 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .txt ul{margin:0 0 6px;padding:0;list-style:none;color:#33495a}
 .txt li{padding:9px 0;border-bottom:1px solid var(--rule);display:flex;gap:10px}
 .txt li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:10px;flex:none}
-.prod{background:var(--stage);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;gap:14px}
-.prod .chip{align-self:flex-start;font-size:13px;color:var(--sig);border:1px solid rgba(79,209,197,.4);border-radius:999px;padding:5px 12px}
-.prod b{font:500 26px/1.2 'Space Grotesk',sans-serif}
-.prod p{color:var(--mutd);margin:0;font-size:15px}
-.prod a{color:#fff}
+.home-product{display:grid;align-content:center;gap:14px;scroll-margin-top:155px}
+.home-product .more{justify-self:start}
 
 /* METHOD: ruled list */
 .method{background:var(--card);padding-top:clamp(24px,4vw,56px)}
