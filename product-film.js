@@ -1,8 +1,10 @@
 (() => {
   const videos = document.querySelectorAll('.product-film video');
+  let loading;
   const offscreen = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting && document.pictureInPictureElement !== target && !target.webkitDisplayingFullscreen) {
+        if (loading?.video === target) loading.controller.abort();
         target.pause();
       }
     }
@@ -13,14 +15,50 @@
     if (!start || !video.canPlayType('video/mp4')) return;
     video.controls = false;
     start.hidden = false;
-    start.addEventListener('click', () => {
+    const label = start.getAttribute('aria-label');
+    const status = start.querySelector('span');
+    const duration = status.textContent;
+    start.addEventListener('click', async () => {
+      if (loading) {
+        loading.controller.abort();
+        if (loading.video === video) return;
+      }
+      videos.forEach(other => { if (other !== video) other.pause(); });
+
+      // The static host sends 200 even for byte ranges, leaving the native
+      // seekable range empty. Only fetch the selected short clip (under 6 MB).
+      // A blob gives the player random access and lives as long as this page.
+      if (window.fetch && window.AbortController && URL.createObjectURL) {
+        const controller = new AbortController();
+        const { signal } = controller;
+        loading = { video, controller };
+        start.setAttribute('aria-label', 'Annulla il caricamento del video');
+        status.textContent = 'Caricamento… Annulla';
+        try {
+          const response = await fetch(video.src, { signal });
+          if (!response.ok) throw new Error('Video HTTP ' + response.status);
+          const clip = await response.blob();
+          if (signal.aborted || document.hidden) return;
+          video.src = URL.createObjectURL(clip);
+        } catch {
+          // A canceled request stays on the poster. For a network error, let
+          // the browser retry the original MP4 using its own media controls.
+          if (signal.aborted || document.hidden) return;
+        } finally {
+          if (loading?.video === video) loading = null;
+          start.setAttribute('aria-label', label);
+          status.textContent = duration;
+        }
+      }
+      const focused = document.activeElement === start;
       start.hidden = true;
       video.controls = true;
-      video.focus({ preventScroll: true });
-      // Keep native controls available if playback is blocked.
+      if (focused) video.focus({ preventScroll: true });
+      // Some mobile browsers require another gesture after an async fetch.
       video.play().catch(() => { video.controls = true; });
     });
     video.addEventListener('play', () => {
+      if (loading && loading.video !== video) loading.controller.abort();
       videos.forEach(other => { if (other !== video) other.pause(); });
     });
     if (offscreen) offscreen.observe(video);
