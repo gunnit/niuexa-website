@@ -71,6 +71,14 @@ test('the packaged bundle has a route for every page and real redirects for reti
     assert.equal(rules.has(path), false, `${path} remains a page rather than a redirect`);
   }
   const headers = readFileSync(join(site, '_headers'), 'utf8');
+  const lines = headers.split('\n');
+  for (const path of ['/assets/screening/', '/assets/screening/index.html']) {
+    const start = lines.indexOf(path);
+    assert.ok(start > lines.indexOf('/assets/*'), path + ' must override the default asset policy');
+    const block = [];
+    for (let i = start + 1; lines[i]?.startsWith('  '); i++) block.push(lines[i].trim());
+    assert.deepEqual(block.filter(h => h.includes('Cache-Control')), ['! Cache-Control', 'Cache-Control: no-store'], path);
+  }
   assert.match(headers, /^https:\/\/:worker\.:account\.workers\.dev\/\*\n {2}X-Robots-Tag: noindex$/m);
   for (const pattern of ['/*.html', '/*.txt', '/', '/en/']) {
     assert.ok(headers.includes(`${pattern}\n`) && new RegExp(`^${pattern.replace(/[*.\/]/g, '\\$&')}\\n(?: {2}.+\\n)*? {2}Content-Type: [^\\n]*charset=utf-8`, 'm').test(headers), `${pattern} declares charset=utf-8`);
