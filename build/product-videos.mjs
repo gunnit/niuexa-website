@@ -50,7 +50,7 @@ function player(p, lazy = false) {
         </video>
         <button type="button" class="film-start" hidden aria-label="Riproduci il video di ${escape(p.name)}, ${p.seconds} secondi">
           <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="white"/><path d="M19 14.5 35 24 19 33.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          <span>0:${p.seconds}</span>
+          <span>${Math.floor(p.seconds / 60)}:${String(p.seconds % 60).padStart(2, '0')}</span>
         </button>
       </div>`;
 }
@@ -112,7 +112,7 @@ function row(p) {
 }
 
 const title = 'Prodotti e agenti AI per aziende | Video e soluzioni Niuexa';
-const summary = 'Guarda otto esempi di AI in azienda e confronta AEO Analyzer, ChatAziendale, Keel, Liberabot, DVR automatico e gli agenti per marketing, vendite e voce.';
+const summary = `Scopri le ${products.length} soluzioni AI di Niuexa. Guarda come funzionano AEO Analyzer, ChatAziendale, Retail Intelligence e gli agenti per marketing, vendite e telefonia.`;
 const featured = products.find(p => p.id === 'aeo-analyzer');
 page({
   url: catalog, title, summary, preview: featured,
@@ -140,7 +140,7 @@ page({
   main: `<div class="catalog-wrap" id="products">
       <header class="catalog-intro">
         <h1>Prodotti <span>AI</span> per le aziende</h1>
-        <p>Otto soluzioni Niuexa, raccontate con esempi video. Scegli il prodotto che ti interessa.</p>
+        <p>Scopri le ${products.length} soluzioni Niuexa. Scegli un prodotto per vedere come funziona.</p>
       </header>
       <nav class="catalog-index" aria-label="Vai al prodotto">
         ${products.map(p => `<a href="#${p.id}">${escape(p.short || p.name)}</a>`).join('\n        ')}

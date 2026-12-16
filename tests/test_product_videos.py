@@ -19,7 +19,8 @@ class Players(HTMLParser):
         self.links = []
         self.schema = []
         self.is_schema = False
-        self.feed((ROOT / path).read_text(encoding="utf-8"))
+        self.html = (ROOT / path).read_text(encoding="utf-8")
+        self.feed(self.html)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -51,7 +52,8 @@ class ProductVideoTests(unittest.TestCase):
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         listing, = (item for item in catalog.schema if item.get("@type") == "ItemList")
         self.assertEqual(len(catalog.players), listing["numberOfItems"])
-        self.assertEqual(len({p["src"] for p in catalog.players}), 8)
+        self.assertEqual(len({p["src"] for p in catalog.players}), 9)
+        self.assertIn("#retail-intelligence", catalog.links)
         self.assertEqual([p["src"] for p in home.players], ["/assets/products/aeo-analyzer.mp4"])
         for player, item in zip(catalog.players, listing["itemListElement"], strict=True):
             with self.subTest(product=item["item"]["name"]):
@@ -65,6 +67,9 @@ class ProductVideoTests(unittest.TestCase):
                     self.assertEqual(video[prop], entry.findtext(f"v:{field}", namespaces=NS))
                 seconds = entry.findtext("v:duration", namespaces=NS)
                 self.assertEqual(video["duration"], f"PT{seconds}S")
+                minutes, remainder = divmod(int(seconds), 60)
+                for page in (catalog, watch):
+                    self.assertIn(f"<span>{minutes}:{remainder:02d}</span>", page.html)
                 self.assertEqual(len(watch.players), 1)
                 for media in [player, watch.players[0]]:
                     self.assertEqual(media["preload"], "none")
