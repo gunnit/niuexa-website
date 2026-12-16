@@ -1,39 +1,5 @@
-/* Only the rows that include the association marks. Keep their original
-   colours on white, including on the dark Italian homepage. */
-.affiliations .membership {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 6px;
-    padding: 8px;
-    text-align: center;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.3;
-    text-wrap: balance;
-    text-decoration: none;
-}
-
-.affiliations .membership img {
-    width: 100%;
-    max-width: 154px;
-    height: 56px;
-    object-fit: contain;
-    filter: none;
-    opacity: 1;
-}
-
-.affiliations .membership span {
-    max-width: 18ch;
-}
-
-.membership:hover span,
-.membership:focus-visible span {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.membership:focus-visible {
+/* Use the site's existing logo treatment on each page. */
+.affiliations .membership:focus-visible {
     outline: 3px solid #0e9c9a;
     outline-offset: 3px;
 }
@@ -42,20 +8,10 @@
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
-    align-items: stretch;
 }
 
 .partners-grid.affiliations .partner-logo {
     width: auto;
-    height: auto;
-    min-height: 100px;
-}
-
-.partners-grid.affiliations .membership {
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    background: var(--white);
-    color: var(--dark-gray);
 }
 
 .fairs:has(.affiliations) {
@@ -64,26 +20,30 @@
 
 .plogos.affiliations {
     display: grid;
-    grid-template-columns: 1fr 1fr .8fr .65fr 1.85fr 1.85fr .55fr 1.25fr;
-    gap: 14px;
-    align-items: center;
+    grid-template-columns: 1fr 1fr .8fr .65fr 1.15fr 1.2fr .55fr 1.25fr;
+    gap: 22px;
+    justify-items: center;
 }
 
-.plogos.affiliations > img {
-    justify-self: center;
+.plogos.affiliations img {
     object-fit: contain;
 }
 
-.plogos.affiliations .membership {
-    padding: 0;
-    color: #fff;
+.plogos .membership {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
 }
 
-.plogos.affiliations .membership img {
-    padding: 3px 6px;
-    height: 60px;
-    background: #fff;
-    border-radius: 6px;
+/* The supplied Assolombarda mark is blue on white. Invert its paper to
+   black and blend it out so the original lettering stays intact. */
+.plogos .assolombarda {
+    mix-blend-mode: screen;
+}
+
+.plogos .assolombarda img {
+    filter: grayscale(1) invert(1) brightness(1.33);
+    height: 40px;
 }
 
 @media (max-width: 1179px) {
