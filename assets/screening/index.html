@@ -87,12 +87,12 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 <main>
 <header>
 <div class="lockup"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 34 11 18 20 2 11Z M3 17l15 9 15-9 M3 23l15 9 15-9" stroke-width="2.6"/><circle cx="18" cy="11" r="2" fill="currentColor"/></svg><b>NIUEXA</b><span>Sala video</span></div>
-<div class="tools" hidden><button id="all" aria-label="Riproduci i cinque video"><svg viewBox="0 0 24 24"><path d="M3 5h16M3 11h10M3 17h7"/><path d="M16 12v9l6-4.5z" fill="currentColor"/></svg><span>Riproduci tutti</span></button>
+<div class="tools" hidden><button id="all" aria-label="Riproduci tutti i video"><svg viewBox="0 0 24 24"><path d="M3 5h16M3 11h10M3 17h7"/><path d="M16 12v9l6-4.5z" fill="currentColor"/></svg><span>Riproduci tutti</span></button>
 <button id="show" class="strong"><svg><use href="#heart"/></svg>Le mie scelte <span id="count">0</span></button></div>
 </header>
 <div id="locked" role="status"><h1>Sala video</h1><p>Apertura della raccolta…</p><noscript>Attiva JavaScript per guardare i video.</noscript></div>
 <div id="studio" hidden>
-<div class="edition"><span>Revisione 3</span><time datetime="2026-12-14">14 dicembre 2026</time></div>
+<div class="edition"><span>Revisione 3</span><time datetime="2026-12-16">16 dicembre 2026</time></div>
 <div class="grid">
 <section>
 <div class="title"><h1 id="title"></h1><div id="cuts" class="switch" role="group" aria-label="Montaggio"></div></div>
@@ -107,7 +107,7 @@ dialog .row{margin-top:19px}dialog a{display:flex;align-items:center;justify-con
 <p id="detail"></p>
 </section>
 <aside>
-<div class="note"><span>4 nuovi · 1 invariato</span><span>5 video</span></div><nav aria-label="Video"></nav>
+<div class="note"><span>1 nuovo · 5 invariati</span><span id="total"></span></div><nav aria-label="Video"></nav>
 <button id="next"><span></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
 </aside>
 </div>
@@ -225,7 +225,7 @@ function message(t,bad=false){
 }
 function stopSequence(){
  sequence=false;video.loop=!!item()?.ces&&!video.ended;
- setText('#all span','Riproduci tutti');$('#all').setAttribute('aria-label','Riproduci i cinque video');
+ setText('#all span','Riproduci tutti');$('#all').setAttribute('aria-label','Riproduci tutti i video');
 }
 function failure(){
  ready=false;wants=false;stopSequence();idCache=null;
@@ -321,8 +321,11 @@ $('#copy').onclick=async()=>{
 async function init(){
  if(!/^[A-Za-z0-9_-]{43}$/.test(raw)||!crypto.subtle)throw Error('Link');
  key=await crypto.subtle.importKey('raw',decode(raw.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
- const info=JSON.parse(decoder.decode(await read('collection-r3')));
+ const info=JSON.parse(decoder.decode(await read('collection-r3-6')));
  collection=info.items;address=info.address;versions=collection.map(o=>({c:o.cuts.length-1,a:0}));
+ setText('#total',collection.length+' video');
+ const film=Number(new URLSearchParams(location.search).get('film'));
+ if(Number.isInteger(film)&&film>=1&&film<=collection.length)which=film-1;
  collection.forEach((o,i)=>{
   const b=document.createElement('button');
   b.innerHTML='<img alt=""><span><b></b><small></small></span><i><svg><use href="#heart"/></svg></i>';
