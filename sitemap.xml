@@ -307,8 +307,13 @@
   </url>
   <url>
     <loc>https://niuexa.ai/products.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/retail-intelligence.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
   </url>
   <!-- Product videos -->
   <url>
@@ -373,7 +378,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/video-retail-intelligence.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/products/retail-intelligence.webp</video:thumbnail_loc>
       <video:title>Retail Intelligence, 84 borse da vendere in 6 settimane</video:title>

@@ -2,7 +2,7 @@
 // players, the visible text, the JSON-LD, the homepage and the video sitemap.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { products, published, questions } from '../content/product-videos.mjs';
+import { products, published, catalogUpdated, questions } from '../content/product-videos.mjs';
 
 const path = name => resolve(import.meta.dirname, '..', name);
 const read = name => readFileSync(path(name), 'utf8').replaceAll('\r\n', '\n');
@@ -57,20 +57,23 @@ function player(p, lazy = false) {
 
 const arrow = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
 function actions(p) {
-  return p.links.map(([text, href], i) => {
+  const links = [...p.links];
+  if (p.guide) links.splice(1, 0, ['Come funziona', p.guide]);
+  return links.map(([text, href], i) => {
     const external = href.startsWith('https:');
-    return `<a class="${i ? 'catalog-link' : 'catalog-action'}" href="${escape(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${escape(text)}${arrow}${external ? '<span class="sr-only"> (nuova scheda)</span>' : ''}</a>`;
+    const style = href === p.guide ? 'catalog-action guide-action' : i ? 'catalog-link' : 'catalog-action';
+    return `<a class="${style}" href="${escape(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${escape(text)}${arrow}${external ? '<span class="sr-only"> (nuova scheda)</span>' : ''}</a>`;
   }).join('\n          ');
 }
 
-function page({ title, summary, url, graph, main, preview, extra = '' }) {
+function page({ title, summary, url, graph, main, preview, extra = '', type = 'website' }) {
   const head = `<title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Niuexa">
     <link rel="canonical" href="${url}">
     ${extra}
-    <meta property="og:type" content="${url === catalog ? 'website' : 'video.other'}">
+    <meta property="og:type" content="${type}">
     <meta property="og:locale" content="it_IT">
     <meta property="og:site_name" content="Niuexa">
     <meta property="og:url" content="${url}">
@@ -122,14 +125,14 @@ page({
     <link rel="alternate" hreflang="x-default" href="${catalog}">`,
   graph: [
     { '@type': 'CollectionPage', '@id': catalog + '#webpage', name: title, url: catalog,
-      description: summary, publisher: { '@id': org['@id'] }, inLanguage: 'it-IT', dateModified: published,
+      description: summary, publisher: { '@id': org['@id'] }, inLanguage: 'it-IT', dateModified: catalogUpdated,
       breadcrumb: { '@id': catalog + '#breadcrumb' }, mainEntity: { '@id': catalog + '#products' },
       hasPart: { '@id': catalog + '#faq' } },
     crumbs(catalog),
     { '@type': 'ItemList', '@id': catalog + '#products', name: 'Prodotti AI per le aziende', numberOfItems: products.length,
       itemListElement: products.map((p, i) => ({
         '@type': 'ListItem', position: i + 1,
-        item: { '@type': 'Service', '@id': catalog + '#' + p.id, name: p.name, url: catalog + '#' + p.id,
+        item: { '@type': 'Service', '@id': catalog + '#' + p.id, name: p.name, url: p.guide ? site + p.guide : catalog + '#' + p.id,
           serviceType: p.category, description: p.description, provider: { '@id': org['@id'] },
           subjectOf: { '@id': video(p)['@id'] } }
       })) },
@@ -176,7 +179,28 @@ page({
         </details>`).join('\n        ')}
       </div>
     </section>
-    <p class="page-meta">Team Niuexa · Aggiornato il <time datetime="${published}">${new Date(published).toLocaleDateString('it-IT', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>`
+    <p class="page-meta">Team Niuexa · Aggiornato il <time datetime="${catalogUpdated}">${new Date(catalogUpdated).toLocaleDateString('it-IT', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>`
+});
+
+const retail = products.find(p => p.id === 'retail-intelligence');
+const guideUrl = site + retail.guide;
+const guideTitle = 'Come funziona Retail Intelligence';
+const guideSummary = 'Scopri come Retail Intelligence confronta scorte e vendite, crea guide per il tuo negozio e misura le citazioni nelle risposte AI. Prova la simulazione.';
+page({
+  url: guideUrl, title: guideTitle + ' | Niuexa', summary: guideSummary, preview: retail,
+  extra: `<link rel="stylesheet" href="/retail-intelligence.css?v=2026121701">
+    <script defer src="/retail-intelligence.js?v=2026121701"></script>`,
+  graph: [
+    { '@type': 'WebPage', '@id': guideUrl + '#webpage', url: guideUrl, name: guideTitle,
+      description: guideSummary, inLanguage: 'it-IT', isPartOf: { '@id': catalog + '#webpage' },
+      breadcrumb: { '@id': guideUrl + '#breadcrumb' }, video: { '@id': video(retail)['@id'] },
+      mainEntity: { '@type': 'Service', '@id': catalog + '#' + retail.id, name: retail.name, url: guideUrl,
+        serviceType: retail.category, provider: { '@id': org['@id'] } } },
+    crumbs(guideUrl, retail.name), video(retail)
+  ],
+  main: read('templates/retail-intelligence.html').trim()
+    .replace('{{player}}', player(retail)).replace('{{watch}}', watch(retail))
+    .replaceAll('{{arrow}}', arrow).replaceAll('{{demo}}', retail.links[0][1])
 });
 
 for (const p of products) {
@@ -186,7 +210,7 @@ for (const p of products) {
     if (!existsSync(path(media(p).slice(1) + ext))) throw Error('Missing media for ' + p.name);
   }
   page({
-    url, title: p.title + ' | Niuexa', summary: p.summary, preview: p,
+    url, title: p.title + ' | Niuexa', summary: p.summary, preview: p, type: 'video.other',
     extra: `<meta property="og:video" content="${clip.contentUrl}">
     <meta property="og:video:type" content="video/mp4">`,
     graph: [
@@ -214,7 +238,7 @@ const entries = products.map(p => {
   const v = video(p);
   return `  <url>
     <loc>${v.url}</loc>
-    <lastmod>${published}</lastmod>
+    <lastmod>${p.guide ? catalogUpdated : published}</lastmod>
     <video:video>
       <video:thumbnail_loc>${v.thumbnailUrl}</video:thumbnail_loc>
       <video:title>${escape(v.name)}</video:title>

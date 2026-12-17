@@ -46,6 +46,24 @@ class ProductVideoTests(unittest.TestCase):
     def test_generated_pages_are_current(self):
         subprocess.run(["node", "build/product-videos.mjs", "--check"], cwd=ROOT, check=True)
 
+    def test_retail_guide_is_linked_and_indexable(self):
+        path = "/retail-intelligence.html"
+        watch = "/video-retail-intelligence.html"
+        demo = "/landing-marketing-agent.html#demo"
+        for source in ("products.html", watch[1:]):
+            page = Players(source)
+            self.assertIn(path, page.links)
+            self.assertIn(demo, page.links)
+            self.assertIn("/landing-marketing-agent.html", page.links)
+        guide = Players(path[1:])
+        for link in ("/products.html#retail-intelligence", watch, demo):
+            self.assertIn(link, guide.links)
+        self.assertIn(f'<link rel="canonical" href="{SITE}{path}">', guide.html)
+        self.assertIn("Dati simulati", guide.html)
+        self.assertEqual(guide.players[0]["src"], Players(watch[1:]).players[0]["src"])
+        sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+        self.assertEqual(len(sitemap.findall(f"s:url[s:loc='{SITE}{path}']", NS)), 1)
+
     def test_catalog_watch_pages_and_sitemap_agree(self):
         catalog = Players("products.html")
         home = Players("index.html")
