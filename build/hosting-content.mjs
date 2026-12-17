@@ -1,6 +1,26 @@
-// Recognize only Cloudflare Fonts' link -> inline @font-face transformation.
-// Everything outside those exact source-link positions remains byte-identical.
-const tokens = /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<link\b[^>]*>/gi;
+// Both Cloudflare transformations are opt-in. Everything else must be byte-identical.
+const tokens = /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<\/?head\b[^>]*>|<link\b[^>]*>/gi;
+
+// Search for Agents adds one contiguous block before the first script or link.
+// Pin all four fields so a new endpoint, changed instructions or extra tags fail closed.
+const agentSearch = '<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">'
+  + '<meta name="agent:endpoint" content="https://niuexa.ai/.well-known/search?q={query}">'
+  + '<meta name="agent:method" content="GET">'
+  + '<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">';
+
+function withoutAgentSearch(source, delivered) {
+  let inHead = false;
+  for (const { 0: tag, index } of source.matchAll(tokens)) {
+    if (/^<head\b/i.test(tag)) inHead = true;
+    if (/^<\/head\b/i.test(tag)) break;
+    if (!inHead || !/^<(?:link|script)\b/i.test(tag)) continue;
+    if (delivered.startsWith(agentSearch, index)) {
+      return delivered.slice(0, index) + delivered.slice(index + agentSearch.length);
+    }
+    break;
+  }
+  return delivered;
+}
 
 function attributes(tag) {
   const attrs = new Map();
@@ -61,12 +81,18 @@ function fontPaths(css, request) {
   return seen.size === request.faces.size ? [...paths] : null;
 }
 
-export function compareHostedContent(expected, actual, cloudflareFonts = false) {
+export function compareHostedContent(expected, actual, cloudflareFonts = false, cloudflareSearch = false) {
   if (!expected || !actual) return { matches: false, fontPaths: [] };
   if (expected.equals(actual)) return { matches: true, fontPaths: [] };
-  if (!cloudflareFonts) return { matches: false, fontPaths: [] };
-  const source = expected.toString('utf8'), delivered = actual.toString('utf8');
+  if (!cloudflareFonts && !cloudflareSearch) return { matches: false, fontPaths: [] };
+  const source = expected.toString('utf8');
+  let delivered = actual.toString('utf8');
   if (!Buffer.from(source).equals(expected) || !Buffer.from(delivered).equals(actual)) return { matches: false, fontPaths: [] };
+  if (cloudflareSearch) {
+    delivered = withoutAgentSearch(source, delivered);
+    if (source === delivered) return { matches: true, fontPaths: [] };
+  }
+  if (!cloudflareFonts) return { matches: false, fontPaths: [] };
   let offset = 0, deliveredOffset = 0;
   const paths = new Set();
   for (const token of source.matchAll(tokens)) {

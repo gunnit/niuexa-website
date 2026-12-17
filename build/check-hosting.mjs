@@ -2,7 +2,7 @@
 //
 //   node build/check-hosting.mjs <base-url>
 //   node build/check-hosting.mjs <base-url> --compare https://niuexa.ai
-//   node build/check-hosting.mjs https://niuexa.ai --cloudflare-fonts
+//   node build/check-hosting.mjs https://niuexa.ai --cloudflare-fonts --cloudflare-agent-search
 //
 // Without --compare it verifies every file, every _redirects rule, the 404 page
 // and the headers against the local _site (run the two package scripts first).
@@ -10,7 +10,8 @@
 // before cutover) and fails if any URL that worked there now ends somewhere with
 // different content. Byte-level comparison also catches edge features that
 // rewrite HTML, such as Cloudflare's email obfuscation. --cloudflare-fonts allows
-// only validated font-link replacements; all other content remains exact.
+// only validated font-link replacements. --cloudflare-agent-search allows the
+// exact niuexa.ai Search for Agents discovery block on production HTML.
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
@@ -22,8 +23,9 @@ const args = process.argv.slice(2);
 const base = args[0]?.replace(/\/$/, '');
 const reference = args.includes('--compare') ? args[args.indexOf('--compare') + 1]?.replace(/\/$/, '') : null;
 const cloudflareFonts = args.includes('--cloudflare-fonts');
+const cloudflareSearch = args.includes('--cloudflare-agent-search');
 if (!base || (args.includes('--compare') && !reference)) {
-  console.error('usage: node build/check-hosting.mjs <base-url> [--compare <reference-url>] [--cloudflare-fonts]');
+  console.error('usage: node build/check-hosting.mjs <base-url> [--compare <reference-url>] [--cloudflare-fonts] [--cloudflare-agent-search]');
   process.exit(2);
 }
 const isPreviewHost = new URL(base).hostname.endsWith('.workers.dev');
@@ -103,8 +105,9 @@ const ruleFor = new Map(rules.map(r => [r.from, r]));
 const contents = new Map();
 for (const f of files) contents.set(f, await readFile(join(site, f)));
 const fonts = new Set();
-function matchesContent(expected, actual) {
-  const result = compareHostedContent(expected, actual, cloudflareFonts);
+function matchesContent(expected, actual, origin = base) {
+  const allowSearch = cloudflareSearch && new URL(origin).origin === 'https://niuexa.ai';
+  const result = compareHostedContent(expected, actual, cloudflareFonts, allowSearch);
   if (result.matches) for (const path of result.fontPaths) fonts.add(path);
   return result.matches;
 }
@@ -175,7 +178,7 @@ if (reference) {
       const target = ruleFor.get(ours.path)?.to || (ours.path.endsWith('/') ? ours.path + 'index.html' : ours.path);
       const file = fileForPath(target);
       const expected = contents.get(file);
-      if (!cloudflareFonts || !file.endsWith('.html') || !matchesContent(expected, ours.body) || !matchesContent(expected, theirs.body)) {
+      if ((!cloudflareFonts && !cloudflareSearch) || !file.endsWith('.html') || !matchesContent(expected, ours.body) || !matchesContent(expected, theirs.body, reference)) {
         fail(path, `content differs from reference (${ours.hops.join(' -> ')} vs ${theirs.hops.join(' -> ')})`);
       }
     }
@@ -195,5 +198,5 @@ if (failures.length) {
   console.error(`${failures.length} problem(s):\n  ${failures.slice(0, 200).join('\n  ')}`);
   process.exit(1);
 }
-if (fonts.size) console.log(`Verified ${fonts.size} Cloudflare font assets; other HTML content matched exactly.`);
+if (fonts.size) console.log(`Verified ${fonts.size} Cloudflare font assets.`);
 console.log('All hosting checks passed.');
