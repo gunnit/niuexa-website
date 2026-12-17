@@ -1,5 +1,6 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
+export const catalogUpdated = '2026-12-17';
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',
@@ -63,6 +64,7 @@ export const products = [
   },
   {
     id: 'retail-intelligence', name: 'Retail Intelligence', short: 'Retail', category: 'Moda e accessori · Progetto pilota',
+    guide: '/retail-intelligence.html',
     description: 'Quali borse o scarpe rischiano di restare in magazzino? Questo modulo dell’Agente Marketing AI analizza scorte, vendite e fonti citate da ChatGPT, Gemini e Perplexity. Crea e pubblica in automatico guide basate sul tuo catalogo, poi verifica se le risposte citano il tuo sito.',
     links: [['Richiedi una demo', '/landing-marketing-agent.html#demo'], ['Scopri l’Agente Marketing AI', '/landing-marketing-agent.html']],
     clip: 'retail-intelligence', seconds: 76, title: 'Retail Intelligence, 84 borse da vendere in 6 settimane',

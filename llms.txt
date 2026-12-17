@@ -44,7 +44,7 @@
 - [AEO Analyzer](https://aeo.niuexa.ai/?lang=it): checks site readiness for AI search and tracks brand mentions in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. [Video example](https://niuexa.ai/video-aeo-analyzer.html) with simulated data.
 - [Agente Vendite AI](https://niuexa.ai/landing-sales-agent.html): lead prioritization in the CRM and suggested replies for a salesperson to review.
 - [Agente Marketing AI](https://niuexa.ai/landing-marketing-agent.html): drafting content for several channels with human approval before publication.
-- [Retail Intelligence](https://niuexa.ai/products.html#retail-intelligence): a pilot module for fashion retailers that identifies slow-selling stock, publishes buying guides from catalog data and tracks citations in AI answers. [Video example](https://niuexa.ai/video-retail-intelligence.html) with simulated data.
+- [Retail Intelligence](https://niuexa.ai/retail-intelligence.html): a pilot module for fashion retailers that identifies slow-selling stock, publishes buying guides from catalog data and tracks citations in AI answers. [Video example](https://niuexa.ai/video-retail-intelligence.html) with simulated data.
 - [Agente Vocale AI](https://niuexa.ai/landing-voice-agent.html): customer calls and appointment requests. A person approves changes to customer records.
 - [Liberabot](https://niuexa.ai/products.html#liberabot): event invitations, registration, RSVPs and reminders for guests who have yet to respond.
 - [DVR automatico](https://niuexa.ai/products.html#dvr-automatico): prepares a draft Italian Documento di Valutazione dei Rischi from company information and safety data sheets for professional review.
