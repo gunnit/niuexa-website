@@ -176,8 +176,9 @@ async function main() {
       }
     }
   }
-  // Never announce the unlisted screening room, including during a full backfill.
+  // Never announce the unlisted pages (screening room, investor dossier), including during a full backfill.
   selected.delete('assets/screening/index.html');
+  selected.delete('assets/investitori/index.html');
   const paths = new Set([...selected].map(urlFor).concat([...redirectUrls]));
   const urls = [...paths].map(path => `https://${HOST}${path.split('/').map(encodeURIComponent).join('/')}`).sort();
   if (!urls.length) { console.log('No public page changes to notify.'); return; }
