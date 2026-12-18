@@ -39,7 +39,8 @@
 - Project length depends on scope, data quality, integrations and testing; it is set after the analysis, together with the work plan
 
 ### AI Products & Agents
-- [Prodotti AI per le aziende](https://niuexa.ai/products.html): nove soluzioni Niuexa, con un video e una descrizione in italiano per ciascun caso d’uso. I video sono esempi illustrativi.
+- [Prodotti AI per le aziende](https://niuexa.ai/products.html) presenta dieci soluzioni Niuexa con video dimostrativi e descrizioni in italiano.
+- [Niuexa Compliance](https://niuexa.ai/products.html#compliance) helps Niuexa consultants inventory AI systems, assess risks, review documents and record which version they sent. [Two Italian demos](https://niuexa.ai/video-compliance.html) use fictional data. [Sign-in](https://compliance.niuexa.ai/login) is restricted to the Niuexa team.
 - [AI Products (English)](https://niuexa.ai/en/products.html): Products page in English
 - [AEO Analyzer](https://aeo.niuexa.ai/?lang=it): checks site readiness for AI search and tracks brand mentions in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. [Video example](https://niuexa.ai/video-aeo-analyzer.html) with simulated data.
 - [Agente Vendite AI](https://niuexa.ai/landing-sales-agent.html): lead prioritization in the CRM and suggested replies for a salesperson to review.

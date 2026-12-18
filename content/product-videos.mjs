@@ -114,11 +114,33 @@ export const products = [
       'DVR automatico riunisce in una bozza i dati aziendali e le informazioni delle schede di sicurezza dei due prodotti.',
       'Il professionista controlla i dati, tra cui il numero degli addetti, e completa il documento.'
     ]
+  },
+  {
+    id: 'compliance', name: 'Niuexa Compliance', short: 'Compliance', category: 'AI Act e gestione dei documenti',
+    description: 'I consulenti Niuexa registrano i sistemi di AI della tua azienda, ne valutano i rischi e preparano i documenti per l’AI Act. Per ogni documento tengono traccia della versione approvata, del destinatario e della data di invio.',
+    links: [['Richiedi una demo', '/contatti.html#form-column'], ['Accedi · Team Niuexa', 'https://compliance.niuexa.ai/login']],
+    published: '2026-12-18', clip: 'compliance', seconds: 60, captions: true,
+    title: 'Niuexa Compliance per l’AI Act',
+    summary: 'Quale versione dell’avviso è stata inviata al cliente? Segui la revisione, l’approvazione e la registrazione dell’invio in Niuexa Compliance. Dati di esempio.',
+    storyTitle: 'Quale versione abbiamo inviato?',
+    story: [
+      'Alba Studio è un’azienda di fantasia. Il suo chatbot risponde ai clienti e si presenta con un breve avviso. Prima di approvarlo, il consulente deve completare la traduzione inglese, specificare quando compare il messaggio e indicare come renderlo accessibile.',
+      'Niuexa Compliance segnala i campi mancanti e blocca l’approvazione finché la bozza è incompleta. Il consulente rilegge il testo, approva la versione 1 e scarica il documento Word.',
+      'Il consulente invia il file dalla propria casella di posta e annota l’invio nel registro. Quando il cliente chiede quale versione ha ricevuto, il consulente può verificare che il 18 dicembre ha inviato a Elena la versione 1.'
+    ],
+    companion: {
+      clip: 'compliance-chatbot', seconds: 40, title: 'Come nasce l’avviso del chatbot',
+      summary: 'Dal questionario AI Act al messaggio che legge chi apre la chat. Il consulente verifica la classificazione, approva il testo e lo esporta in Word.',
+      story: [
+        'Il consulente seleziona il chatbot nel registro dei sistemi AI e documenta come ha verificato che interagisce con le persone. Nell’esempio di Alba Studio, il questionario segnala il tema della trasparenza.',
+        'Il consulente controlla la classificazione e prepara il messaggio per la chat. «Sono l’assistente AI di Alba Studio. Come posso aiutarti?» Dopo la revisione, approva il testo e lo esporta in Word.'
+      ]
+    }
   }
 ];
 
 export const questions = [
-  ['Quale prodotto AI fa per me?', 'Per capire se gli assistenti AI citano la tua azienda, scegli AEO Analyzer. Per rispondere ai clienti usando i tuoi documenti, scegli ChatAziendale. Keel serve a interrogare i dati Amazon e Liberabot a gestire gli inviti. Gli agenti coprono marketing, vendite e telefonate. Retail Intelligence ti aiuta a promuovere gli articoli che si vendono più lentamente. DVR automatico prepara una bozza da verificare.'],
+  ['Quale prodotto AI fa per me?', 'Per capire se gli assistenti AI citano la tua azienda, scegli AEO Analyzer. Per rispondere ai clienti usando i tuoi documenti, scegli ChatAziendale. Keel serve a interrogare i dati Amazon e Liberabot a gestire gli inviti. Gli agenti coprono marketing, vendite e telefonate. Retail Intelligence ti aiuta a promuovere gli articoli che si vendono più lentamente. DVR automatico prepara una bozza da verificare. Con Niuexa Compliance i consulenti censiscono i sistemi AI e seguono la revisione dei documenti per l’AI Act.'],
   ['Quanto costa un agente AI?', 'La prima chiamata di 30 minuti è gratuita. Dopo aver verificato il volume di lavoro, i sistemi da collegare e le regole di approvazione, Niuexa prepara un preventivo scritto con i costi di avvio, utilizzo e assistenza.'],
   ['Si integra con il mio CRM?', 'Sì, se il CRM offre le API o i connettori necessari. Prima di iniziare verifichiamo quali dati l’agente può leggere, quali può modificare e quali azioni richiedono l’approvazione di una persona.'],
   ['Come si gestiscono i dati?', 'Prima di attivare l’agente definiamo con te quali fonti può usare, chi può accedere ai dati, dove vengono trattati e per quanto tempo si conservano. Per la prova possiamo usare dati di esempio o anonimizzati.'],

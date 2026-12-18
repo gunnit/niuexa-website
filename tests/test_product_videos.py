@@ -77,13 +77,30 @@ class ProductVideoTests(unittest.TestCase):
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         self.assertEqual(len(sitemap.findall(f"s:url[s:loc='{SITE}{path}']", NS)), 1)
 
+    def test_compliance_demos_and_team_login(self):
+        catalog = Players("products.html")
+        path = "/video-compliance.html"
+        watch = Players(path[1:])
+        entry = catalog.html.split('id="compliance"', 1)[-1].split("</article>", 1)[0]
+        for html in (entry, watch.html):
+            self.assertIn('href="https://compliance.niuexa.ai/login"', html)
+            self.assertIn("Team Niuexa", html)
+            self.assertIn('href="/contatti.html#form-column"', html)
+            self.assertIn('src="/assets/products/compliance.it.vtt"', html)
+            self.assertNotIn("assets/screening", html)
+        self.assertIn(f'href="{path}"', entry)
+        self.assertIn("Alba Studio", watch.html)
+        self.assertEqual([v["src"] for v in watch.players], [
+            "/assets/products/compliance.mp4", "/assets/products/compliance-chatbot.mp4"])
+        self.assertTrue((ROOT / "assets/products/compliance.it.vtt").read_text(encoding="utf-8").startswith("WEBVTT"))
+
     def test_catalog_watch_pages_and_sitemap_agree(self):
         catalog = Players("products.html")
         home = Players("index.html")
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         listing, = (item for item in catalog.schema if item.get("@type") == "ItemList")
         self.assertEqual(len(catalog.players), listing["numberOfItems"])
-        self.assertEqual(len({p["src"] for p in catalog.players}), 9)
+        self.assertEqual(len({p["src"] for p in catalog.players}), 10)
         self.assertIn("#retail-intelligence", catalog.links)
         self.assertEqual([p["src"] for p in home.players], ["/assets/products/aeo-analyzer.mp4"])
         for player, item in zip(catalog.players, listing["itemListElement"], strict=True):
@@ -91,21 +108,25 @@ class ProductVideoTests(unittest.TestCase):
                 url = item["item"]["subjectOf"]["@id"].split("#")[0]
                 self.assertIn(url.removeprefix(SITE), catalog.links)
                 watch = Players(url.removeprefix(SITE + "/"))
-                video, = (node for node in watch.schema if node.get("@type") == "VideoObject")
-                entry, = sitemap.findall(f"s:url[s:loc='{url}']/v:video", NS)
-                for prop, field in [("contentUrl", "content_loc"), ("thumbnailUrl", "thumbnail_loc"),
-                                    ("name", "title"), ("uploadDate", "publication_date")]:
-                    self.assertEqual(video[prop], entry.findtext(f"v:{field}", namespaces=NS))
-                seconds = entry.findtext("v:duration", namespaces=NS)
-                self.assertEqual(video["duration"], f"PT{seconds}S")
-                minutes, remainder = divmod(int(seconds), 60)
-                for page in (catalog, watch):
-                    self.assertIn(f"<span>{minutes}:{remainder:02d}</span>", page.html)
-                self.assertEqual(len(watch.players), 1)
-                for media in [player, watch.players[0]]:
+                videos = [node for node in watch.schema if node.get("@type") == "VideoObject"]
+                entries = sitemap.findall(f"s:url[s:loc='{url}']/v:video", NS)
+                self.assertEqual(len(watch.players), 2 if url.endswith("/video-compliance.html") else 1)
+                self.assertEqual(player["src"], watch.players[0]["src"])
+                self.assertEqual(player["poster"], watch.players[0]["poster"])
+                for media, video, entry in zip(watch.players, videos, entries, strict=True):
+                    for prop, field in [("contentUrl", "content_loc"), ("thumbnailUrl", "thumbnail_loc"),
+                                        ("name", "title"), ("uploadDate", "publication_date")]:
+                        self.assertEqual(video[prop], entry.findtext(f"v:{field}", namespaces=NS))
+                    seconds = entry.findtext("v:duration", namespaces=NS)
+                    self.assertEqual(video["duration"], f"PT{seconds}S")
+                    minutes, remainder = divmod(int(seconds), 60)
+                    self.assertIn(f"<span>{minutes}:{remainder:02d}</span>", watch.html)
+                    if media == watch.players[0]:
+                        self.assertIn(f"<span>{minutes}:{remainder:02d}</span>", catalog.html)
+                    self.assertEqual(SITE + media["src"], video["contentUrl"])
+                    self.assertEqual(SITE + media["poster"], video["thumbnailUrl"])
+                for media in [player, *watch.players]:
                     self.assertEqual(media["preload"], "none")
                     self.assertNotIn("autoplay", media)
                     self.assertIn("controls", media)
                     self.assertIn("playsinline", media)
-                    self.assertEqual(SITE + media["src"], video["contentUrl"])
-                    self.assertEqual(SITE + media["poster"], video["thumbnailUrl"])
