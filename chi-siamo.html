@@ -61,13 +61,13 @@
     <link rel="apple-touch-icon" sizes="192x192" href="/img/niuexa-icon-192.png">
     <link rel="manifest" href="site.webmanifest">
     
-    <title>Chi Siamo | Team e Fondatori - Niuexa Consulenza AI Milano</title>
+    <title>Chi siamo: fondatori e metodo | Niuexa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="chi-siamo.css?v=20261005">
+    <link rel="stylesheet" href="chi-siamo.css?v=20261218">
 
     <!-- Scroll-world ("La nostra storia") — page-scoped theming for the scrub engine -->
     <style>
@@ -75,6 +75,11 @@
            container and can detach the flight's fixed layers. `clip` suppresses
            horizontal overflow without creating one. Scoped to this page only. */
         body { overflow-x: clip; }
+
+        /* The engine also injects html,body{background:#F5EDE0} (its own default
+           sky colour). Nothing on the written page covers the body, so that beige
+           showed through wherever a block sits outside a section. */
+        html, body { background: var(--white); }
 
         .storia-world-wrap { position: relative; }
 
@@ -190,7 +195,7 @@
             "jobTitle": "CEO & Co-Fondatore",
             "worksFor": {"@id": "https://niuexa.ai/#organization"},
             "description": "CEO e co-fondatore di Niuexa, si occupa di automazione dei processi aziendali dal 2012: flussi documentali, RPA e agenti AI.",
-            "image": "https://niuexa.ai/img/cofounder-maric-800.jpg",
+            "image": "https://niuexa.ai/img/founder-maric-480.webp",
             "url": "https://niuexa.ai/gregor-maric.html",
             "mainEntityOfPage": [
                 {"@id": "https://niuexa.ai/gregor-maric.html#profilepage"},
@@ -212,7 +217,7 @@
             "jobTitle": "Co-Fondatore Niuexa & CEO Libera Brand Building Group",
             "worksFor": {"@id": "https://niuexa.ai/#organization"},
             "description": "Co-fondatore di Niuexa, fondatore e CEO di Libera Brand Building Group, con oltre 25 anni di esperienza in comunicazione digitale e marketing.",
-            "image": "https://niuexa.ai/img/cofounder-botto-800.jpg",
+            "image": "https://niuexa.ai/img/founder-botto-480.webp",
             "url": "https://niuexa.ai/chi-siamo.html",
             "sameAs": [
                 "https://www.linkedin.com/in/roberto-botto-10498a3/"
@@ -286,7 +291,7 @@
             <!-- Gregor Maric -->
             <div class="ceo-content">
                 <div class="ceo-image">
-                    <img src="img/cofounder-maric-800.jpg" alt="Gregor Maric - Co-Fondatore Niuexa, esperto intelligenza artificiale Milano" class="profile-image" width="400" height="400" loading="lazy" decoding="async">
+                    <img src="/img/founder-maric-480.webp" alt="Gregor Maric, CEO e co-fondatore di Niuexa" class="profile-image" width="480" height="640" loading="lazy" decoding="async">
                     <div class="image-decoration">
                         <div class="decoration-ring"></div>
                         <div class="decoration-dots"></div>
@@ -298,7 +303,7 @@
                     <div class="ceo-description">
                         <p>Gregor Maric si occupa di automazione dei processi aziendali dal 2012: flussi documentali, RPA e, oggi, agenti AI. Ha fondato Niuexa per portare nelle PMI lo stesso approccio: partire dal processo, misurarlo, e usare l'AI solo dove serve.</p>
                         <p>In Niuexa guida i progetti di automazione e la formazione. Il principio che porta in ogni progetto è semplice: l'agente propone, la persona decide.</p>
-                        <p>A Storytime, Gregor racconta <a class="ceo-profile-link" href="video-gregor-maric-storytime.html">come introdurre l’AI in una PMI, con l’esempio dei report social</a>.</p>
+                        <p>A Storytime, Gregor racconta <a href="video-gregor-maric-storytime.html">come introdurre l’AI in una PMI, con l’esempio dei report social</a>.</p>
                         <p>
                             <a href="gregor-maric.html" class="ceo-profile-link">Profilo completo di Gregor Maric <span aria-hidden="true">→</span></a>
                         </p>
@@ -341,7 +346,7 @@
             <!-- Roberto Botto -->
             <div class="ceo-content ceo-content--second">
                 <div class="ceo-image">
-                    <img src="img/cofounder-botto-800.jpg" alt="Roberto Botto - Co-Fondatore Niuexa, CEO Libera Brand Building Group" class="profile-image" width="400" height="400" loading="lazy" decoding="async">
+                    <img src="/img/founder-botto-480.webp" alt="Roberto Botto, co-fondatore di Niuexa e CEO di Libera Brand Building Group" class="profile-image" width="480" height="640" loading="lazy" decoding="async">
                     <div class="image-decoration">
                         <div class="decoration-ring"></div>
                         <div class="decoration-dots"></div>
@@ -454,26 +459,23 @@
             <h2 class="section-title">Le sedi</h2>
             <div class="offices-grid">
                 <div class="office-card">
-                    <img src="img/ufficio-torino-1600.jpg" width="1600" height="1199" loading="lazy" decoding="async" alt="Ufficio Niuexa di Torino">
+                    <img src="/img/ufficio-torino-1200.webp" srcset="/img/ufficio-torino-800.webp 800w, /img/ufficio-torino-1200.webp 1200w" sizes="(min-width: 1240px) 566px, (min-width: 800px) 46vw, 92vw" width="1600" height="1199" loading="lazy" decoding="async" alt="Ufficio Niuexa di Torino">
                     <div class="office-info">
                         <h3>Torino</h3>
                         <p>Sede legale<br>Via Vittorio Andreis 18, 10152 Torino</p>
                     </div>
                 </div>
                 <div class="office-card">
-                    <img src="img/ufficio-milano-1600.jpg" width="1600" height="1068" loading="lazy" decoding="async" alt="Ufficio Niuexa di Milano">
+                    <img src="/img/ufficio-milano-1200.webp" srcset="/img/ufficio-milano-800.webp 800w, /img/ufficio-milano-1200.webp 1200w" sizes="(min-width: 1240px) 566px, (min-width: 800px) 46vw, 92vw" width="1600" height="1068" loading="lazy" decoding="async" alt="Ufficio Niuexa di Milano">
                     <div class="office-info">
                         <h3>Milano</h3>
                         <p>Ufficio e sede degli incontri NIUEXA<br>Via Rutilia 10, 20141 Milano</p>
                     </div>
                 </div>
             </div>
+            <p class="offices-note"><a href="https://techbehemoths.com/company/niuexa" class="ceo-profile-link" target="_blank" rel="noopener" data-techbehemoths-verification>Profilo Niuexa su TechBehemoths <span aria-hidden="true">→</span></a></p>
         </div>
     </section>
-
-    <div class="container">
-        <p><a href="https://techbehemoths.com/company/niuexa" class="ceo-profile-link" target="_blank" rel="noopener" data-techbehemoths-verification>Profilo Niuexa su TechBehemoths <span aria-hidden="true">→</span></a></p>
-    </div>
 
     <!-- Libera Brand Building Group Section -->
     <section class="libera-section">
@@ -570,7 +572,7 @@
 
     <!-- CTA Section -->
     <section class="cta-section">
-        <video data-deferred-video preload="none" poster="/img/Sede-Bebit-Milano.webp" width="1340" height="684" class="cta-background-video" muted loop playsinline aria-hidden="true">
+        <video data-deferred-video data-deferred-video-min-width="861" preload="none" poster="/img/Sede-Bebit-Milano.webp" width="1340" height="684" class="cta-background-video" muted loop playsinline aria-hidden="true">
             <source data-src="img/office.webm" type="video/webm">
         </video>
         <div class="ai-video-banner">
@@ -601,7 +603,7 @@
 
     <script src="scroll-world.js?v=20261009"></script>
     <script src="chi-siamo-world.js?v=2026102902"></script>
-    <script src="/deferred-video.js?v=20261009" defer></script>
+    <script src="/deferred-video.js?v=20261218" defer></script>
     <script src="script.js?v=2026103001"></script>
     <script src="includes/includes.js?v=2026102902"></script>
     <script src="cookie-banner.js?v=2026121201"></script>
