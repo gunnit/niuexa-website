@@ -1,6 +1,6 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
-export const catalogUpdated = '2026-12-17';
+export const catalogUpdated = '2026-12-18';
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',
@@ -64,7 +64,7 @@ export const products = [
   },
   {
     id: 'retail-intelligence', name: 'Retail Intelligence', short: 'Retail', category: 'Moda e accessori · Progetto pilota',
-    guide: '/retail-intelligence.html',
+    guide: '/retail-intelligence.html', watchUpdated: '2026-12-17',
     description: 'Quali borse o scarpe rischiano di restare in magazzino? Questo modulo dell’Agente Marketing AI analizza scorte, vendite e fonti citate da ChatGPT, Gemini e Perplexity. Crea e pubblica in automatico guide basate sul tuo catalogo, poi verifica se le risposte citano il tuo sito.',
     links: [['Richiedi una demo', '/landing-marketing-agent.html#demo'], ['Scopri l’Agente Marketing AI', '/landing-marketing-agent.html']],
     clip: 'retail-intelligence', seconds: 76, title: 'Retail Intelligence, 84 borse da vendere in 6 settimane',
@@ -104,7 +104,9 @@ export const products = [
   {
     id: 'dvr-automatico', name: 'DVR automatico', category: 'Documenti per la sicurezza sul lavoro',
     description: 'DVR automatico organizza i dati aziendali e le schede di sicurezza per preparare una bozza del Documento di Valutazione dei Rischi (DVR). Il professionista verifica le informazioni e completa il documento.',
-    links: [['Parliamo del tuo DVR', '/contatti.html#form-column']],
+    partner: { name: 'N2O', logo: '/img/clienti/n2o-light.webp' },
+    links: [['Apri N2O DVR', 'https://dvr-sicurezza.it/'], ['Parliamo del tuo DVR', '/contatti.html#form-column']],
+    watchUpdated: '2026-12-18',
     clip: 'dvr', revision: 2, seconds: 32, title: 'DVR automatico, la bozza per una falegnameria',
     summary: 'Una falegnameria con sei addetti raccoglie i dati del laboratorio e le schede di sicurezza. DVR automatico prepara una bozza che il professionista verifica.',
     story: [

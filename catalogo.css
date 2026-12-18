@@ -102,6 +102,17 @@
 .solution-description { padding-bottom: 32px; }
 .solution-category { font-weight: 700; margin-bottom: 8px; }
 .solution-description h2 { margin-bottom: 16px; }
+.product-partner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  color: #40596c;
+  font-size: 16px;
+  font-weight: 600;
+}
+.product-partner img { width: min(90px, 24vw); height: auto; }
+.product-partner span { border-left: 1px solid var(--rule); padding-left: 14px; }
 .catalog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; margin-top: 26px; }
 .catalog-action, .catalog-link, .film-text {
   display: inline-flex;
