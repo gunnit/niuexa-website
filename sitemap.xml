@@ -424,6 +424,26 @@
       <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://niuexa.ai/video-compliance.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/compliance.webp</video:thumbnail_loc>
+      <video:title>Niuexa Compliance per l’AI Act</video:title>
+      <video:description>Quale versione dell’avviso è stata inviata al cliente? Segui la revisione, l’approvazione e la registrazione dell’invio in Niuexa Compliance. Dati di esempio.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/compliance.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-18</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/compliance-chatbot.webp</video:thumbnail_loc>
+      <video:title>Come nasce l’avviso del chatbot</video:title>
+      <video:description>Dal questionario AI Act al messaggio che legge chi apre la chat. Il consulente verifica la classificazione, approva il testo e lo esporta in Word.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/compliance-chatbot.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-12-18</video:publication_date>
+    </video:video>
+  </url>
   <!-- End Product videos -->
   <url>
     <loc>https://niuexa.ai/research.html</loc>

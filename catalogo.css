@@ -177,6 +177,12 @@
 .watch-story { max-width: 70ch; margin-top: 36px; }
 .watch .watch-story h2 { font-size: clamp(26px, 2.4vw, 34px); }
 .watch-story p { margin-top: 14px; }
+.watch-intro { margin-top: -10px; }
+.watch .companion-link { margin: 6px 0 14px; color: var(--accent); }
+.watch .companion-link svg { height: 16px; transform: rotate(90deg); flex: none; }
+.watch .companion { max-width: none; border-top: 1px solid var(--rule); padding-top: 32px; }
+.companion .product-film { margin-block: 22px; }
+.companion p { max-width: 70ch; }
 
 @media (max-width: 1140px) {
   .catalog-page { --gutter: 3.5vw; }
@@ -216,5 +222,5 @@
 }
 @media (max-width: 365px) {
   .catalog-actions:has(.guide-action) .catalog-action { width: 100%; justify-content: center; }
-  .product-film:has(video[poster$="/retail-intelligence.webp"]) .film-start:not([hidden]) { padding-bottom: 5px; }
+  .product-film:has(video[poster$="/retail-intelligence.webp"], video[poster$="/compliance.webp"]) .film-start:not([hidden]) { padding-bottom: 5px; }
 }

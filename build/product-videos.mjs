@@ -30,25 +30,28 @@ function region(text, name, value) {
   return text.slice(0, i + start.length) + '\n' + value + '\n' + text.slice(text.lastIndexOf('\n', j) + 1);
 }
 
-function video(p) {
+function video(p, film = p) {
   const url = site + watch(p);
   return {
-    '@type': 'VideoObject', '@id': url + '#video', url,
-    name: p.title, description: p.summary, inLanguage: 'it-IT',
-    thumbnailUrl: site + asset(p, '.webp'), contentUrl: site + asset(p, '.mp4'),
-    duration: `PT${p.seconds}S`, uploadDate: published,
+    '@type': 'VideoObject', '@id': url + (film === p ? '#video' : '#' + film.clip), url,
+    name: film.title, description: film.summary, inLanguage: 'it-IT',
+    thumbnailUrl: site + asset(film, '.webp'), contentUrl: site + asset(film, '.mp4'),
+    duration: `PT${film.seconds}S`, uploadDate: p.published || published,
     publisher: org, about: { '@id': catalog + '#' + p.id, name: p.name }
   };
 }
 
 function player(p, lazy = false) {
   const label = escape(p.title);
+  const videoLabel = p.name ? 'il video di ' + escape(p.name) : '«' + label + '»';
+  const track = p.captions ? `
+          <track kind="captions" src="${asset(p, '.it.vtt')}" srclang="it" label="Italiano">` : '';
   return `<div class="product-film">
         <video playsinline controls preload="none"${lazy ? ' loading="lazy"' : ''} width="1280" height="720" aria-label="${label}"
-               poster="${asset(p, '.webp')}" src="${asset(p, '.mp4')}">
-          <a href="${asset(p, '.mp4')}">Guarda il video di ${escape(p.name)}</a>
+               poster="${asset(p, '.webp')}" src="${asset(p, '.mp4')}">${track}
+          <a href="${asset(p, '.mp4')}">Guarda ${videoLabel}</a>
         </video>
-        <button type="button" class="film-start" hidden aria-label="Riproduci il video di ${escape(p.name)}, ${p.seconds} secondi">
+        <button type="button" class="film-start" hidden aria-label="Riproduci ${videoLabel}, ${p.seconds} secondi">
           <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="white"/><path d="M19 14.5 35 24 19 33.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
           <span>${Math.floor(p.seconds / 60)}:${String(p.seconds % 60).padStart(2, '0')}</span>
         </button>
@@ -110,7 +113,7 @@ function row(p) {
   return `<article class="solution" id="${p.id}" aria-labelledby="${p.id}-title">
       <div>
         ${player(p, p !== featured)}
-        <a class="film-text" href="${watch(p)}">Video e testo<span class="sr-only"> di ${p.name}</span>${arrow}</a>
+        <a class="film-text" href="${watch(p)}">${p.companion ? 'Come funziona · 2 video' : 'Video e testo'}<span class="sr-only"> di ${p.name}</span>${arrow}</a>
       </div>
       <div class="solution-description">
         <p class="solution-category">${escape(p.category)}</p>
@@ -124,7 +127,7 @@ function row(p) {
 }
 
 const title = 'Prodotti e agenti AI per aziende | Video e soluzioni Niuexa';
-const summary = `Scopri le ${products.length} soluzioni AI di Niuexa. Guarda come funzionano AEO Analyzer, ChatAziendale, Retail Intelligence e gli agenti per marketing, vendite e telefonia.`;
+const summary = `Scopri le ${products.length} soluzioni AI di Niuexa. Guarda i video di AEO Analyzer, ChatAziendale, Retail Intelligence, Niuexa Compliance e degli agenti AI per le aziende.`;
 const featured = products.find(p => p.id === 'aeo-analyzer');
 page({
   url: catalog, title, summary, preview: featured,
@@ -145,7 +148,7 @@ page({
           serviceType: p.category, description: p.description, provider: { '@id': org['@id'] },
           subjectOf: { '@id': video(p)['@id'] } }
       })) },
-    ...products.map(video),
+    ...products.map(p => video(p)),
     { '@type': 'FAQPage', '@id': catalog + '#faq', inLanguage: 'it-IT',
       mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }
   ],
@@ -212,11 +215,29 @@ page({
     .replaceAll('{{arrow}}', arrow).replaceAll('{{demo}}', retail.links[0][1])
 });
 
+function films(p) {
+  return p.companion ? [p, p.companion] : [p];
+}
+
+function companionSection(film) {
+  if (!film) return '';
+  return `
+      <section class="watch-story companion" id="${film.clip}" aria-labelledby="${film.clip}-title">
+        <h2 id="${film.clip}-title">${escape(film.title)}</h2>
+        ${player(film, true)}
+        ${film.story.map(text => `<p>${escape(text)}</p>`).join('\n        ')}
+      </section>`;
+}
+
 for (const p of products) {
   const url = site + watch(p);
-  const clip = video(p);
-  for (const ext of ['.webp', '.mp4']) {
-    if (!existsSync(path(media(p).slice(1) + ext))) throw Error('Missing media for ' + p.name);
+  const clips = films(p).map(film => video(p, film));
+  const [clip] = clips;
+  for (const film of films(p)) {
+    const extensions = film.captions ? ['.webp', '.mp4', '.it.vtt'] : ['.webp', '.mp4'];
+    for (const ext of extensions) {
+      if (!existsSync(path(media(film).slice(1) + ext))) throw Error('Missing media for ' + film.clip + ext);
+    }
   }
   page({
     url, title: p.title + ' | Niuexa', summary: p.summary, preview: p, type: 'video.other',
@@ -225,37 +246,41 @@ for (const p of products) {
     graph: [
       { '@type': 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.summary,
         inLanguage: 'it-IT', isPartOf: { '@id': catalog + '#webpage' }, mainEntity: { '@id': clip['@id'] },
+        video: p.companion ? clips.map(v => ({ '@id': v['@id'] })) : undefined,
         breadcrumb: { '@id': url + '#breadcrumb' } },
-      crumbs(url, p.title), clip
+      crumbs(url, p.title), ...clips
     ],
     main: `<article class="watch">
       <a class="catalog-link" href="/products.html#${p.id}">${arrow}Tutti i prodotti AI</a>
-      <h1>${escape(p.title)}</h1>
+      <h1>${escape(p.title)}</h1>${p.companion ? `
+      <p class="watch-intro">${escape(p.description)}</p>
+      <a class="film-text companion-link" href="#${p.companion.clip}">Secondo video · ${escape(p.companion.title)}${arrow}</a>` : ''}
       ${player(p)}
       <div class="watch-story">
-        <h2>Il video in breve</h2>
+        <h2>${escape(p.storyTitle || 'Il video in breve')}</h2>
         ${p.story.map(text => `<p>${escape(text)}</p>`).join('\n        ')}${partnerCredit(p)}
         <div class="catalog-actions">${actions(p)}</div>
-      </div>
+      </div>${companionSection(p.companion)}
     </article>`
   });
 }
 
 const home = region(read('index.html'), 'AEO film metadata', '    ' + jsonld(video(featured)));
 emit('index.html', region(home, 'AEO film', player(featured, true)));
-const entries = products.map(p => {
-  const v = video(p);
-  return `  <url>
-    <loc>${v.url}</loc>
-    <lastmod>${p.watchUpdated || published}</lastmod>
-    <video:video>
+function sitemapVideo(p, film) {
+  const v = video(p, film);
+  return `    <video:video>
       <video:thumbnail_loc>${v.thumbnailUrl}</video:thumbnail_loc>
       <video:title>${escape(v.name)}</video:title>
       <video:description>${escape(v.description)}</video:description>
       <video:content_loc>${v.contentUrl}</video:content_loc>
-      <video:duration>${p.seconds}</video:duration>
-      <video:publication_date>${published}</video:publication_date>
-    </video:video>
-  </url>`;
-});
+      <video:duration>${film.seconds}</video:duration>
+      <video:publication_date>${v.uploadDate}</video:publication_date>
+    </video:video>`;
+}
+const entries = products.map(p => `  <url>
+    <loc>${site + watch(p)}</loc>
+    <lastmod>${p.watchUpdated || p.published || published}</lastmod>
+${films(p).map(film => sitemapVideo(p, film)).join('\n')}
+  </url>`);
 emit('sitemap.xml', region(read('sitemap.xml'), 'Product videos', entries.join('\n')));
