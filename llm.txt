@@ -73,6 +73,7 @@
 - [Rassegna stampa](https://niuexa.ai/rassegna-stampa.html) collects Italian coverage, interviews and signed contributions about Niuexa, AEO Analyzer and the study of 100 homepages.
 - [About Us (English)](https://niuexa.ai/en/about-us.html): English version
 - [Gregor Maric](https://niuexa.ai/gregor-maric.html) / [English](https://niuexa.ai/en/gregor-maric.html): CEO and co-founder, in business process automation since 2012; author of The AI Operator Series
+- [Gregor Maric on Storytime – Evoluzione Radio](https://niuexa.ai/video-gregor-maric-storytime.html) includes the Italian interview, chapters and transcript on AI workshops for SMEs and automating social media reports.
 - [Contact](https://niuexa.ai/contatti.html): Book the free 30-minute first call ("Raccontaci la tua esigenza") or write to Niuexa
 - [Contact (English)](https://niuexa.ai/en/contact.html): English contact page
 - [Events (English)](https://niuexa.ai/en/events.html): The Milan meeting series described in English (talks are in Italian) and the archive of past events

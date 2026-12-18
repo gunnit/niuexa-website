@@ -162,12 +162,12 @@
   </url>
   <url>
     <loc>https://niuexa.ai/chi-siamo.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/rassegna-stampa.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -476,8 +476,21 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://niuexa.ai/video-gregor-maric-storytime.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/4A86-Zhf1CQ/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>AI nelle PMI. Da dove iniziare? Gregor Maric a Storytime</video:title>
+      <video:description>Gregor Maric, CEO e cofondatore di Niuexa, spiega come scegliere un processo da automatizzare e formare il team. Video e trascrizione con un esempio sui report social.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/4A86-Zhf1CQ</video:player_loc>
+      <video:duration>701</video:duration>
+      <video:publication_date>2026-12-18T08:58:40Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://niuexa.ai/gregor-maric.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
