@@ -47,7 +47,7 @@
 - [Retail Intelligence](https://niuexa.ai/retail-intelligence.html): a pilot module for fashion retailers that identifies slow-selling stock, publishes buying guides from catalog data and tracks citations in AI answers. [Video example](https://niuexa.ai/video-retail-intelligence.html) with simulated data.
 - [Agente Vocale AI](https://niuexa.ai/landing-voice-agent.html): customer calls and appointment requests. A person approves changes to customer records.
 - [Liberabot](https://niuexa.ai/products.html#liberabot): event invitations, registration, RSVPs and reminders for guests who have yet to respond.
-- [DVR automatico](https://niuexa.ai/products.html#dvr-automatico): prepares a draft Italian Documento di Valutazione dei Rischi from company information and safety data sheets for professional review.
+- [DVR automatico](https://niuexa.ai/products.html#dvr-automatico) was developed in partnership with N2O. [N2O DVR](https://dvr-sicurezza.it/) uses company information and safety data sheets to draft the Italian Documento di Valutazione dei Rischi for professional review.
 - [ChatAziendale](https://niuexa.ai/chat-aziendale.html): No-code AI chatbot trained on your business documents and website. Answers grounded in your content, with sources cited; encrypted data. Live product at chataziendale.it
 - [Keel](https://niuexa.ai/keel.html): MCP layer connecting Amazon Seller Central, Vendor Central, SP-API, Ads API and Brand Analytics to AI agents like Claude and ChatGPT. Multi-account, multi-marketplace natural-language queries. Live product at keelai.it
 

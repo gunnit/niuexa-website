@@ -97,6 +97,15 @@ function crumbs(url, name) {
     links.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
 }
 
+function partnerCredit({ partner }) {
+  if (!partner) return '';
+  return `
+        <p class="product-partner">
+          <img src="${escape(partner.logo)}" width="90" height="30" loading="lazy" alt="">
+          <span>In partnership con ${escape(partner.name)}</span>
+        </p>`;
+}
+
 function row(p) {
   return `<article class="solution" id="${p.id}" aria-labelledby="${p.id}-title">
       <div>
@@ -106,7 +115,7 @@ function row(p) {
       <div class="solution-description">
         <p class="solution-category">${escape(p.category)}</p>
         <h2 id="${p.id}-title">${escape(p.name)}</h2>
-        <p>${escape(p.description)}</p>
+        <p>${escape(p.description)}</p>${partnerCredit(p)}
         <div class="catalog-actions">
           ${actions(p)}
         </div>
@@ -225,7 +234,7 @@ for (const p of products) {
       ${player(p)}
       <div class="watch-story">
         <h2>Il video in breve</h2>
-        ${p.story.map(text => `<p>${escape(text)}</p>`).join('\n        ')}
+        ${p.story.map(text => `<p>${escape(text)}</p>`).join('\n        ')}${partnerCredit(p)}
         <div class="catalog-actions">${actions(p)}</div>
       </div>
     </article>`
@@ -238,7 +247,7 @@ const entries = products.map(p => {
   const v = video(p);
   return `  <url>
     <loc>${v.url}</loc>
-    <lastmod>${p.guide ? catalogUpdated : published}</lastmod>
+    <lastmod>${p.watchUpdated || published}</lastmod>
     <video:video>
       <video:thumbnail_loc>${v.thumbnailUrl}</video:thumbnail_loc>
       <video:title>${escape(v.name)}</video:title>

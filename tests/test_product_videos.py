@@ -46,6 +46,19 @@ class ProductVideoTests(unittest.TestCase):
     def test_generated_pages_are_current(self):
         subprocess.run(["node", "build/product-videos.mjs", "--check"], cwd=ROOT, check=True)
 
+    def test_dvr_credits_partner_and_links_to_live_product(self):
+        logo = "/img/clienti/n2o-light.webp"
+        self.assertTrue((ROOT / logo[1:]).is_file())
+        for source in ("products.html", "video-dvr.html"):
+            with self.subTest(page=source):
+                html = Players(source).html
+                if source == "products.html":
+                    html = html.split('id="dvr-automatico"', 1)[1].split('</article>', 1)[0]
+                self.assertIn("In partnership con N2O", html)
+                self.assertIn(f'src="{logo}"', html)
+                self.assertIn('class="catalog-action" href="https://dvr-sicurezza.it/"', html)
+                self.assertIn('href="/contatti.html#form-column"', html)
+
     def test_retail_guide_is_linked_and_indexable(self):
         path = "/retail-intelligence.html"
         watch = "/video-retail-intelligence.html"
