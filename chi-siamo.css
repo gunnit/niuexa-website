@@ -106,6 +106,7 @@
     max-width: 280px;
     height: auto;
     aspect-ratio: 1;
+    object-position: 50% 20%; /* 3:4 portraits: keep the face, not the chest, in the circle */
 }
 
 /* With the ring gone nothing overflows, so stop clipping: the clip was cutting
