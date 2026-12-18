@@ -90,6 +90,32 @@
     border-top: 1px solid var(--border-light);
 }
 
+/* The rotating ring and dot field come from the old page. .ceo-image clips its
+   overflow (see styles.css), so the ring was cut flat at the top and bottom on
+   desktop, and it is the only animated ornament left on a page that otherwise
+   uses hairline cards. Mobile already hid it. */
+.about-page .image-decoration {
+    display: none;
+}
+
+/* width/height attributes are 400, styles.css forces 280x280: between 769px
+   and ~1000px the column is narrower than 280px + padding, so the width shrank
+   and the height did not, turning the portrait into an oval. */
+.about-page .profile-image {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* With the ring gone nothing overflows, so stop clipping: the clip was cutting
+   the portrait's shadow into a hard square edge. */
+.about-page .ceo-image {
+    justify-content: flex-start;
+    padding: 0;
+    overflow: visible;
+}
+
 .about-page .ceo-name {
     font-size: clamp(1.7rem, 2.6vw, 2.1rem);
     letter-spacing: -0.015em;
@@ -105,6 +131,23 @@
     max-width: 62ch;
     font-size: 1.08rem;
     color: var(--dark-gray);
+}
+
+/* Links in running copy (Youmark, Engage, Storytime, rassegna stampa) had no
+   rule and rendered in the browser's default #0000EE. */
+.about-page .ceo-description a:not(.ceo-profile-link),
+.about-page .timeline-content a,
+.about-page .value-card a {
+    color: var(--blue-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.about-page .ceo-description a:not(.ceo-profile-link):hover,
+.about-page .timeline-content a:hover,
+.about-page .value-card a:hover {
+    color: var(--dark-blue);
 }
 
 .about-page .ceo-profile-link {
@@ -130,7 +173,8 @@
 
 .about-page .social-item {
     flex-direction: row;
-    align-items: center;
+    /* top-aligned so the titles line up when one card's text wraps to more lines */
+    align-items: flex-start;
     gap: 0.9rem;
     padding: 1rem 1.1rem;
     text-align: left;
@@ -259,12 +303,6 @@
     line-height: 1.65;
 }
 
-.about-page .value-card a {
-    color: var(--blue-text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 .about-page .vision-statement {
     margin: 0;
     padding: 1.75rem 2rem;
@@ -300,25 +338,36 @@
     background: var(--border-medium);
 }
 
+/* The dot is 16px + 3px border = 22px wide, so it needs an 11px offset to sit
+   on the 2px line (it was -8px, 3px off). It also lined up with the middle of
+   each block; it now sits on the year, where the eye starts reading. */
 .about-page .timeline-item::after {
-    width: 16px;
-    height: 16px;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
     border: 3px solid var(--white);
     background: var(--primary-blue);
     box-shadow: 0 0 0 1px var(--border-medium);
+    top: calc(2rem + 0.88rem);
+    transform: translateY(-50%);
+    z-index: 1; /* .timeline::after (the line) paints later and was cutting through the dot */
 }
 
 .about-page .timeline-item:nth-child(odd)::after {
-    right: -8px;
+    left: auto;
+    right: -9px;
 }
 
 .about-page .timeline-item:nth-child(even)::after {
-    left: -8px;
+    left: -9px;
+    right: auto;
 }
 
 .about-page .timeline-year {
     font-family: var(--font-primary);
     font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 0.35rem;
     letter-spacing: 0.02em;
 }
 
@@ -374,6 +423,10 @@
     margin: 0;
     line-height: 1.6;
     color: var(--medium-gray);
+}
+
+.about-page .offices-note {
+    margin: 2rem 0 0;
 }
 
 /* ---------- Libera ---------- */
@@ -508,7 +561,13 @@
     border-top: 1px solid var(--border-light);
 }
 
+/* styles.css gives every .faq-item a white rounded card with a shadow; here the
+   FAQ is a hairline list, so the card look made rows look half-boxed. */
 .about-page .about-faq .faq-item {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
     border-bottom: 1px solid var(--border-light);
 }
 
@@ -645,10 +704,6 @@
         overflow: visible;
     }
 
-    .about-page .image-decoration {
-        display: none;
-    }
-
     .about-page .profile-image {
         width: 160px;
         height: 160px;
@@ -662,16 +717,18 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* line centre = 20px; dot is 18px wide */
     .about-page .timeline-item::after,
     .about-page .timeline-item:nth-child(odd)::after,
     .about-page .timeline-item:nth-child(even)::after {
-        left: 12px;
+        left: 11px;
         right: auto;
     }
 
     .about-page .timeline::after {
         left: 20px;
     }
+
     .about-page .cta-buttons {
         flex-direction: column;
         align-items: center;
