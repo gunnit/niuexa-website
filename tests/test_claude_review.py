@@ -93,6 +93,12 @@ class ClaudeReview(TestCase):
         self.assertIn("turn limit", self.verify(is_error=True, result={"request": "x429"},
                                                 subtype="error_max_turns").stdout)
 
+    def test_http_reason_phrases_without_a_prefix(self):
+        for value, label in [("401 Unauthorized", "authentication"), ("404 Not Found", "model unavailable"),
+                             ("429 Too Many Requests", "usage limit"), ("502 Bad Gateway", "service or connection")]:
+            with self.subTest(value=value):
+                self.assertIn(label, self.verify(is_error=True, result=value).stdout)
+
     def test_malformed_reads_are_ignored_and_cannot_prove_a_patch_read(self):
         read = {"type": "tool_use", "name": "Read", "id": "read"}
         valid = {**read, "input": {"file_path": "review.patch"}}

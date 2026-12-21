@@ -90,6 +90,7 @@ jobs:
         shell: python
         run: |
           import json, os, pathlib, re, sys
+          from http import HTTPStatus
 
           def fail(message):
               print("::error::" + message)
@@ -110,7 +111,10 @@ jobs:
                   match = re.search(
                       r"\b(?:HTTP(?:/\d(?:\.\d)?)?|status(?:[ _]code)?|error)\b\s*[:=]?\s*([45]\d{2})\b",
                       error, re.I)
-                  status = match.group(1) if match else str(text).strip()
+                  # An unlabelled result must be a bare code or an exact HTTP status line.
+                  raw = str(text).strip().casefold()
+                  phrases = {f"{s.value} {s.phrase}".casefold(): str(s.value) for s in HTTPStatus}
+                  status = match.group(1) if match else phrases.get(raw, raw)
               diagnostics = [
                   (("401",), r"invalid api key", "Claude authentication failed (401 or invalid key). Check CLAUDE_CODE_OAUTH_TOKEN."),
                   ((), r"authentication|oauth|please run /login", "Claude authentication failed. Check CLAUDE_CODE_OAUTH_TOKEN."),
