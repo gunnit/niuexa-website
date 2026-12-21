@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: Full commit SHA to review against its first parent (defaults to the selected branch tip)
+        description: Full commit SHA to review (defaults to the selected branch tip)
         required: false
         type: string
 
@@ -43,17 +43,18 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      # On pull_request, HEAD is GitHub's test merge and HEAD^1 is the base.
-      # The same comparison works for a squash commit after the PR has closed.
+      # Compare GitHub's test merge with the PR base (first parent).
+      # For a root commit, show the initial tree as additions.
       - name: Prepare review
         id: patch
         run: |
           patch=$(mktemp "$GITHUB_WORKSPACE/claude-review-XXXXXXXX.patch")
-          git diff --no-ext-diff --no-textconv HEAD^1 HEAD > "$patch"
+          show=(git show --format= --root --diff-merges=first-parent --no-ext-diff --no-textconv)
+          "${show[@]}" --patch HEAD > "$patch"
           test -s "$patch"
           echo "file=$(basename "$patch")" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          git diff --stat HEAD^1 HEAD
+          "${show[@]}" --stat HEAD
 
       - name: Run Claude Code Review
         id: review
@@ -89,6 +90,7 @@ jobs:
         shell: python
         run: |
           import json, os, pathlib, re, sys
+          from http import HTTPStatus
 
           def fail(message):
               print("::error::" + message)
@@ -97,39 +99,65 @@ jobs:
           report = pathlib.Path(os.environ["REPORT"] or os.environ["RUNNER_TEMP"] + "/claude-execution-output.json")
           if not report.is_file():
               fail("No Claude execution record. Check the action setup and GitHub permissions.")
-          events = json.loads(report.read_text())
+          events = [e for e in json.loads(report.read_text()) if isinstance(e, dict)]
           result = next((e for e in reversed(events) if e.get("type") == "result"), {})
           text = result.get("result") or ""
           if result.get("is_error") or os.environ["REVIEW_STATUS"] != "success":
               # Use only predefined messages. Never publish the execution log.
-              error = " ".join(str(result.get(k, "")) for k in ("result", "subtype", "errors", "api_error_status"))
-              for pattern, message in [
-                  (r"\b401\b|invalid api key", "Claude authentication failed (401 or invalid key). Check CLAUDE_CODE_OAUTH_TOKEN."),
-                  (r"authentication|oauth|please run /login", "Claude authentication failed. Check CLAUDE_CODE_OAUTH_TOKEN."),
-                  (r"429|rate.limit|usage.limit|hit your limit|extra usage", "Claude usage limit reached. Retry after the reset."),
-                  (r"model.*(unavailable|not found|access)|404", "Claude model unavailable for this account."),
-                  (r"403|forbidden", "Claude access denied. Check organization permissions."),
-                  (r"max_turns", "Claude exhausted the review turn limit."),
-                  (r"overloaded|529|timed out|connection error|50[0234]", "Claude service or connection failure."),
-              ]:
+              error = " ".join(str(result.get(k, "")) for k in ("result", "subtype", "errors"))
+              # Prefer the API status. In free text, ignore numbers in IDs and timings.
+              status = str(result.get("api_error_status") or "").strip()
+              if not re.fullmatch(r"[45]\d{2}", status):
+                  match = re.search(
+                      r"\b(?:HTTP(?:/\d(?:\.\d)?)?|status(?:[ _]code)?|error)\b\s*[:=]?\s*([45]\d{2})\b",
+                      error, re.I)
+                  # An unlabelled result must be a bare code or an exact HTTP status line.
+                  raw = str(text).strip().casefold()
+                  phrases = {f"{s.value} {s.phrase}".casefold(): str(s.value) for s in HTTPStatus}
+                  status = match.group(1) if match else phrases.get(raw, raw)
+              diagnostics = [
+                  (("401",), r"invalid api key", "Claude authentication failed (401 or invalid key). Check CLAUDE_CODE_OAUTH_TOKEN."),
+                  ((), r"authentication|oauth|please run /login", "Claude authentication failed. Check CLAUDE_CODE_OAUTH_TOKEN."),
+                  (("429",), r"rate.limit|usage.limit|hit your limit|extra usage", "Claude usage limit reached. Retry after the reset."),
+                  (("404",), r"model.*(unavailable|not found|access)", "Claude model unavailable for this account."),
+                  (("403",), r"forbidden", "Claude access denied. Check organization permissions."),
+                  ((), r"max_turns", "Claude exhausted the review turn limit."),
+                  (("500", "502", "503", "504", "529"), r"overloaded|timed out|connection error", "Claude service or connection failure."),
+              ]
+              for codes, _, message in diagnostics:
+                  if status in codes:
+                      fail(message)
+              for _, pattern, message in diagnostics:
                   if re.search(pattern, error, re.I):
                       fail(message)
               fail("Claude failed before a review was available.")
-          if not text.strip() or not result.get("modelUsage"):
+          if not isinstance(text, str) or not text.strip() or not result.get("modelUsage"):
               fail("Claude returned no review or recorded no model usage.")
+          patch = pathlib.Path(os.environ["PATCH"]).resolve()
           reads, completed = set(), set()
           for event in events:
               if event.get("type") not in ("assistant", "user"):
                   continue
-              for block in (event.get("message") or {}).get("content", []):
+              message = event.get("message")
+              if not isinstance(message, dict) or not isinstance(message.get("content"), list):
+                  continue
+              for block in message["content"]:
                   if not isinstance(block, dict):
                       continue
                   if block.get("type") == "tool_use" and block.get("name") == "Read":
-                      path = pathlib.Path(block["input"]["file_path"])
-                      if path.resolve() == pathlib.Path(os.environ["PATCH"]).resolve():
-                          reads.add(block["id"])
-                  if block.get("type") == "tool_result" and not block.get("is_error"):
-                      completed.add(block.get("tool_use_id"))
+                      tool_id, args = block.get("id"), block.get("input")
+                      path = args.get("file_path") if isinstance(args, dict) else None
+                      if not isinstance(tool_id, str) or not tool_id or not isinstance(path, str) or not path:
+                          continue
+                      try:
+                          if pathlib.Path(path).resolve() == patch:
+                              reads.add(tool_id)
+                      except (OSError, ValueError, RuntimeError):
+                          continue
+                  elif block.get("type") == "tool_result" and not block.get("is_error"):
+                      tool_id = block.get("tool_use_id")
+                      if isinstance(tool_id, str) and tool_id:
+                          completed.add(tool_id)
           if not reads.intersection(completed):
               fail("Claude did not read the patch. No review was published.")
           if len(text) > 50000 or re.search(r"sk-ant-[\w-]{12}|gh[pousr]_\w{12}|github_pat_\w{12}|-----BEGIN .*PRIVATE KEY", text):
