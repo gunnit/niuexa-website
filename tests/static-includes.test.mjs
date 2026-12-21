@@ -123,6 +123,7 @@ test('published selectors follow each trusted locale alternate and label a homep
     const alternate = '<link href="https://niuexa.ai' + href + '" rel="alternate" hreflang="' + targetLang + '">';
     const output = await render(markup(lang).replace('</head>', alternate + '</head>'), 'example.html');
     assert.ok(output.includes('<a href="' + href + '" class="nav-link" hreflang="' + targetLang + '" lang="' + targetLang + '">' + targetLang.toUpperCase() + '</a>'));
+    assert.ok(output.includes('href="#footer-placeholder" class="nav-directory"'));
     assert.ok(output.indexOf('class="hamburger"') < output.indexOf('id="nav-menu"'), 'trigger before mobile links');
     assert.ok(output.includes('href="' + (lang === 'it' ? '/contatti.html' : '/en/contact.html') + '#form-column" class="nav-link nav-call"'));
   }

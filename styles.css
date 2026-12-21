@@ -496,6 +496,36 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* Until the shared menu is ready, the directory and localized switch are
+   ordinary links. No dropdown buttons or invisible focus targets. */
+.navbar .nav-directory { display: none; }
+[data-niuexa-static-include="navigation"]:not([data-niuexa-include-ready]) .navbar .nav-directory {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    margin-left: auto;
+    padding: 0 10px;
+}
+[data-niuexa-static-include="navigation"]:not([data-niuexa-include-ready]) .navbar .hamburger,
+[data-niuexa-static-include="navigation"]:not([data-niuexa-include-ready]) .navbar .nav-item:not(.language-switcher) {
+    display: none;
+}
+[data-niuexa-static-include="navigation"]:not([data-niuexa-include-ready]) .navbar .nav-menu {
+    position: static;
+    display: flex;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+[data-niuexa-static-include="navigation"]:not([data-niuexa-include-ready]) .navbar .language-switcher {
+    border: none;
+}
+[data-niuexa-static-include="navigation"]:not([data-niuexa-include-ready]) .language-switcher .nav-link {
+    font-size: 14px;
+    padding-inline: 4px;
+}
+
 /* Standalone campaign branding. */
 .logo-container {
     display: flex;

@@ -37,9 +37,11 @@ burger.addEventListener('click', function(){
 mp.addEventListener('close', function(){ burger.setAttribute('aria-expanded','false'); });
 document.getElementById('mclose').addEventListener('click', function(){ mp.close(); });
 mp.addEventListener('click', function(e){ if (e.target.closest('a')) mp.close(); });
-window.matchMedia('(min-width: 1081px)').addEventListener('change', function(e){
-  if (e.matches && mp.open) mp.close();
-});
+const desktop = window.matchMedia('(min-width: 1081px)');
+function closeOnDesktop(e){ if (e.matches && mp.open) mp.close(); }
+if (desktop.addEventListener) desktop.addEventListener('change', closeOnDesktop);
+else if (desktop.addListener) desktop.addListener(closeOnDesktop);
+if (typeof mp.showModal === 'function') nav.classList.add('ready');
 nav.addEventListener('focusout', function(e){
   if (!nav.contains(e.relatedTarget)) { closeAll(); solid(); }
 });

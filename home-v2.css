@@ -342,3 +342,11 @@ button[aria-busy="true"]{opacity:.7;pointer-events:none}
 .contact-alt{margin-top:22px;font-size:15px;color:#c9d4db}
 .contact-alt a{color:var(--sig)}
 @media(max-width:600px){.form-row-2col{grid-template-columns:1fr}}
+
+/* A plain link to the site directory works before script initialization too. */
+.nav-directory{display:none}
+.nav:not(.ready){background:var(--paper);color:var(--ink)}
+.nav:not(.ready) .nav-directory{display:flex;align-items:center;min-height:44px;margin-left:auto;color:inherit}
+.nav:not(.ready) .burger,.nav:not(.ready) .cta,.nav:not(.ready) .menu>li:not(:last-child){display:none}
+.nav:not(.ready) .menu{display:flex;margin:0}
+.nav:not(.ready)>.w{gap:12px}

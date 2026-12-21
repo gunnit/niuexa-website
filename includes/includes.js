@@ -8,6 +8,7 @@ const navigationHTML = `
         <a href="/" class="nav-brand" aria-label="NIUEXA, home">
             <img src="/img/pictogram-blue.webp" alt="" width="34" height="34">NIUEXA
         </a>
+        <a href="#footer-placeholder" class="nav-directory">Menu</a>
         <button type="button" class="hamburger" aria-label="Menu di navigazione" aria-expanded="false" aria-controls="nav-menu">
             <span class="bar" aria-hidden="true"></span>
             <span class="bar" aria-hidden="true"></span>
@@ -146,7 +147,8 @@ function loadIncludes() {
             navPlaceholder.setAttribute('data-niuexa-include-ready', 'navigation');
         } catch (error) {
             console.error('Failed to load navigation:', error);
-            navPlaceholder.innerHTML = '<div class="error-placeholder">Navigation failed to load. <button onclick="loadIncludes()">Retry</button></div>';
+            // Keep the static directory and language link usable if initialization fails.
+            navPlaceholder.removeAttribute('data-niuexa-include-ready');
         }
     }
 
@@ -239,13 +241,15 @@ function initNavigationFunctionality() {
     document.addEventListener('click', closeOutside);
     navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 
-    mobile.addEventListener('change', event => {
+    function handleBreakpoint(event) {
         const focusInMenu = navMenu.contains(document.activeElement);
         const focusOnButton = hamburger === document.activeElement;
         setMenu(false);
         if (event.matches && focusInMenu) hamburger.focus();
         if (!event.matches && focusOnButton) navMenu.querySelector('a').focus();
-    });
+    }
+    if (mobile.addEventListener) mobile.addEventListener('change', handleBreakpoint);
+    else if (mobile.addListener) mobile.addListener(handleBreakpoint);
 }
 
 // Highlight only actual destinations. A section heading in an article must
