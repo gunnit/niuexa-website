@@ -14,15 +14,15 @@
 - "Prima misuriamo, poi automatizziamo": map and measure one process as it is (volumes, times, errors, exceptions), automate it on the existing systems, measure again, then decide with the client whether to extend, correct or stop
 - "L'agente propone, la persona decide": exceptions and sensitive decisions go to a person, never straight into the ERP or CRM
 - Niuexa says so when AI is not needed
-- No published prices: a project's cost is set in a written quote after the analysis. The first 30-minute call is free
+- Niuexa quotes custom projects in writing after the initial analysis. The first 30-minute call is free. [ChatAziendale plans](https://niuexa.ai/chat-aziendale.html) have published prices.
 - No guarantees of savings, ROI or rankings; results are measured against a baseline agreed in writing
 - Free worksheets usable without hiring Niuexa: [AI Metric Contract](https://niuexa.ai/ai-metric-contract.html), [AI Outcome Budget](https://niuexa.ai/ai-outcome-budget.html), [12 domande prima di firmare con un fornitore AI](https://niuexa.ai/articolo-due-diligence-fornitori-ai-pmi.html)
 
 ## Sedi e contatti
-- [Ufficio di Milano](https://niuexa.ai/ufficio-milano.html): Via Rutilia 10, 20141 Milano; formazione e incontri NIUEXA.
+- [Consulenza in intelligenza artificiale per aziende a Milano](https://niuexa.ai/ufficio-milano.html) e formazione su appuntamento in Via Rutilia 10, 20141 Milano.
 - [Sede legale di Torino](https://niuexa.ai/sede-torino.html): Via Vittorio Andreis 18, 10152 Torino.
 - Telefono +39 351 643 6038; email ai@niuexa.ai. Orari lunedì–venerdì 09:00–18:00. Concordare prima giorno, orario e modalità degli incontri.
-- [Prima chiamata gratuita di 30 minuti](https://niuexa.ai/contatti.html#form-column): risposta entro 24 ore lavorative per concordare l'appuntamento.
+- [Come contattare Niuexa](https://niuexa.ai/contatti.html) per fissare la prima chiamata gratuita di 30 minuti. Risposta entro 24 ore lavorative.
 
 ## Eventi AI per aziende
 - [Decifrare il futuro: incontri NIUEXA, autunno 2026](https://niuexa.ai/eventi-ai-aziende/): ciclo concluso, richieste di partecipazione chiuse. Tutte le date alle 17:30 (Europe/Rome), Ufficio Libera, Via Rutilia 10/8, 20141 Milano.
@@ -39,9 +39,9 @@
 - Project length depends on scope, data quality, integrations and testing; it is set after the analysis, together with the work plan
 
 ### AI Products & Agents
-- [Prodotti AI per le aziende](https://niuexa.ai/products.html) presenta dieci soluzioni Niuexa con video dimostrativi e descrizioni in italiano.
+- [Prodotti Niuexa per aziende](https://niuexa.ai/products.html) con dieci demo in italiano. Il catalogo distingue i prodotti disponibili, il progetto pilota Retail Intelligence e lo strumento interno Niuexa Compliance.
 - [Niuexa Compliance](https://niuexa.ai/products.html#compliance) helps Niuexa consultants inventory AI systems, assess risks, review documents and record which version they sent. [Two Italian demos](https://niuexa.ai/video-compliance.html) use fictional data. [Sign-in](https://compliance.niuexa.ai/login) is restricted to the Niuexa team.
-- [AI Products (English)](https://niuexa.ai/en/products.html): Ten solutions with demos in Italian, plus custom development. Niuexa Compliance is an internal tool.
+- [Niuexa AI products (English)](https://niuexa.ai/en/products.html) include AEO Analyzer, ChatAziendale, Keel, Liberabot and agents for marketing, sales and phone support. Custom development is also available.
 - [AEO Analyzer](https://aeo.niuexa.ai/?lang=it): checks site readiness for AI search and tracks brand mentions in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. [Video example](https://niuexa.ai/video-aeo-analyzer.html) with simulated data.
 - [Agente Vendite AI](https://niuexa.ai/landing-sales-agent.html): lead prioritization in the CRM and suggested replies for a salesperson to review.
 - [Agente Marketing AI](https://niuexa.ai/landing-marketing-agent.html): drafting content for several channels with human approval before publication.
@@ -63,7 +63,7 @@
 - [Claude in pratica](https://niuexa.ai/corso-claude-in-pratica.html) mostra come comunicare un ritardo a un cliente, confrontare le bozze e salvare le istruzioni in un progetto.
 
 ### AI visibility (AEO/GEO)
-- [AEO/GEO consulting and free homepage audit](https://niuexa.ai/consulenza-aeo-geo.html): Free audit of the homepage's technical and editorial readiness for AI assistants, with fixes in order of impact. Whether ChatGPT, Claude or Perplexity actually cite the company is a separate check of their answers, with documented questions, platforms and dates; it is not part of the free audit
+- [Consulenza AEO e GEO per PMI (free homepage audit)](https://niuexa.ai/consulenza-aeo-geo.html): Free audit of the homepage's technical and editorial readiness for AI assistants, with fixes in order of impact. Whether ChatGPT, Claude or Perplexity actually cite the company is a separate check of their answers, with documented questions, platforms and dates; it is not part of the free audit
 - [AEO/GEO consulting (English)](https://niuexa.ai/en/ai-readiness-tool.html): English version of the audit page
 - [AEO Analyzer Platform](https://aeo.niuexa.ai): Niuexa's tool for the AEO/GEO site audit (six analysis dimensions, corrections by priority); further page coverage and implementation are defined in the written service quote
 - [AI Readiness Assessment](https://niuexa.ai/ai-readiness-assessment.html): Assessment of processes, data, skills and governance that ranks the AI use cases worth starting from

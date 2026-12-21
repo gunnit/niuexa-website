@@ -29,6 +29,7 @@ class Page(HTMLParser):
 class SearchLandingPages(TestCase):
     def test_links_to_tools_and_services(self):
         for source, targets in {
+            "contatti.html": ["#form-column", "mailto:ai@niuexa.ai", "tel:+393516436038"],
             "en/article-ai-consulting-milan.html": ["#discovery-workshop", "/en/consulting.html", "/en/roi-calculator.html"],
             "en/article-why-ai-doesnt-mention-your-company.html": ["#implementation-guide", "https://aeo.niuexa.ai/"],
             "books/ai-agents-field-guide/frameworks.html": ["#dspy-vs-langgraph", "/en/consulting.html"],
@@ -50,7 +51,9 @@ class SearchLandingPages(TestCase):
                         self.assertIn(anchor, destination.ids)
 
     def test_preview_descriptions_match_page_descriptions(self):
-        for path in ("en/article-ai-consulting-milan.html",
+        for path in ("products.html", "en/products.html", "consulenza-aeo-geo.html",
+                     "contatti.html", "ufficio-milano.html",
+                     "en/article-ai-consulting-milan.html",
                      "en/article-why-ai-doesnt-mention-your-company.html",
                      "books/ai-agents-field-guide/frameworks.html",
                      "en/ai-readiness-tool.html", "roi-calculator.html", "en/roi-calculator.html"):
