@@ -99,6 +99,68 @@ class ClaudeReview(TestCase):
             with self.subTest(value=value):
                 self.assertIn(label, self.verify(is_error=True, result=value).stdout)
 
+    def test_ambiguous_prose_uses_a_safe_generic_diagnostic(self):
+        for value in ("error 404 items", "status: 500 ms", "HTTP 429-count", "API error: 503.2 seconds",
+                      "error 401 requests", "status 403 entries", "see HTTP 429 in the example",
+                      "rateXlimit", "preauthentication check", "model access granted",
+                      "model looked fine, file not found", "OAuth configuration saved",
+                      "rate limit not reached", "no connection error", "forbidden files skipped",
+                      "server is not overloaded", "extra usage enabled", "HTTP 404 Not Found in docs"):
+            with self.subTest(value=value):
+                run = self.verify(is_error=True, result=value)
+                self.assertEqual(run.returncode, 1)
+                self.assertEqual(run.stdout.strip(), "::error::Claude failed before a review was available.")
+                self.assertEqual(run.stderr, "")
+                self.assertFalse((self.root / "summary").exists())
+
+    def test_error_fields_do_not_combine_into_invented_diagnostics(self):
+        run = self.verify(is_error=True, result="model", errors=["access granted"])
+        self.assertIn("failed before a review", run.stdout)
+        run = self.verify(is_error=True, result="HTTP 429", subtype="error_max_turns")
+        self.assertIn("turn limit", run.stdout)
+        run = self.verify(is_error=True, result="HTTP 429", subtype="error_max_turns", api_error_status="403")
+        self.assertIn("access denied", run.stdout)
+        run = self.verify(is_error=True, result="", errors=[{"type": "authentication_error"}])
+        self.assertIn("authentication", run.stdout)
+        run = self.verify(is_error=True, result="HTTP 429", api_error_status=400)
+        self.assertIn("failed before a review", run.stdout)
+        run = self.verify(is_error=True, result="HTTP 429", api_error_status=400, subtype="error_max_turns")
+        self.assertIn("turn limit", run.stdout)
+
+    def test_real_failure_messages_still_get_specific_diagnostics(self):
+        for value, label in [
+            ('API Error: 401 {"message":"private detail"}', "authentication"),
+            ("API Error: 401 · Please run /login", "authentication"),
+            ("HTTP/2 503 Service Unavailable", "service or connection"),
+            ("Status code: 504 Gateway Timeout", "service or connection"),
+            ("Request failed with status code 504", "service or connection"),
+            ("API Error: 404 - Not Found", "model unavailable"),
+            ("529 Overloaded", "service or connection"),
+            ("OAuth token has expired", "authentication"),
+            ("Invalid API key · Please run /login", "authentication"),
+            ("rate_limit_error", "usage limit"),
+            ("You've hit your limit · resets later", "usage limit"),
+            ("Rate limit exceeded", "usage limit"),
+            ("Request timed out.", "service or connection"),
+            ("Model not found", "model unavailable"),
+            ("The model claude-x is unavailable", "model unavailable"),
+            ("You do not have access to the model claude-x", "model unavailable"),
+            ("Connection error", "service or connection"),
+        ]:
+            with self.subTest(value=value):
+                run = self.verify(is_error=True, result="", errors=[value])
+                self.assertIn(label, run.stdout)
+                self.assertNotIn("private detail", run.stdout)
+
+    def test_named_api_errors_without_http_status(self):
+        for kind, label in [("permission_error", "access denied"), ("not_found_error", "resource not found"),
+                            ("invalid_request_error", "invalid request")]:
+            with self.subTest(kind=kind):
+                run = self.verify(is_error=True, result="", errors=[{"type": kind, "message": "private detail"}])
+                self.assertEqual(run.returncode, 1)
+                self.assertIn(label, run.stdout)
+                self.assertNotIn("private detail", run.stdout)
+
     def test_malformed_reads_are_ignored_and_cannot_prove_a_patch_read(self):
         read = {"type": "tool_use", "name": "Read", "id": "read"}
         valid = {**read, "input": {"file_path": "review.patch"}}
