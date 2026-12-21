@@ -127,8 +127,8 @@ jobs:
               def status_code(line):
                   value, labelled = prefix.subn("", line)
                   if labelled:
-                      # Claude can append JSON details to "API Error: 401".
-                      value = value.partition("{")[0].partition(": ")[0].strip()
+                      # Claude can append JSON details or login advice to a status.
+                      value = re.split(r"\{|: | · ", value, maxsplit=1)[0].strip()
                   code, _, reason = value.partition(" ")
                   if code in reasons and (not reason or reason.strip().removeprefix("- ") == reasons[code]):
                       return code
@@ -156,7 +156,9 @@ jobs:
                   (("404",), r"(?:the )?model(?: claude[\w.-]*)? (?:is )?(?:unavailable|not found|access denied)|"
                              r"(?:no|you (?:do not|don't) have) access to (?:this |the )?model(?: claude[\w.-]*)?",
                    "Claude model unavailable for this account."),
-                  (("403",), r"forbidden", "Claude access denied. Check organization permissions."),
+                  (("403",), r"forbidden|permission_error", "Claude access denied. Check organization permissions."),
+                  ((), r"not_found_error", "Claude API resource not found. Check the requested resource."),
+                  ((), r"invalid_request_error", "Claude API received an invalid request. Check the review inputs."),
                   ((), r"max_turns", turn_limit),
                   (("500", "502", "503", "504", "529"), r"overloaded(?:_error)?|(?:(?:request|connection) )?timed out|connection error",
                    "Claude service or connection failure."),

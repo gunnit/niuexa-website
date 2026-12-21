@@ -130,6 +130,7 @@ class ClaudeReview(TestCase):
     def test_real_failure_messages_still_get_specific_diagnostics(self):
         for value, label in [
             ('API Error: 401 {"message":"private detail"}', "authentication"),
+            ("API Error: 401 · Please run /login", "authentication"),
             ("HTTP/2 503 Service Unavailable", "service or connection"),
             ("Status code: 504 Gateway Timeout", "service or connection"),
             ("Request failed with status code 504", "service or connection"),
@@ -148,6 +149,15 @@ class ClaudeReview(TestCase):
         ]:
             with self.subTest(value=value):
                 run = self.verify(is_error=True, result="", errors=[value])
+                self.assertIn(label, run.stdout)
+                self.assertNotIn("private detail", run.stdout)
+
+    def test_named_api_errors_without_http_status(self):
+        for kind, label in [("permission_error", "access denied"), ("not_found_error", "resource not found"),
+                            ("invalid_request_error", "invalid request")]:
+            with self.subTest(kind=kind):
+                run = self.verify(is_error=True, result="", errors=[{"type": kind, "message": "private detail"}])
+                self.assertEqual(run.returncode, 1)
                 self.assertIn(label, run.stdout)
                 self.assertNotIn("private detail", run.stdout)
 
