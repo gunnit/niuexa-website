@@ -39,6 +39,20 @@ export const products = [
     ]
   },
   {
+    id: 'inthezon', name: 'Inthezon', category: 'Assistente AI per Amazon',
+    description: 'Conviene abbassare il prezzo o cambiare gli orari degli annunci? Con Inthezon confronti vendite, spesa pubblicitaria e prezzi dei concorrenti. La demo con dati simulati mostra anche come verificare due variazioni di prezzo in un unico file CSV.',
+    links: [['Richiedi una demo', '/contatti.html#form-column'], ['Rassegna stampa', '/rassegna-stampa.html#inthezon']],
+    published: '2026-12-21', clip: 'inthezon', seconds: 94, captions: true,
+    title: 'Serve davvero uno sconto su Amazon? La demo di Inthezon',
+    summary: 'Inthezon confronta vendite su Amazon, spesa pubblicitaria per ora e prezzi dei concorrenti. Segui il caso Nuvella con dati simulati.',
+    storyTitle: 'Quando conviene mostrare gli annunci?',
+    story: [
+      'Nuvella è un marchio di fantasia. Nei dati simulati di novembre, tre modelli di biberon generano oltre metà delle vendite. La spesa pubblicitaria raggiunge il massimo a mezzogiorno, ma i clienti acquistano più biberon alle 21.',
+      'Il team carica un file CSV con due variazioni di prezzo. Per il biberon da 260 ml propone di passare da 14,90 a 13,90 euro. L’approvazione è simulata e il prezzo su Amazon resta invariato.',
+      'Il biberon è già terzo per unità vendute tra i sei prodotti del campione e costa 52 centesimi in meno rispetto alla media degli altri cinque. Prima di fare uno sconto, il team propone di spostare parte del budget tra le 19 e le 22. A parità di spesa, verificherà se aumentano le vendite attribuite a ogni euro investito.'
+    ]
+  },
+  {
     id: 'liberabot', name: 'Liberabot', category: 'Organizzazione di eventi',
     description: 'Liberabot riunisce inviti, iscrizioni e conferme in una chat. Chiedi chi manca all’appello e imposta un promemoria solo per chi deve ancora rispondere.',
     links: [['Richiedi una demo di Liberabot', '/contatti.html#form-column']],
@@ -140,7 +154,7 @@ export const products = [
 ];
 
 export const questions = [
-  ['Quali sono i prodotti Niuexa?', 'Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti.'],
+  ['Quali sono i prodotti Niuexa?', 'Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Con Inthezon abbiamo sviluppato una piattaforma per confrontare vendite, pubblicità e prezzi su Amazon. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti.'],
   ['Quale prodotto AI fa per me?', 'Parti dal compito che vuoi semplificare. Se il cliente chiede informazioni sui resi, ChatAziendale può rispondere citando la tua documentazione. Se chiede un preventivo, l’Agente Vendite AI può individuare i dati mancanti e preparare una domanda per il cliente. Per un processo diverso possiamo progettare un agente su misura.'],
   ['Quanto costa un agente AI?', 'La prima chiamata di 30 minuti è gratuita. Dopo aver verificato il volume di lavoro, i sistemi da collegare e le regole di approvazione, Niuexa prepara un preventivo scritto con i costi di avvio, utilizzo e assistenza.'],
   ['Si integra con il mio CRM?', 'Sì, se il CRM offre le API o i connettori necessari. Prima di iniziare verifichiamo quali dati l’agente può leggere, quali può modificare e quali azioni richiedono l’approvazione di una persona.'],
