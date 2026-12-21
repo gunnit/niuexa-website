@@ -102,7 +102,7 @@
       "@type": "ItemList",
       "@id": "https://niuexa.ai/products.html#products",
       "name": "Prodotti AI per le aziende",
-      "numberOfItems": 10,
+      "numberOfItems": 11,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -163,6 +163,24 @@
           "position": 4,
           "item": {
             "@type": "Service",
+            "@id": "https://niuexa.ai/products.html#inthezon",
+            "name": "Inthezon",
+            "url": "https://niuexa.ai/products.html#inthezon",
+            "serviceType": "Assistente AI per Amazon",
+            "description": "Conviene abbassare il prezzo o cambiare gli orari degli annunci? Con Inthezon confronti vendite, spesa pubblicitaria e prezzi dei concorrenti. La demo con dati simulati mostra anche come verificare due variazioni di prezzo in un unico file CSV.",
+            "provider": {
+              "@id": "https://niuexa.ai/#organization"
+            },
+            "subjectOf": {
+              "@id": "https://niuexa.ai/video-inthezon.html#video"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Service",
             "@id": "https://niuexa.ai/products.html#liberabot",
             "name": "Liberabot",
             "url": "https://niuexa.ai/products.html#liberabot",
@@ -178,7 +196,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "Service",
             "@id": "https://niuexa.ai/products.html#marketing-agent",
@@ -196,7 +214,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "item": {
             "@type": "Service",
             "@id": "https://niuexa.ai/products.html#retail-intelligence",
@@ -214,7 +232,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "item": {
             "@type": "Service",
             "@id": "https://niuexa.ai/products.html#sales-agent",
@@ -232,7 +250,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "item": {
             "@type": "Service",
             "@id": "https://niuexa.ai/products.html#voice-agent",
@@ -250,7 +268,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "item": {
             "@type": "Service",
             "@id": "https://niuexa.ai/products.html#dvr-automatico",
@@ -268,7 +286,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "item": {
             "@type": "Service",
             "@id": "https://niuexa.ai/products.html#compliance",
@@ -350,6 +368,28 @@
       "about": {
         "@id": "https://niuexa.ai/products.html#keel",
         "name": "Keel"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://niuexa.ai/video-inthezon.html#video",
+      "url": "https://niuexa.ai/video-inthezon.html",
+      "name": "Serve davvero uno sconto su Amazon? La demo di Inthezon",
+      "description": "Inthezon confronta vendite su Amazon, spesa pubblicitaria per ora e prezzi dei concorrenti. Segui il caso Nuvella con dati simulati.",
+      "inLanguage": "it-IT",
+      "thumbnailUrl": "https://niuexa.ai/assets/products/inthezon.webp",
+      "contentUrl": "https://niuexa.ai/assets/products/inthezon.mp4",
+      "duration": "PT94S",
+      "uploadDate": "2026-12-21",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://niuexa.ai/#organization",
+        "name": "Niuexa",
+        "url": "https://niuexa.ai/"
+      },
+      "about": {
+        "@id": "https://niuexa.ai/products.html#inthezon",
+        "name": "Inthezon"
       }
     },
     {
@@ -516,7 +556,7 @@
           "name": "Quali sono i prodotti Niuexa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti."
+            "text": "Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Con Inthezon abbiamo sviluppato una piattaforma per confrontare vendite, pubblicità e prezzi su Amazon. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti."
           }
         },
         {
@@ -589,7 +629,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css?v=20261029">
     <link rel="stylesheet" href="/product-film.css?v=2026121601">
-    <link rel="stylesheet" href="/catalogo.css?v=2026122101">
+    <link rel="stylesheet" href="/catalogo.css?v=2026122102">
     <script defer src="/product-film.js?v=2026121602"></script>
 </head>
 <body class="catalog-page">
@@ -606,12 +646,13 @@
     <div class="catalog-wrap" id="products">
       <header class="catalog-intro">
         <h1>Prodotti <span>AI</span> per le aziende</h1>
-        <p>Confronta i prodotti Niuexa per vendite, marketing, assistenza e processi aziendali. Per ciascuna delle 10 soluzioni trovi una demo e un esempio pratico.</p>
+        <p>Confronta i prodotti Niuexa per vendite, marketing, assistenza e processi aziendali. Per ciascuna delle 11 soluzioni trovi una demo e un esempio pratico.</p>
       </header>
       <nav class="catalog-index" aria-label="Vai al prodotto">
         <a href="#aeo-analyzer">AEO Analyzer</a>
         <a href="#chataziendale">ChatAziendale</a>
         <a href="#keel">Keel</a>
+        <a href="#inthezon">Inthezon</a>
         <a href="#liberabot">Liberabot</a>
         <a href="#marketing-agent">Marketing</a>
         <a href="#retail-intelligence">Retail</a>
@@ -689,6 +730,31 @@
         <div class="catalog-actions">
           <a class="catalog-action" href="/keel.html">Scopri Keel<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           <a class="catalog-link" href="https://keelai.it/" target="_blank" rel="noopener">Prenota una demo<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="sr-only"> (nuova scheda)</span></a>
+        </div>
+      </div>
+    </article>
+      <article class="solution" id="inthezon" aria-labelledby="inthezon-title">
+      <div>
+        <div class="product-film">
+        <video playsinline controls preload="none" loading="lazy" width="1280" height="720" aria-label="Serve davvero uno sconto su Amazon? La demo di Inthezon"
+               poster="/assets/products/inthezon.webp" src="/assets/products/inthezon.mp4">
+          <track kind="captions" src="/assets/products/inthezon.it.vtt" srclang="it" label="Italiano">
+          <a href="/assets/products/inthezon.mp4">Guarda il video di Inthezon</a>
+        </video>
+        <button type="button" class="film-start" hidden aria-label="Riproduci il video di Inthezon, 94 secondi">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="white"/><path d="M19 14.5 35 24 19 33.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>1:34</span>
+        </button>
+      </div>
+        <a class="film-text" href="/video-inthezon.html">Video e testo<span class="sr-only"> di Inthezon</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="solution-description">
+        <p class="solution-category">Assistente AI per Amazon</p>
+        <h2 id="inthezon-title">Inthezon</h2>
+        <p>Conviene abbassare il prezzo o cambiare gli orari degli annunci? Con Inthezon confronti vendite, spesa pubblicitaria e prezzi dei concorrenti. La demo con dati simulati mostra anche come verificare due variazioni di prezzo in un unico file CSV.</p>
+        <div class="catalog-actions">
+          <a class="catalog-action" href="/contatti.html#form-column">Richiedi una demo<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="catalog-link" href="/rassegna-stampa.html#inthezon">Rassegna stampa<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
     </article>
@@ -891,7 +957,7 @@
       <div>
         <details open>
           <summary>Quali sono i prodotti Niuexa?</summary>
-          <p>Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti.</p>
+          <p>Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Con Inthezon abbiamo sviluppato una piattaforma per confrontare vendite, pubblicità e prezzi su Amazon. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti.</p>
         </details>
         <details>
           <summary>Quale prodotto AI fa per me?</summary>
