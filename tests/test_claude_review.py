@@ -124,6 +124,8 @@ class ClaudeReview(TestCase):
         self.assertIn("authentication", run.stdout)
         run = self.verify(is_error=True, result="HTTP 429", api_error_status=400)
         self.assertIn("failed before a review", run.stdout)
+        run = self.verify(is_error=True, result="HTTP 429", api_error_status=400, subtype="error_max_turns")
+        self.assertIn("turn limit", run.stdout)
 
     def test_real_failure_messages_still_get_specific_diagnostics(self):
         for value, label in [

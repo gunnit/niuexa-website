@@ -135,9 +135,9 @@ jobs:
 
               turn_limit = "Claude exhausted the review turn limit."
               status = str(result.get("api_error_status") or "").strip()
+              if status not in reasons and result.get("subtype") == "error_max_turns":
+                  fail(turn_limit)
               if not re.fullmatch(r"[45][0-9]{2}", status):
-                  if result.get("subtype") == "error_max_turns":
-                      fail(turn_limit)
                   status = next(filter(None, map(status_code, lines)), None)
 
               # Match complete failure phrases. Ignore any advice or details after them.
