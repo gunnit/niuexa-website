@@ -16,6 +16,31 @@ const CONTACT_STRINGS = isEnglish ? {
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Use an allowlist so a URL can only select one of our public demos.
+    const requests = new URLSearchParams(location.search).getAll('demo');
+    const demos = new Map([
+        ['marketing-agent', 'Marketing AI Agent'],
+        ['sales-agent', 'Sales AI Agent'],
+        ['voice-agent', 'Voice AI Agent']
+    ]);
+    const demo = requests.length === 1 && demos.get(requests[0]);
+    if (demo) {
+        const service = document.getElementById('service');
+        const message = document.getElementById('message');
+        if (service && !service.value) service.value = 'automazione';
+        if (message && !message.value) {
+            message.value = isEnglish ? 'I would like a demo of ' + demo + '.' : 'Vorrei una demo di ' + demo + '.';
+        }
+        const heading = document.querySelector('.form-header h2');
+        if (heading) heading.textContent = (isEnglish ? 'Request a demo of ' : 'Richiedi una demo di ') + demo;
+        const language = document.querySelector('nav.navbar a[hreflang]');
+        if (language) {
+            const url = new URL(language.href);
+            url.searchParams.set('demo', requests[0]);
+            url.hash = 'form-column';
+            language.href = url.href;
+        }
+    }
     initContactForm();
     initFormValidation();
     initSmoothScroll();

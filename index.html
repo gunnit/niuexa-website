@@ -40,7 +40,10 @@
     <meta property="og:description" content="Prima misuriamo il processo, poi lo automatizziamo: agenti AI costruiti sui sistemi che usi già, formazione pratica e visibilità sugli assistenti AI. Milano e Torino.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://niuexa.ai/">
-    <meta property="og:image" content="https://niuexa.ai/img/niuexalogo.png">
+    <meta property="og:image" content="https://niuexa.ai/img/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NIUEXA AI Solutions">
     <meta property="og:site_name" content="Niuexa">
     <meta property="og:locale" content="it_IT">
     
@@ -48,7 +51,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Consulenza AI per Aziende | Niuexa">
     <meta name="twitter:description" content="Consulenza AI per PMI: prima misuriamo il processo, poi lo automatizziamo.">
-    <meta name="twitter:image" content="https://niuexa.ai/img/niuexalogo.png">
+    <meta name="twitter:image" content="https://niuexa.ai/img/og-default.png">
+    <meta name="twitter:image:alt" content="NIUEXA AI Solutions">
     
     <!-- Canonical URL -->
     <link rel="canonical" href="https://niuexa.ai/">
@@ -88,7 +92,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="home-v2.css?v=2026121602">
+    <link rel="stylesheet" href="home-v2.css?v=2026122101">
     <link rel="stylesheet" href="/memberships.css?v=2026121602">
     <link rel="stylesheet" href="/product-film.css?v=2026121601">
     <script defer src="/product-film.js?v=2026121602"></script>
@@ -106,11 +110,11 @@
             "url": "https://niuexa.ai",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://niuexa.ai/img/niuexalogo.png",
-                "width": "600",
-                "height": "60"
+                "url": "https://niuexa.ai/img/niuexa-icon-512.png",
+                "width": 512,
+                "height": 512
             },
-            "image": "https://niuexa.ai/img/niuexalogo.png",
+            "image": "https://niuexa.ai/img/og-default.png",
             "description": "Niuexa offre consulenza AI e soluzioni di intelligenza artificiale per le aziende italiane: automazione dei processi, formazione AI e sviluppo di agenti intelligenti.",
             "address": [
                 {
@@ -249,10 +253,6 @@
                 "@type": "Thing",
                 "name": "Consulenza e soluzioni AI per aziende italiane",
                 "description": "Servizi di consulenza, formazione e implementazione di intelligenza artificiale"
-            },
-            "speakable": {
-                "@type": "SpeakableSpecification",
-                "cssSelector": [".hero-title", ".hero-subtitle", ".section-title"]
             }
         },
         {
@@ -274,12 +274,14 @@
             "isPartOf": {"@id": "https://niuexa.ai/#website"},
             "about": {"@id": "https://niuexa.ai/#organization"},
             "datePublished": "2026-07-14",
-            "dateModified": "2026-12-16",
+            "dateModified": "2026-12-21",
             "description": "Niuexa misura un processo aziendale com'è, lo automatizza con agenti AI sui sistemi già in uso e rimisura il risultato.",
             "video": {"@id": "https://niuexa.ai/video-aeo-analyzer.html#video"},
             "primaryImageOfPage": {
                 "@type": "ImageObject",
-                "url": "https://niuexa.ai/img/niuexalogo.png"
+                "url": "https://niuexa.ai/img/og-default.png",
+                "width": 1200,
+                "height": 630
             },
             "speakable": {
                 "@type": "SpeakableSpecification",
@@ -439,13 +441,13 @@
 <li><a class="aeo" href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a></li>
 <li><a class="lang" href="/en/" hreflang="en" lang="en">EN</a></li>
 </ul>
-<a class="pill dark cta" href="#contact">Prenota la call gratuita</a>
+<a class="pill dark cta" href="#contact">Richiedi una call</a>
 <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Apri il menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div>
 </header>
 
-<div class="mpanel" id="mpanel" hidden role="dialog" aria-modal="true" aria-label="Menu">
-<div class="top"><a class="brand" href="/"><img src="/img/pictogram-blue.webp" loading="lazy" decoding="async" alt="">NIUEXA</a><button class="x" id="mclose" type="button" aria-label="Chiudi il menu">×</button></div>
+<dialog class="mpanel" id="mpanel" aria-label="Menu">
+<div class="top"><a class="brand" href="/"><img src="/img/pictogram-blue.webp" width="80" height="80" loading="lazy" decoding="async" alt="">NIUEXA</a><button class="x" id="mclose" type="button" aria-label="Chiudi il menu">×</button></div>
 <a href="/">Home</a>
 <a href="/chi-siamo.html">Chi siamo</a>
 <h4>Soluzioni</h4>
@@ -463,23 +465,17 @@
 <a href="/contatti.html">Contatti</a>
 <a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a>
 <a href="/en/" hreflang="en" lang="en">English</a>
-<a class="pill dark" href="#contact" id="mcta">Prenota la call gratuita</a>
-</div>
+<a class="pill dark" href="#contact" id="mcta">Richiedi una call</a>
+</dialog>
 
 <main id="main-content">
-<div class="ai-summary" role="region" aria-label="Page summary">
-        <p>Niuexa (NIUEXA S.R.L.) è una società di consulenza AI con sedi a Torino e Milano, nata come progetto nel 2024 e costituita come S.r.l. nel 2026. Lavora su tre fronti: automazione dei processi con agenti AI costruiti sui sistemi che l'azienda usa già, visibilità sugli assistenti AI (AEO/GEO) e formazione pratica.</p>
-        <p>Il metodo: prima si misura il processo com'è, poi lo si automatizza, si rimisura e si decide insieme se estendere, correggere o fermarsi. Le eccezioni passano a una persona: l'agente propone, la persona decide.</p>
-        <p>Niuexa non pubblica prezzi e non garantisce percentuali di risparmio: il costo di un progetto è definito in un preventivo scritto dopo l'analisi. La prima chiamata di 30 minuti è gratuita.</p>
-    </div>
-
 <section class="hero" aria-labelledby="h1">
 <img src="/img/home/hero-1920.webp" srcset="/img/home/hero-960.webp 960w, /img/home/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" decoding="async" alt="Un relatore parla ai partecipanti seduti ai tavoli durante un incontro NIUEXA a Milano.">
 <div class="w">
 <h1 id="h1" class="rise">Portiamo l'AI dentro i processi della tua azienda.</h1>
 <p class="sub rise">Consulenza, formazione e prodotti AI per le PMI italiane. Partiamo da un processo, misuriamo quanto tempo costa oggi e lo automatizziamo sui sistemi che usi già.</p>
 <div class="acts rise">
-<a class="pill light" href="#contact">Prenota una call gratuita di 30 minuti</a>
+<a class="pill light" href="#contact">Richiedi una call gratuita di 30 minuti</a>
 <a class="pill glass" href="#servizi">Vedi cosa facciamo</a>
 </div>
 <p class="note rise">Ti rispondiamo entro 24 ore lavorative. Sedi a Milano e Torino.</p>
@@ -490,7 +486,7 @@
 <section class="logos" id="clienti" aria-labelledby="cl-h">
 <div class="w">
 <div class="head"><h2 id="cl-h" style="font:inherit;letter-spacing:0">Alcune aziende con cui abbiamo lavorato</h2><button type="button" id="pause" aria-pressed="false">Metti in pausa</button></div>
-<div class="marquee" id="marquee"><div class="track" id="track"><ul><li><img src="/img/clienti/gyala.webp" alt="Gyala" loading="lazy" decoding="async"></li><li><img src="/img/clienti/irca.svg" alt="IRCA Group" loading="lazy" decoding="async" class="sq"></li><li><img src="/img/clienti/arredo3.svg" alt="Arredo3" loading="lazy" decoding="async" class="sq"></li><li><img src="/img/clienti/barbieri-rubber-light.webp" alt="Barbieri Rubber" loading="lazy" decoding="async"></li><li><img src="/img/clienti/maxlube.webp" alt="Maxlube" loading="lazy" decoding="async"></li><li><img src="/img/clienti/framont.webp" alt="Framont &amp; Partners Management" loading="lazy" decoding="async"></li><li><img src="/img/clienti/galdabini.svg" alt="Galdabini" loading="lazy" decoding="async"></li><li><img src="/img/clienti/dialcos.webp" alt="Dialcos" loading="lazy" decoding="async"></li><li><img src="/img/clienti/n2o-light.webp" alt="N2O Sicurezza" loading="lazy" decoding="async"></li><li><img src="/img/clienti/segnifica.svg" alt="Segnifica" loading="lazy" decoding="async"></li><li><img src="/img/clienti/inthezon-light.svg" alt="Inthezon" loading="lazy" decoding="async"></li><li><img src="/img/clienti/anastasia.webp" alt="Amministrazioni Anastasia" loading="lazy" decoding="async"></li><li><img src="/img/clienti/aidopters-light.webp" alt="Aidopters" loading="lazy" decoding="async"></li></ul></div></div>
+<div class="marquee" id="marquee"><div class="track" id="track"><ul><li><img src="/img/clienti/gyala.webp" width="432" height="96" alt="Gyala" loading="lazy" decoding="async"></li><li><img src="/img/clienti/irca.svg" width="276" height="283" alt="IRCA Group" loading="lazy" decoding="async" class="sq"></li><li><img src="/img/clienti/arredo3.svg" width="169" height="129" alt="Arredo3" loading="lazy" decoding="async" class="sq"></li><li><img src="/img/clienti/barbieri-rubber-light.webp" width="170" height="53" alt="Barbieri Rubber" loading="lazy" decoding="async"></li><li><img src="/img/clienti/maxlube.webp" width="1674" height="643" alt="Maxlube" loading="lazy" decoding="async"></li><li><img src="/img/clienti/framont.webp" width="440" height="91" alt="Framont &amp; Partners Management" loading="lazy" decoding="async"></li><li><img src="/img/clienti/galdabini.svg" width="200" height="50" alt="Galdabini" loading="lazy" decoding="async"></li><li><img src="/img/clienti/dialcos.webp" width="258" height="112" alt="Dialcos" loading="lazy" decoding="async"></li><li><img src="/img/clienti/n2o-light.webp" width="961" height="319" alt="N2O Sicurezza" loading="lazy" decoding="async"></li><li><img src="/img/clienti/segnifica.svg" width="1478" height="185" alt="Segnifica" loading="lazy" decoding="async"></li><li><img src="/img/clienti/inthezon-light.svg" width="191" height="42" alt="Inthezon" loading="lazy" decoding="async"></li><li><img src="/img/clienti/anastasia.webp" width="877" height="281" alt="Amministrazioni Anastasia" loading="lazy" decoding="async"></li><li><img src="/img/clienti/aidopters-light.webp" width="1714" height="348" alt="Aidopters" loading="lazy" decoding="async"></li></ul></div></div>
 </div>
 </section>
 
@@ -500,12 +496,12 @@
 <h2 id="ab-h" class="lead rise">Lavoriamo con le PMI su un processo alla volta. Lo misuriamo, lo automatizziamo, poi lo rimisuriamo insieme a te.</h2>
 <ul class="proof">
 <li class="rise"><b>Dal 2012</b><span>Gregor Maric, CEO, si occupa di automazione dei processi</span></li>
-<li class="rise"><b>Milano e Torino</b><span>Due sedi, e lavoriamo anche da remoto</span></li>
+<li class="rise"><b>Milano e Torino</b><span>Consulenza AI in sede e da remoto</span></li>
 <li class="rise"><b>Oltre 20 anni</b><span>di Libera Brand Building Group, il gruppo che controlla NIUEXA</span></li>
 <li class="rise"><b>Startup innovativa</b><span>NIUEXA S.R.L., iscritta alla sezione speciale dal 4 settembre 2026</span></li>
 </ul>
 <div class="people rise">
-<img src="/img/founder-maric-480.webp" loading="lazy" decoding="async" alt="Gregor Maric, CEO di NIUEXA">
+<img src="/img/founder-maric-480.webp" width="480" height="640" loading="lazy" decoding="async" alt="Gregor Maric, CEO di NIUEXA">
 <div>
 <q>Prima di parlare di AI guardiamo il lavoro com'è oggi. A volte la risposta è che l'AI non serve, e in quel caso lo diciamo.</q>
 <p class="who">Gregor Maric, CEO e co-fondatore. Con lui Roberto Botto, co-fondatore e presidente.</p>
@@ -520,13 +516,13 @@
 <div class="head"><div><p class="label">Cosa facciamo</p><h2 id="sv-h">Tre modi di lavorare con noi</h2></div><a class="more" href="/contatti.html">Non sai da dove partire? Scrivici →</a></div>
 <div class="rows">
 <article class="row rise">
-<div class="ph"><img src="/img/home/ufficio-1200.webp" loading="lazy" decoding="async" alt="Persone al lavoro in un ufficio a Milano"></div>
+<div class="ph"><img src="/img/home/ufficio-1200.webp" width="1200" height="801" loading="lazy" decoding="async" alt="Persone al lavoro in un ufficio a Milano"></div>
 <div class="txt"><div><h3>Consulenza AI</h3><p>Mappiamo il processo com'è, scegliamo da dove partire e costruiamo l'automazione sui sistemi già in uso.</p></div>
 <ul><li>Analisi del processo e misura di partenza</li><li>Roadmap con priorità e costi</li><li>Agenti AI, automazioni, integrazioni con CRM e gestionale</li></ul>
 <a class="more" href="/consulting.html">Scopri la consulenza →</a></div>
 </article>
 <article class="row rise">
-<div class="ph"><img src="/img/home/formazione-800.webp" loading="lazy" decoding="async" alt="Una sessione di formazione NIUEXA: due relatrici davanti a uno schermo, partecipanti ai tavoli"></div>
+<div class="ph"><img src="/img/home/formazione-800.webp" width="800" height="534" loading="lazy" decoding="async" alt="Una sessione di formazione NIUEXA: due relatrici davanti a uno schermo, partecipanti ai tavoli"></div>
 <div class="txt"><div><h3>Formazione AI</h3><p>Percorsi pratici per team e responsabili, in presenza o online, con esempi presi dal loro lavoro quotidiano.</p></div>
 <ul><li>Workshop su misura per reparto</li><li>Programmi di adozione dopo il corso</li><li>Corsi a catalogo</li></ul>
 <a class="more" href="/training.html">Scopri la formazione →</a></div>
@@ -570,15 +566,15 @@
 <section class="sec events" id="eventi" aria-labelledby="ev-h">
 <div class="w">
 <div class="gal">
-<figure><img src="/img/home/ev-sala-800.webp" loading="lazy" decoding="async" alt="Incontro serale NIUEXA nella sala con travi in legno"></figure>
-<figure><img src="/img/home/ev-pubblico-600.webp" loading="lazy" decoding="async" alt="Pubblico di un incontro NIUEXA, visto da dietro i calici"></figure>
-<figure><img src="/img/home/ev-relatore-1200.webp" loading="lazy" decoding="async" alt="Un relatore NIUEXA presenta davanti a una platea seduta"></figure>
-<figure><img src="/img/home/ev-serata-600.webp" loading="lazy" decoding="async" alt="Partecipanti a un incontro NIUEXA"></figure>
+<figure><img src="/img/home/ev-sala-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Incontro serale NIUEXA nella sala con travi in legno"></figure>
+<figure><img src="/img/home/ev-pubblico-600.webp" width="600" height="800" loading="lazy" decoding="async" alt="Pubblico di un incontro NIUEXA, visto da dietro i calici"></figure>
+<figure><img src="/img/home/ev-relatore-1200.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Un relatore NIUEXA presenta davanti a una platea seduta"></figure>
+<figure><img src="/img/home/ev-serata-600.webp" width="600" height="800" loading="lazy" decoding="async" alt="Partecipanti a un incontro NIUEXA"></figure>
 </div>
 <div class="ev">
 <div><p class="label" style="color:var(--sig)">Eventi</p><h2 id="ev-h">Gli incontri NIUEXA a Milano</h2></div>
-<div><p>Serate sull'AI in azienda nell'Ufficio Libera, <span class="when">Via Rutilia 10/8, alle 17:30</span>. Si parla di processi veri, con tempo per le domande.</p>
-<a class="pill light" href="/eventi-ai-aziende/">Vedi le prossime date</a></div>
+<div><p>Il ciclo dell’<span class="when">autunno 2026</span> si è concluso. Rivedi i temi delle tre serate sulla ricerca con l’AI, i processi aziendali e il marketing.</p>
+<a class="pill light" href="/eventi-ai-aziende/">Esplora gli incontri</a></div>
 </div>
 <div class="fairs">
 <b>Fiere e conferenze</b>
@@ -594,18 +590,18 @@
 <div class="fairs">
 <b>Partner, associazioni e iniziative europee</b>
 <div class="plogos affiliations">
-<img src="/img/logo_footer_libera.webp" loading="lazy" decoding="async" alt="Libera Brand Building Group" class="tall">
-<img src="/img/logo_footer_bebit.webp" loading="lazy" decoding="async" alt="Bebit" class="tall">
-<img src="/img/Automa.png" loading="lazy" decoding="async" alt="Automa">
-<img src="/img/aused-logo.png" loading="lazy" decoding="async" alt="AUSED">
+<img src="/img/logo_footer_libera.webp" width="230" height="86" loading="lazy" decoding="async" alt="Libera Brand Building Group" class="tall">
+<img src="/img/logo_footer_bebit.webp" width="230" height="86" loading="lazy" decoding="async" alt="Bebit" class="tall">
+<img src="/img/Automa.png" width="250" height="100" loading="lazy" decoding="async" alt="Automa">
+<img src="/img/aused-logo.png" width="715" height="384" loading="lazy" decoding="async" alt="AUSED">
 <a class="membership assolombarda" href="https://www.assolombarda.it/cerca-imprese-prodotti/niuexa-srl" target="_blank" rel="noopener">
     <img src="/img/associazioni/assolombarda-aderente.png" alt="Aderente ad Assolombarda" width="1452" height="552" loading="lazy" decoding="async">
 </a>
 <a class="membership" href="https://www.anitec-assinform.it/i-nostri-associati/elenco-aziende/niuexa-srl.kl" target="_blank" rel="noopener">
     <img src="/img/associazioni/anitec-assinform.png" alt="Associata ad Anitec-Assinform" width="400" height="109" loading="lazy" decoding="async">
 </a>
-<img src="/img/iniziative-ue/apply-ai-alliance.png" loading="lazy" decoding="async" alt="Apply AI Alliance" class="raw">
-<img src="/img/iniziative-ue/commissione-europea-it.svg" loading="lazy" decoding="async" alt="Commissione europea">
+<img src="/img/iniziative-ue/apply-ai-alliance.png" width="160" height="160" loading="lazy" decoding="async" alt="Apply AI Alliance" class="raw">
+<img src="/img/iniziative-ue/commissione-europea-it.svg" width="291" height="73" loading="lazy" decoding="async" alt="Commissione europea">
 </div>
 </div>
 </div>
@@ -692,8 +688,8 @@
 </div>
 </section>
 
-<section class="close" id="contact" aria-labelledby="ct-h">
-<img src="/img/home/hero-960.webp" alt="" loading="lazy" decoding="async">
+<section class="close" id="contact" tabindex="-1" aria-labelledby="ct-h">
+<img src="/img/home/hero-960.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
 <div class="w">
 <div class="panel">
 <div>
@@ -831,7 +827,7 @@
 <footer>
 <div class="w">
 <div class="ft">
-<div class="fb"><a class="brand" href="/" style="color:var(--ink)"><img src="/img/pictogram-blue.webp" loading="lazy" decoding="async" alt="">NIUEXA</a><p style="margin-top:14px">Consulenza, formazione e prodotti AI per le PMI italiane. Prima misuriamo il processo, poi lo automatizziamo.</p></div>
+<div class="fb"><a class="brand" href="/" style="color:var(--ink)"><img src="/img/pictogram-blue.webp" width="80" height="80" loading="lazy" decoding="async" alt="">NIUEXA</a><p style="margin-top:14px">Consulenza, formazione e prodotti AI per le PMI italiane. Prima misuriamo il processo, poi lo automatizziamo.</p></div>
 <div><h4>Servizi</h4><ul><li><a href="/consulting.html">Consulenza AI</a></li><li><a href="/training.html">Formazione AI</a></li><li><a href="/products.html">Prodotti AI</a></li><li><a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a></li></ul></div>
 <div><h4>Risorse</h4><ul><li><a href="/research.html">Guide e articoli</a></li><li><a href="/corsi-ai-in-pratica.html">Videocorsi AI</a></li><li><a href="/ai-metric-contract.html">AI Metric Contract</a></li><li><a href="/ai-outcome-budget.html">AI Outcome Budget</a></li><li><a href="/roi-calculator.html">Calcolatore ROI</a></li><li><a href="/eventi-ai-aziende/">Eventi</a></li></ul></div>
 <div><h4>Azienda</h4><ul><li><a href="/chi-siamo.html">Chi siamo</a></li><li><a href="/riconoscimenti.html">Riconoscimenti</a></li><li><a href="/rassegna-stampa.html">Rassegna stampa</a></li><li><a href="/contatti.html">Contatti</a></li><li><a href="/ufficio-milano.html">Ufficio di Milano</a></li><li><a href="/sede-torino.html">Sede di Torino</a></li><li><a href="#contact">Raccontaci la tua esigenza</a></li></ul></div>
@@ -843,7 +839,7 @@
 </footer>
 
 <script src="script.js?v=2026103001"></script>
-<script src="home-v2.js?v=2026120201"></script>
+<script src="home-v2.js?v=2026122101"></script>
 <script src="conversion-tracking.js?v=2026110601"></script>
 <script src="cookie-banner.js?v=2026121201"></script>
 </body>

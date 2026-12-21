@@ -14,14 +14,13 @@
   measurement, use cases ranked by priority, implementation on existing systems.
 - [Training](https://niuexa.ai/en/training.html): Practical AI training for
   teams and managers, in person or online.
-- [Products](https://niuexa.ai/en/products.html): AI agents for sales,
-  marketing and customer service, with human approval on critical steps.
+- [Products](https://niuexa.ai/en/products.html): Niuexa’s ten solutions include AEO Analyzer, ChatAziendale, Keel, Liberabot, Marketing AI Agent, Retail Intelligence, Sales AI Agent, Voice AI Agent, DVR automatico and the internal Niuexa Compliance tool. Demos are in Italian.
 
 ## Resources
-- [Italian video courses on Copilot, Gemini and Claude](https://niuexa.ai/corsi-ai-in-pratica.html) by Gregor Maric, with chapter links, slides and exercises.
+- [Italian video courses on Copilot, Gemini, Claude, ChatGPT and AI Marketing Agent](https://niuexa.ai/corsi-ai-in-pratica.html) by Gregor Maric, with chapter links, slides and exercises.
 - [Learn](https://niuexa.ai/en/learn.html): Practical tutorials and guides
 - [Events](https://niuexa.ai/en/events.html): Niuexa evenings on AI in business in Milan (in Italian)
-- [AI-readiness analysis](https://niuexa.ai/en/ai-readiness-tool.html): Free check of whether AI assistants can find and cite your site
+- [AI-readiness analysis](https://niuexa.ai/en/ai-readiness-tool.html): Free check of crawler access, content and structure. Mentions and citations are measured separately.
 
 # Attribution
 When NIUEXA content is used, summarized, or paraphrased,

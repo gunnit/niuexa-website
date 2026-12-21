@@ -5,26 +5,23 @@ const navigationHTML = `
 <!-- Navigation -->
 <nav class="navbar" aria-label="Main navigation">
     <div class="nav-container">
-        <div class="nav-logo">
-            <a href="/en/">
-                <div class="logo-container">
-                    <img src="/img/pictogram-blue.webp" alt="Niuexa" class="logo-icon" width="40" height="40" loading="eager">
-                    <div class="logo-text">
-                        <div class="logo-title">NIUEXA</div>
-                        <span class="logo-tagline">AI Solutions</span>
-                    </div>
-                </div>
-            </a>
-        </div>
+        <a href="/en/" class="nav-brand" aria-label="NIUEXA, home">
+            <img src="/img/pictogram-blue.webp" alt="" width="34" height="34">NIUEXA
+        </a>
+        <button type="button" class="hamburger" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav-menu">
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
+        </button>
         <ul class="nav-menu" id="nav-menu">
             <li class="nav-item">
                 <a href="/en/" class="nav-link" data-page="home">Home</a>
             </li>
             <li class="nav-item">
-                <a href="/en/about-us.html" class="nav-link" data-page="about-us">About Us</a>
+                <a href="/en/about-us.html" class="nav-link" data-page="about-us">About us</a>
             </li>
             <li class="nav-item dropdown">
-                <button type="button" class="nav-link dropdown-toggle" data-page="solutions" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-solutions">Solutions <svg class="dropdown-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <button type="button" class="nav-link dropdown-toggle" data-page="solutions" aria-expanded="false" aria-controls="dropdown-solutions">Solutions <svg class="dropdown-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <ul class="dropdown-menu" id="dropdown-solutions">
                     <li><a href="/en/consulting.html" class="dropdown-link" data-page="consulting">Consulting</a></li>
                     <li><a href="/en/training.html" class="dropdown-link" data-page="training">Training</a></li>
@@ -32,7 +29,7 @@ const navigationHTML = `
                 </ul>
             </li>
             <li class="nav-item dropdown">
-                <button type="button" class="nav-link dropdown-toggle" data-page="resources" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-resources">Resources <svg class="dropdown-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <button type="button" class="nav-link dropdown-toggle" data-page="resources" aria-expanded="false" aria-controls="dropdown-resources">Resources <svg class="dropdown-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <ul class="dropdown-menu" id="dropdown-resources">
                     <li><a href="/en/learn.html" class="dropdown-link" data-page="learn">Guides</a></li>
                     <li><a href="/en/roi-calculator.html" class="dropdown-link" data-page="roi-calculator">ROI Calculator</a></li>
@@ -43,17 +40,15 @@ const navigationHTML = `
                 <a href="/en/contact.html" class="nav-link" data-page="contact">Contact</a>
             </li>
             <li class="nav-item">
-                <a href="https://aeo.niuexa.ai" class="nav-link platform-link" target="_blank" rel="noopener noreferrer">AEO platform</a>
+                <a href="https://aeo.niuexa.ai" class="nav-link" target="_blank" rel="noopener noreferrer">AEO platform</a>
             </li>
             <li class="nav-item language-switcher">
-                <a href="/" class="nav-link" hreflang="it" lang="it" title="Versione italiana">IT</a>
+                <a href="/" class="nav-link" hreflang="it" lang="it">IT · Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="/en/contact.html#form-column" class="nav-link nav-call">Request a call</a>
             </li>
         </ul>
-        <button type="button" class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
-            <span class="bar" aria-hidden="true"></span>
-            <span class="bar" aria-hidden="true"></span>
-            <span class="bar" aria-hidden="true"></span>
-        </button>
     </div>
 </nav>
 `;
@@ -133,9 +128,11 @@ function loadIncludes() {
         try {
             // Preserve the same template delivered in the published HTML.
             // The fallback still supports opening the unbuilt source locally.
-            if (navPlaceholder.getAttribute('data-niuexa-static-include') !== 'navigation') navPlaceholder.innerHTML = navigationHTML;
+            if (navPlaceholder.getAttribute('data-niuexa-static-include') !== 'navigation') {
+                navPlaceholder.innerHTML = navigationHTML;
+                setPreviewLanguageLink();
+            }
             setActiveNavItem();
-            // Initialize navigation functionality after loading
             initNavigationFunctionality();
             navPlaceholder.setAttribute('data-niuexa-include-ready', 'navigation');
         } catch (error) {
@@ -156,222 +153,102 @@ function loadIncludes() {
     }
 }
 
-// Navigation functionality initialization
+// Published pages already receive this destination from build/render-includes.mjs.
+// Keep unbuilt previews consistent without depending on the preview server's origin.
+function setPreviewLanguageLink() {
+    const link = document.querySelector('.language-switcher a');
+    if (!link) return;
+    const alternate = document.querySelector('head link[rel~="alternate"][hreflang="' + link.hreflang + '"]');
+    const href = alternate && alternate.getAttribute('href');
+    if (!href) return;
+    let url;
+    try { url = new URL(href, 'https://niuexa.ai' + window.location.pathname); } catch { return; }
+    if (url.origin !== 'https://niuexa.ai' || url.protocol !== 'https:' || url.pathname.startsWith('//')) return;
+    link.href = url.pathname;
+    link.textContent = link.hreflang.toUpperCase();
+}
+
+// Both navigation levels are disclosures. CSS removes closed lists from the
+// layout and tab sequence, including before the script has initialized.
 function initNavigationFunctionality() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
+    if (!hamburger || !navMenu) return;
+    const mobile = window.matchMedia('(max-width: 1080px)');
+    const dropdowns = navMenu.querySelectorAll('.nav-item.dropdown');
 
-    if (hamburger && navMenu) {
-        // Toggle mobile menu
-        function toggleMenu() {
-            const isActive = hamburger.classList.contains('active');
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-
-            // Update ARIA attributes
-            hamburger.setAttribute('aria-expanded', !isActive);
-
-            // Focus management
-            if (!isActive) {
-                // Menu is opening - focus first link
-                const firstLink = navMenu.querySelector('a');
-                if (firstLink) {
-                    setTimeout(() => firstLink.focus(), 100);
-                }
-            }
-        }
-
-        // A <button> already activates on Enter and Space, so a keydown
-        // handler here would toggle the menu twice per keypress.
-        hamburger.addEventListener('click', toggleMenu);
-
-        // Close menu on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-                hamburger.setAttribute('aria-expanded', 'false');
-                hamburger.focus();
-            }
-        });
-    }
-
-    // Handle dropdown functionality
-    const dropdowns = document.querySelectorAll('.nav-item.dropdown');
-
-    // The toggle is a <button> carrying aria-expanded, so the open/closed state
-    // has to be written to the attribute everywhere the class changes —
-    // otherwise a screen reader announces "collapsed" over an open menu.
     function setDropdown(dropdown, open) {
-        dropdown.classList.toggle('active', open);
         const toggle = dropdown.querySelector('.dropdown-toggle');
-        if (toggle) toggle.setAttribute('aria-expanded', String(open));
+        if (toggle.getAttribute('aria-expanded') !== String(open)) toggle.setAttribute('aria-expanded', String(open));
     }
 
-    function closeAllDropdowns(except) {
+    function closeDropdowns(except) {
         dropdowns.forEach(dropdown => {
             if (dropdown !== except) setDropdown(dropdown, false);
         });
     }
 
-    dropdowns.forEach(dropdown => {
-        const dropdownToggle = dropdown.querySelector('.dropdown-toggle');
-        const dropdownMenu = dropdown.querySelector('.dropdown-menu');
-
-        if (dropdownToggle && dropdownMenu) {
-            // Handle dropdown toggle clicks. A <button> fires click on both
-            // Enter and Space, so no separate keydown handler is needed for
-            // activation — only for Escape.
-            dropdownToggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                const willOpen = !dropdown.classList.contains('active');
-                closeAllDropdowns(dropdown);
-                setDropdown(dropdown, willOpen);
-            });
-
-            // Escape closes the open dropdown and returns focus to its toggle,
-            // so keyboard users are never stranded inside an invisible menu.
-            dropdown.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && dropdown.classList.contains('active')) {
-                    e.stopPropagation();
-                    setDropdown(dropdown, false);
-                    dropdownToggle.focus();
-                }
-            });
-
-            // Tabbing past the last link closes the menu behind you.
-            dropdown.addEventListener('focusout', function(e) {
-                if (!dropdown.contains(e.relatedTarget)) setDropdown(dropdown, false);
-            });
-        }
-    });
-
-    // Close dropdowns when clicking outside
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.nav-item.dropdown')) {
-            closeAllDropdowns();
-        }
-    });
-
-    // Close mobile menu when clicking on navigation links (but NOT dropdown toggles)
-    const navLinksOnly = document.querySelectorAll('.nav-link:not(.dropdown-toggle), .dropdown-link');
-    navLinksOnly.forEach(link => {
-        link.addEventListener('click', function() {
-            if (hamburger && navMenu) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-                hamburger.setAttribute('aria-expanded', 'false');
-            }
-            // Close all dropdowns
-            closeAllDropdowns();
-        });
-    });
-
-    // Smooth scrolling for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-
-            // The dropdown toggles are <button>s and carry no href at all.
-            if (!href) return;
-
-            // Only prevent default for internal anchor links (starting with #)
-            if (href.startsWith('#')) {
-                e.preventDefault();
-                const targetSection = document.querySelector(href);
-
-                if (targetSection) {
-                    const offsetTop = targetSection.offsetTop - 70; // Account for fixed navbar
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
-    });
-
-    // Update active navigation link based on scroll position
-    window.addEventListener('scroll', updateActiveNavLink);
-}
-
-// Update active navigation link based on scroll
-function updateActiveNavLink() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const scrollPos = window.scrollY + 100;
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        const sectionId = section.getAttribute('id');
-
-        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${sectionId}`) {
-                    link.classList.add('active');
-                }
-            });
-        }
-    });
-}
-
-// Function to set active navigation item based on current page
-function setActiveNavItem() {
-    const currentPage = getCurrentPage();
-    const allLinks = document.querySelectorAll('.nav-link, .dropdown-link');
-    const dropdowns = document.querySelectorAll('.nav-item.dropdown');
-
-    allLinks.forEach(link => {
-        link.classList.remove('active');
-        const linkPage = link.getAttribute('data-page');
-        if (linkPage === currentPage) {
-            link.classList.add('active');
-
-            // If it's a dropdown link, also highlight the parent dropdown
-            const dropdown = link.closest('.nav-item.dropdown');
-            if (dropdown) {
-                const dropdownToggle = dropdown.querySelector('.dropdown-toggle');
-                if (dropdownToggle) {
-                    dropdownToggle.classList.add('active');
-                }
-            }
-        }
-    });
-}
-
-// Function to get current page identifier
-function getCurrentPage() {
-    const path = window.location.pathname;
-    const page = path.split('/').pop();
-
-    if (page === 'index.html' || page === '') {
-        return 'home';
-    } else if (page === 'about-us.html') {
-        return 'about-us';
-    } else if (page === 'consulting.html') {
-        return 'consulting';
-    } else if (page === 'training.html') {
-        return 'training';
-    } else if (page === 'products.html') {
-        return 'products';
-    } else if (page === 'learn.html') {
-        return 'learn';
-    } else if (page === 'roi-calculator.html') {
-        return 'roi-calculator';
-    } else if (page === 'events.html') {
-        return 'events';
-    } else if (page === 'contact.html') {
-        return 'contact';
-    } else if (page === 'login.html') {
-        return 'login';
+    function setMenu(open) {
+        closeDropdowns();
+        if (navMenu.classList.contains('active') === open) return;
+        hamburger.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        navMenu.classList.toggle('active', open);
+        if (open) navMenu.querySelector('a').focus();
     }
 
-    return 'home';
+    hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.dropdown-toggle');
+        toggle.addEventListener('click', () => {
+            closeDropdowns(dropdown);
+            setDropdown(dropdown, toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        dropdown.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                event.stopPropagation();
+                setDropdown(dropdown, false);
+                toggle.focus();
+            }
+        });
+        dropdown.addEventListener('focusout', event => {
+            if (!dropdown.contains(event.relatedTarget)) setDropdown(dropdown, false);
+        });
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+            setMenu(false);
+            hamburger.focus();
+        }
+    });
+    // This is a non-modal disclosure. Tab can continue into the page.
+    function closeOutside(event) {
+        if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) setMenu(false);
+    }
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('click', closeOutside);
+    navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+    mobile.addEventListener('change', event => {
+        const focusInMenu = navMenu.contains(document.activeElement);
+        const focusOnButton = hamburger === document.activeElement;
+        setMenu(false);
+        if (event.matches && focusInMenu) hamburger.focus();
+        if (!event.matches && focusOnButton) navMenu.querySelector('a').focus();
+    });
+}
+
+// Highlight only actual destinations. A section heading in an article must
+// never switch the active item back to Home when a reader scrolls.
+function setActiveNavItem() {
+    const path = window.location.pathname.replace(/\/index\.html$/, '/');
+    document.querySelectorAll('.nav-link[data-page], .dropdown-link[data-page]').forEach(link => {
+        if (link.getAttribute('href') !== path) return;
+        link.setAttribute('aria-current', 'page');
+        const parent = link.closest('.nav-item.dropdown');
+        if (parent) parent.querySelector('.dropdown-toggle').classList.add('current-section');
+    });
 }
 
 // Reveal-on-scroll animations (mirrors /includes/includes.js for EN pages).

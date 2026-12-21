@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 const INCLUDE_PATHS = { it: 'includes/includes.js', en: 'en/includes/navigation-en.js' };
 // Ignore comments and raw-text elements so example markup inside them is untouched.
-const TOKENS = /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<div\b[^>]*>\s*<\/div\s*>/gi;
+const TOKENS = /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<link\b[^>]*>|<\/head\s*>|<div\b[^>]*>\s*<\/div\s*>/gi;
 function attributeMatch(tag, name) {
   let offset = tag.match(/^<[\w:-]+/)?.[0].length ?? tag.length;
   while (offset < tag.length) {
@@ -148,8 +148,36 @@ function stampedSource(src, stamp) {
   return path + '?' + query.toString() + hash;
 }
 
+// Keep the cached literal intact, including the explicit homepage fallback
+// for pages that do not have a translation.
+function localizedNavigation(template, links, lang, base) {
+  const target = lang === 'en' ? 'it' : 'en';
+  const alternate = links.find(tag => attribute(tag, 'rel')?.split(/\s+/).includes('alternate') &&
+    attribute(tag, 'hreflang')?.toLowerCase() === target);
+  const href = alternate && attribute(alternate, 'href');
+  if (!href) return template;
+  if (!URL.canParse(href, base)) return template;
+  const url = new URL(href, base);
+  if (url.origin !== base.origin || url.protocol !== base.protocol || url.pathname.startsWith('//')) return template;
+  return template.replace(/<a\b[^>]*\shreflang="(en|it)"[^>]*>[^<]*<\/a>/, (anchor, language) => {
+    if (language !== target) return anchor;
+    return anchor.replace(/href="[^"]*"/, () => 'href="' + escapeAttribute(url.pathname) + '"')
+      .replace(/>[^<]*<\/a>/, '>' + target.toUpperCase() + '</a>');
+  });
+}
+
+function stampAsset(match, name, stamp) {
+  const tag = match[0];
+  const attr = attributeMatch(tag.slice(0, tag.indexOf('>') + 1), name);
+  const value = escapeAttribute(stampedSource(attr.value, stamp));
+  return { start: match.index, end: match.index + tag.length, value: tag.slice(0, attr.index) + attr.prefix + '"' + value + '"' + tag.slice(attr.end) };
+}
+
+const version = source => createHash('sha256').update(source).digest('hex').slice(0, 12);
+
 export function createIncludeRenderer(readInclude) {
   const cache = new Map();
+  let styleStamp;
   return async function renderIncludes(html, file) {
     const tokens = [...html.matchAll(TOKENS)];
     const placeholders = tokens.flatMap(match => {
@@ -165,6 +193,8 @@ export function createIncludeRenderer(readInclude) {
     const lang = attribute(html.match(/<html\b[^>]*>/i)?.[0] ?? '', 'lang')?.toLowerCase().split('-')[0];
     if (!Object.hasOwn(INCLUDE_PATHS, lang)) throw new Error(`${file}: unsupported include language`);
     const base = new URL(file, 'https://niuexa.ai/');
+    const headEnd = tokens.find(match => /^<\/head\b/i.test(match[0]))?.index ?? 0;
+    const links = tokens.filter(match => match.index < headEnd && /^<link\b/i.test(match[0]));
     const scripts = tokens.flatMap(match => {
       if (!/^<script\b/i.test(match[0])) return [];
       const opening = match[0].slice(0, match[0].indexOf('>') + 1);
@@ -176,17 +206,29 @@ export function createIncludeRenderer(readInclude) {
     if (scripts.length !== 1 || scripts[0].file !== INCLUDE_PATHS[lang]) throw new Error(`${file}: include script does not match ${lang} page language`);
     const script = scripts[0];
     if (!cache.has(script.file)) cache.set(script.file, Promise.resolve(readInclude(script.file)).then(source => ({
-      templates: extractIncludeTemplates(source, script.file), stamp: createHash('sha256').update(source).digest('hex').slice(0, 12),
+      templates: extractIncludeTemplates(source, script.file), stamp: version(source),
     })));
     const { templates, stamp } = await cache.get(script.file);
     const edits = placeholders.map(({ match, kind }) => {
       const opening = match[0].slice(0, match[0].indexOf('>'));
       const closing = match[0].match(/<\/div\s*>$/i)[0];
-      return { start: match.index, end: match.index + match[0].length, value: `${opening} data-niuexa-static-include="${kind}">${templates[kind]}${closing}` };
+      const content = kind === 'navigation'
+        ? localizedNavigation(templates.navigation, links.map(link => link[0]), lang, base)
+        : templates.footer;
+      return { start: match.index, end: match.index + match[0].length, value: `${opening} data-niuexa-static-include="${kind}">${content}${closing}` };
     });
-    const srcAttribute = attributeMatch(script.match[0].slice(0, script.match[0].indexOf('>') + 1), 'src');
-    const refreshedScript = script.match[0].slice(0, srcAttribute.index) + `${srcAttribute.prefix}"${escapeAttribute(stampedSource(script.src, stamp))}"` + script.match[0].slice(srcAttribute.end);
-    edits.push({ start: script.match.index, end: script.match.index + script.match[0].length, value: refreshedScript });
+    edits.push(stampAsset(script.match, 'src', stamp));
+    // The header markup and shared stylesheet must ship together. Using a
+    // content stamp also covers articles whose source still pins an old date.
+    for (const link of links) {
+      if (!attribute(link[0], 'rel')?.split(/\s+/).includes('stylesheet')) continue;
+      const href = attribute(link[0], 'href');
+      if (!href) continue;
+      const url = new URL(href, base);
+      if (url.origin !== base.origin || url.pathname !== '/styles.css') continue;
+      styleStamp ??= Promise.resolve(readInclude('styles.css')).then(version);
+      edits.push(stampAsset(link, 'href', await styleStamp));
+    }
     for (const edit of edits.sort((a, b) => b.start - a.start)) html = html.slice(0, edit.start) + edit.value + html.slice(edit.end);
     return html;
   };

@@ -112,6 +112,52 @@ test('the published include version follows its source and rendering is idempote
   assert.equal(await render(result, 'books/example/page.html'), result);
 });
 
+test('published selectors follow each trusted locale alternate and label a homepage fallback', async () => {
+  const render = createIncludeRenderer(file => readFileSync(join(root, file), 'utf8'));
+  for (const [lang, targetLang, href] of [
+    ['it', 'en', '/en/contact.html'],
+    ['it', 'en', '/en/consulting.html'],
+    ['en', 'it', '/contatti.html'],
+    ['en', 'it', '/eventi-ai-aziende/'],
+  ]) {
+    const alternate = '<link href="https://niuexa.ai' + href + '" rel="alternate" hreflang="' + targetLang + '">';
+    const output = await render(markup(lang).replace('</head>', alternate + '</head>'), 'example.html');
+    assert.ok(output.includes('<a href="' + href + '" class="nav-link" hreflang="' + targetLang + '" lang="' + targetLang + '">' + targetLang.toUpperCase() + '</a>'));
+    assert.ok(output.indexOf('class="hamburger"') < output.indexOf('id="nav-menu"'), 'trigger before mobile links');
+    assert.ok(output.includes('href="' + (lang === 'it' ? '/contatti.html' : '/en/contact.html') + '#form-column" class="nav-link nav-call"'));
+  }
+  for (const fallback of [
+    '<!-- <link rel="alternate" hreflang="en" href="/en/unused.html"> -->',
+    '<link rel="alternate" hreflang="en" href="https://example.test/en/">',
+    '<link rel="alternate" hreflang="en" href="https://niuexa.ai//example.test/">',
+    '<link rel="alternate" hreflang="x-default" href="/untranslated.html">',
+  ]) {
+    const output = await render(markup('it').replace('</head>', fallback + '</head>'), 'example.html');
+    assert.ok(output.includes('href="/en/" class="nav-link" hreflang="en" lang="en">EN · Home</a>'));
+  }
+});
+
+test('the navigation stylesheet is stamped once per source and preserves unrelated links', async () => {
+  let reads = 0;
+  const css = '.nav-menu {display: none}';
+  const stamp = createHash('sha256').update(css).digest('hex').slice(0, 12);
+  const render = createIncludeRenderer(file => {
+    if (file !== 'styles.css') return readFileSync(join(root, file), 'utf8');
+    reads++;
+    return css;
+  });
+  const external = '<link rel="stylesheet" href="https://example.test/styles.css?v=old">';
+  const shared = '<link rel="stylesheet" href="../styles.css?v=old&amp;x=1">';
+  for (const lang of ['it', 'en']) {
+    const file = lang + '/example.html';
+    const output = await render(markup(lang).replace('</head>', shared + external + '</head>'), file);
+    assert.ok(output.includes('href="../styles.css?v=' + stamp + '&amp;x=1"'));
+    assert.ok(output.includes(external));
+    assert.equal(await render(output, file), output);
+  }
+  assert.equal(reads, 1);
+});
+
 function element(attributes = {}) {
   const attrs = new Map(Object.entries(attributes)), classes = new Set(), listeners = new Map();
   return {
@@ -121,9 +167,9 @@ function element(attributes = {}) {
     setAttribute: (key, value) => attrs.set(key, String(value)),
     classList: { add: x => classes.add(x), remove: x => classes.delete(x), contains: x => classes.has(x), toggle(x, force) { const next = force ?? !classes.has(x); if (next) classes.add(x); else classes.delete(x); return next; } },
     addEventListener(type, fn) { if (!listeners.has(type)) listeners.set(type, []); listeners.get(type).push(fn); },
-    fire(type) { for (const fn of listeners.get(type) ?? []) fn.call(this, { preventDefault() {}, stopPropagation() {}, target: this }); },
+    fire(type, props = {}) { for (const fn of listeners.get(type) ?? []) fn.call(this, { preventDefault() {}, stopPropagation() {}, target: this, ...props }); },
     set innerHTML(value) { this.writes++; this.html = value; },
-    focus() {}, closest() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; },
+    contains(target) { return target === this; }, focus() {}, closest() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; },
   };
 }
 
@@ -131,14 +177,30 @@ for (const script of ['includes/includes.js', 'en/includes/navigation-en.js']) {
  for (const staticMarkup of [true, false]) {
   test(`${script} initializes ${staticMarkup ? 'published static markup' : 'local fallback markup'} only once`, () => {
     const nav = element(staticMarkup ? { 'data-niuexa-static-include': 'navigation' } : {}), footer = element(staticMarkup ? { 'data-niuexa-static-include': 'footer' } : {});
-    const hamburger = element(), menu = element(), link = element({ 'data-page': 'home', href: '/' });
+    const en = script.startsWith('en/');
+    const home = en ? '/en/' : '/';
+    const hamburger = element(), menu = element(), link = element({ 'data-page': 'home', href: home });
+    const dropdown = element(), toggle = element({ 'aria-expanded': 'false' }), media = element();
+    const switcher = element(), alternate = element({ href: en ? 'https://niuexa.ai/contatti.html' : 'https://niuexa.ai/en/contact.html' });
+    switcher.hreflang = en ? 'it' : 'en';
+    dropdown.querySelector = () => toggle;
     menu.querySelector = () => link;
+    menu.querySelectorAll = selector => selector === 'a' ? [link] : [dropdown];
+    menu.contains = el => [menu, link, toggle].includes(el);
     const document = element();
+    for (const el of [link, toggle, hamburger]) el.focus = () => { document.activeElement = el; };
     document.getElementById = id => ({ 'nav-placeholder': nav, 'footer-placeholder': footer }[id] ?? null);
-    document.querySelector = selector => ({ '.hamburger': hamburger, '.nav-menu': menu }[selector] ?? null);
-    document.querySelectorAll = selector => ['.nav-link', '.nav-link, .dropdown-link', '.nav-link:not(.dropdown-toggle), .dropdown-link'].includes(selector) ? [link] : [];
-    const window = element(); window.location = { pathname: script.startsWith('en/') ? '/en/' : '/' };
-    const context = vm.createContext({ document, window, console, setTimeout() {}, clearTimeout() {} });
+    document.querySelector = selector => ({
+      '.hamburger': hamburger,
+      '.nav-menu': menu,
+      '.language-switcher a': switcher,
+      ['head link[rel~="alternate"][hreflang="' + switcher.hreflang + '"]']: alternate,
+    }[selector] ?? null);
+    document.querySelectorAll = selector => selector.includes('[data-page]') ? [link] : [];
+    const window = element();
+    window.location = { pathname: home };
+    window.matchMedia = () => media;
+    const context = vm.createContext({ document, window, console, URL, setTimeout() {}, clearTimeout() {} });
     vm.runInContext(readFileSync(join(root, script), 'utf8'), context);
     context.loadIncludes(); context.loadIncludes();
     assert.equal(nav.writes, staticMarkup ? 0 : 1, 'preserve published nodes and initialize a local source preview once');
@@ -146,6 +208,28 @@ for (const script of ['includes/includes.js', 'en/includes/navigation-en.js']) {
     hamburger.fire('click');
     assert.equal(menu.classList.contains('active'), true, 'a repeated initialization must not toggle the menu twice');
     assert.equal(hamburger.getAttribute('aria-expanded'), 'true');
+    if (!staticMarkup) assert.equal(switcher.href, en ? '/contatti.html' : '/en/contact.html');
+    assert.equal(link.getAttribute('aria-current'), 'page');
+    assert.equal(document.activeElement, link);
+    toggle.fire('click');
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    dropdown.fire('keydown', { key: 'Escape' });
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(document.activeElement, toggle);
+    assert.equal(hamburger.getAttribute('aria-expanded'), 'true');
+    document.fire('keydown', { key: 'Escape' });
+    assert.equal(document.activeElement, hamburger);
+    assert.equal(hamburger.getAttribute('aria-expanded'), 'false');
+    hamburger.fire('click');
+    document.fire('focusin', { target: footer });
+    assert.equal(menu.classList.contains('active'), false, 'tabbing outside closes the panel');
+    hamburger.fire('click');
+    media.fire('change', { matches: true });
+    assert.equal(menu.classList.contains('active'), false);
+    assert.equal(document.activeElement, hamburger);
+    media.fire('change', { matches: false });
+    assert.equal(document.activeElement, link);
+    hamburger.fire('click');
     link.fire('click');
     assert.equal(menu.classList.contains('active'), false);
   });

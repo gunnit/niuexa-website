@@ -1,7 +1,7 @@
 // Build a public static artifact without mutating the checkout.
 // --review is local QA ONLY, never the uploaded _site directory.
 import { readdir, mkdir, copyFile, rm, writeFile, readFile } from 'node:fs/promises';
-import { resolve, join, extname, relative } from 'node:path';
+import { resolve, join, extname, relative, posix } from 'node:path';
 
 import { EVENTS, MOVED } from './event-content.mjs';
 import { RENAMED } from './package-cloudflare.mjs';
@@ -24,7 +24,8 @@ async function copyTree(dir='') {
  for(const entry of await readdir(join(root,dir),{withFileTypes:true})) {
   const name=entry.name;
   if(name.startsWith('.') || entry.isSymbolicLink()) continue;
-  const path=join(dir,name);
+  // Match the public allowlist using URL separators on every platform.
+  const path=posix.join(dir,name);
   if(entry.isDirectory()) {if(dir || publicDirs.has(name)) await copyTree(path);continue;}
   if(!entry.isFile() || name==='event-registration.html') continue;
   // Event content is static HTML only: never recursively publish drafts or QA data.

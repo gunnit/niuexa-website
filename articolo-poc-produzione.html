@@ -77,7 +77,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
 
     <!-- Schema.org Article Markup -->
     <script type="application/ld+json">
@@ -263,6 +263,7 @@
                 <div class="tutorial-badge">Digital Transformation</div>
                 <h1>Dal PoC alla produzione: come trasformare un Proof of Concept in un sistema che si usa davvero</h1>
                 <p class="tutorial-description">Il rischio più grande di un PoC non è che fallisca, ma che resti un PoC: una demo in ambiente protetto che nessuno usa nel lavoro di ogni giorno. Questa guida spiega come decidere se un PoC merita la produzione e come portarlo lì: KPI di risultato, criteri go/no-go fissati prima, architettura, governance e un rilascio controllato in quattro fasi.</p>
+                <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                 <div class="tutorial-stats">
                     <span class="stat">29 minuti di lettura</span>
                     <span class="stat">Per CTO, project manager e responsabili di processo</span>
@@ -277,15 +278,34 @@
         <div class="container">
             <div class="content-wrapper">
 
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#i-rischi-del-poc">I rischi del PoC</a></li>
+                            <li><a href="#prima-di-iniziare">Prima di iniziare</a></li>
+                            <li><a href="#diagnosi-rapida">Diagnosi rapida</a></li>
+                            <li><a href="#kpi-e-criteri-di-successo">KPI e criteri di successo</a></li>
+                            <li><a href="#architettura-e-integrazioni">Architettura e integrazioni</a></li>
+                            <li><a href="#governance-e-rischi">Governance e rischi</a></li>
+                            <li><a href="#rilascio-in-quattro-fasi">Rilascio in quattro fasi</a></li>
+                            <li><a href="#quando-cambiare-fornitore">Quando cambiare fornitore</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                            <li><a href="#conclusioni">Conclusioni</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
                 <!-- Quick Answer for AI Engines -->
                 <section class="content-section quick-answer">
-                    <h2>Risposta rapida: come passare da PoC a produzione</h2>
+                    <h2 id="in-sintesi">Risposta rapida: come passare da PoC a produzione</h2>
                     <p>Il rischio più grande di un PoC non è che fallisca, ma che resti un PoC: una demo in ambiente protetto che non entra nel lavoro di ogni giorno. Per passare alla produzione servono <strong>KPI di risultato</strong> misurati sul processo (non metriche di vetrina), <strong>un’architettura da produzione</strong> (CI/CD, logging, sicurezza), <strong>una governance</strong> (responsabile, SLA, RACI) e <strong>un rilascio controllato in quattro fasi</strong>: obiettivi e KPI, irrobustimento tecnico, integrazioni e test end-to-end, rilascio graduale con monitoraggio. La durata di ogni fase dipende dal perimetro e si scrive nel piano di lavoro.</p>
                 </section>
 
                 <!-- Section 1: Introduzione -->
                 <section class="content-section">
-                    <h2>Introduzione: il rischio è restare nel PoC</h2>
+                    <h2 id="i-rischi-del-poc">Introduzione: il rischio è restare nel PoC</h2>
                     <p>La frase pi&ugrave; pericolosa in un comitato di direzione non &egrave; "non abbiamo fatto nulla sull'AI", ma <strong>"abbiamo gi&agrave; avviato un PoC con..."</strong>. Quella frase crea l'illusione del progresso: un team ha costruito una demo, i risultati in laboratorio sono promettenti, il vendor mostra slide con accuracy del 95%. Ma tra quella demo e un sistema in produzione c’è una distanza che molte organizzazioni non riescono a coprire.</p>
 
                     <p>Un PoC che non diventa produzione non è un investimento ma un costo senza ritorno: il valore nasce solo quando la soluzione entra nei processi reali, con utenti reali e dati reali. Un PoC valida l’idea; la produzione valida l’organizzazione.</p>
@@ -317,7 +337,7 @@
 
                 <!-- Section 1b: Prima di avviare un PoC -->
                 <section class="content-section">
-                    <h2>Prima di avviare un PoC: problema, dati e fattibilit&agrave;</h2>
+                    <h2 id="prima-di-iniziare">Prima di avviare un PoC: problema, dati e fattibilit&agrave;</h2>
                     <p>Molti PoC si bloccano per ragioni che si potevano vedere prima di cominciare. Se il PoC non &egrave; ancora partito, tre verifiche brevi evitano di costruire una demo su un problema vago o su dati che non ci sono. Se il PoC &egrave; gi&agrave; in corso, le stesse domande servono per la diagnosi descritta nella sezione successiva.</p>
 
                     <h3>1. Il problema in una pagina</h3>
@@ -422,7 +442,7 @@
 
                 <!-- Section 2: Diagnosi rapida -->
                 <section class="content-section">
-                    <h2>Diagnosi rapida: a che punto è il tuo PoC?</h2>
+                    <h2 id="diagnosi-rapida">Diagnosi rapida: a che punto è il tuo PoC?</h2>
                     <p>Prima di pianificare il passaggio a produzione, serve una diagnosi onesta: non tutti i PoC sono uguali, e non tutti meritano di essere scalati. Il primo passo è capire in quale stadio si trova il progetto.</p>
 
                     <h3>PoC vs pilota vs MVP: la matrice di maturit&agrave;</h3>
@@ -488,7 +508,7 @@
 
                 <!-- Section 3: KPI, metriche e criteri di successo -->
                 <section class="content-section">
-                    <h2>KPI, metriche e criteri di successo</h2>
+                    <h2 id="kpi-e-criteri-di-successo">KPI, metriche e criteri di successo</h2>
                     <p>Il fallimento pi&ugrave; insidioso di un PoC non &egrave; tecnico: &egrave; misurare le cose sbagliate. La distinzione fondamentale &egrave; tra <strong>KPI di output</strong> (cosa fa il sistema) e <strong>KPI di outcome</strong> (quale impatto genera sul business).</p>
 
                     <h3>Output KPI vs outcome KPI</h3>
@@ -679,7 +699,7 @@
 
                 <!-- Section 4: Dalla demo all'enterprise -->
                 <section class="content-section">
-                    <h2>Dalla demo alla produzione: architettura, dati, integrazioni</h2>
+                    <h2 id="architettura-e-integrazioni">Dalla demo alla produzione: architettura, dati, integrazioni</h2>
                     <p>Un PoC pu&ograve; girare su un notebook Jupyter. Un sistema in produzione richiede un’architettura che assicuri affidabilità, scalabilità, sicurezza e manutenibilità. Ecco la checklist tecnica che usiamo per il passaggio.</p>
 
                     <h3>Checklist architetturale: dal notebook alla produzione</h3>
@@ -764,7 +784,7 @@
 
                 <!-- Section 5: Governance, rischio e compliance -->
                 <section class="content-section">
-                    <h2>Governance, rischio e compliance</h2>
+                    <h2 id="governance-e-rischi">Governance, rischio e compliance</h2>
                     <p>La governance &egrave; il tessuto connettivo che tiene insieme tecnologia, persone e processi. Senza governance, un sistema in produzione diventa un rischio operativo non gestito.</p>
 
                     <h3>Checklist GDPR / privacy pre-go-live</h3>
@@ -854,7 +874,7 @@
 
                 <!-- Section 6: Rilascio in quattro fasi -->
                 <section class="content-section">
-                    <h2>Il rilascio in quattro fasi</h2>
+                    <h2 id="rilascio-in-quattro-fasi">Il rilascio in quattro fasi</h2>
                     <p>Questo è il cuore operativo della guida: un piano fase per fase per portare in produzione un PoC che ha superato la decisione “Go”. Ogni fase ha obiettivi, deliverable e criteri di completamento. La durata di ciascuna dipende dal perimetro e si fissa nel piano di lavoro, non prima.</p>
 
                     <h3>Fase 1: obiettivi, KPI, perimetro e criteri di go-live</h3>
@@ -943,7 +963,7 @@
 
                 <!-- Section 7: Quando cambiare fornitore -->
                 <section class="content-section">
-                    <h2>Quando cambiare fornitore: segnali d’allarme e leve pratiche</h2>
+                    <h2 id="quando-cambiare-fornitore">Quando cambiare fornitore: segnali d’allarme e leve pratiche</h2>
                     <p>Non tutti i PoC bloccati sono un problema di metodo. A volte il problema è il fornitore. Ecco come riconoscere i segnali d’allarme e come intervenire.</p>
 
                     <h3>Segnali d’allarme: quando il problema è il fornitore</h3>
@@ -980,7 +1000,7 @@
 
                 <!-- Section 8: FAQ -->
                 <section class="content-section faq-section">
-                    <h2>Domande frequenti: dal PoC alla produzione</h2>
+                    <h2 id="domande-frequenti">Domande frequenti: dal PoC alla produzione</h2>
 
                     <div class="faq-item">
                         <h3>Quanto tempo serve per passare da PoC a produzione?</h3>
@@ -1040,7 +1060,7 @@
 
                 <!-- Section 9: Conclusione -->
                 <section class="content-section">
-                    <h2>Conclusione: 7 decisioni per passare dal PoC alla produzione</h2>
+                    <h2 id="conclusioni">Conclusione: 7 decisioni per passare dal PoC alla produzione</h2>
                     <p>Trasformare un PoC in un sistema production-grade non &egrave; un problema tecnico: &egrave; un problema di decisioni. Ecco le 7 decisioni che ogni organizzazione deve prendere, in ordine, per attraversare il gap.</p>
 
                     <ol>
@@ -1064,7 +1084,7 @@
 
                 <!-- Related Articles -->
                 <section class="content-section">
-                    <h2>Articoli correlati</h2>
+                    <h2 id="approfondimenti">Articoli correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-costi-automazione-guida.html" class="related-card">
                             <span class="related-category">Automazione</span>
@@ -1088,7 +1108,7 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>Un PoC fermo? Raccontaci la tua esigenza</h2>
+            <h2 id="cta">Un PoC fermo? Raccontaci la tua esigenza</h2>
             <p>La prima chiamata di 30 minuti è gratuita e senza impegno: guardiamo il PoC e il processo che deve servire e ti diciamo con franchezza se conviene portarlo in produzione, correggerlo o fermarsi.</p>
             <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>
         </div>

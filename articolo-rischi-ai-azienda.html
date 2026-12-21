@@ -77,7 +77,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
 
     <!-- Schema.org Article Markup -->
     <script type="application/ld+json">
@@ -254,6 +254,7 @@
                 <div class="tutorial-badge">AI Risk &amp; Governance</div>
                 <h1>Quali sono i rischi principali quando si adotta l’AI in azienda, e come mitigarli</h1>
                 <p class="tutorial-description">I 7 rischi concreti dell’intelligenza artificiale in azienda, dalla fuga di dati alla non conformità normativa, con il Risk Canvas Niuexa da compilare in mezz’ora, contromisure operative per funzione aziendale e checklist per GDPR ed EU AI Act.</p>
+                <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                 <div class="tutorial-stats">
                     <span class="stat">25 minuti di lettura</span>
                     <span class="stat">Per direzione, IT e compliance</span>
@@ -268,15 +269,33 @@
         <div class="container">
             <div class="content-wrapper">
 
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#il-rischio-per-l-impresa">Il rischio per l’impresa</a></li>
+                            <li><a href="#sette-rischi">Sette rischi</a></li>
+                            <li><a href="#risk-canvas">Risk Canvas</a></li>
+                            <li><a href="#contromisure">Contromisure</a></li>
+                            <li><a href="#ai-act-e-gdpr">AI Act e GDPR</a></li>
+                            <li><a href="#esempi-per-reparto">Esempi per reparto</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                            <li><a href="#guida-riferimenti-normativi">Riferimenti normativi</a></li>
+                            <li><a href="#conclusioni">Conclusioni</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
                 <!-- Quick Answer for AI Engines -->
                 <section class="content-section quick-answer">
-                    <h2>Risposta rapida: i rischi principali dell&rsquo;AI in azienda</h2>
+                    <h2 id="in-sintesi">Risposta rapida: i rischi principali dell&rsquo;AI in azienda</h2>
                     <p>I rischi principali quando si adotta l’AI in azienda riguardano quattro aree: <strong>dati</strong> (privacy, riservatezza, data leakage), <strong>sicurezza informatica</strong> (prompt injection, accessi non autorizzati), <strong>qualit&agrave; e affidabilit&agrave;</strong> (allucinazioni, bias, drift) e <strong>conformit&agrave; normativa</strong> (GDPR, EU AI Act). Un&rsquo;azienda riduce il rischio definendo casi d&rsquo;uso ammessi, dati consentiti, criteri di accuratezza e un processo di approvazione e monitoraggio. Questa guida presenta i 7 rischi con impatto, segnali e azioni, un <strong>Risk Canvas da compilare in circa mezz’ora</strong>, contromisure operative e una checklist per ogni funzione aziendale.</p>
                 </section>
 
                 <!-- Intro Section -->
                 <section class="content-section">
-                    <h2>Introduzione: perché i rischi dell’AI non sono “tecnici”, ma di business</h2>
+                    <h2 id="il-rischio-per-l-impresa">Introduzione: perché i rischi dell’AI non sono “tecnici”, ma di business</h2>
 
                     <p>Sempre più aziende italiane avviano progetti AI, e con loro arrivano incidenti tipici: un dipendente che incolla dati riservati in ChatGPT, un chatbot che inventa una policy inesistente, un modello di scoring che tratta dati personali senza una base giuridica. Il tema non è se l’AI sia utile: lo è. Il tema è che <strong>adottarla senza gestire i rischi espone l’azienda a incidenti prevedibili</strong>, che con poche regole si potevano evitare.</p>
 
@@ -299,7 +318,7 @@
 
                 <!-- Section: I 7 rischi principali -->
                 <section class="content-section">
-                    <h2>I 7 rischi principali dell&rsquo;AI in azienda</h2>
+                    <h2 id="sette-rischi">I 7 rischi principali dell&rsquo;AI in azienda</h2>
 
                     <p>Ogni rischio &egrave; descritto con tre elementi: <strong>Impatto</strong> (cosa pu&ograve; succedere), <strong>Segnali</strong> (come riconoscerlo prima che diventi un incidente) e <strong>Azioni</strong> (cosa fare subito). Sono i problemi che emergono più spesso quando l’AI entra nei processi senza regole.</p>
 
@@ -430,7 +449,7 @@
 
                 <!-- Section: Risk Canvas Niuexa -->
                 <section class="content-section">
-                    <h2>Risk Canvas Niuexa: valutare i rischi in mezz’ora</h2>
+                    <h2 id="risk-canvas">Risk Canvas Niuexa: valutare i rischi in mezz’ora</h2>
 
                     <p>Il Risk Canvas Niuexa è uno strumento pratico per valutare il profilo di rischio di un progetto AI in circa mezz’ora, con le persone che conoscono il processo. Non è un documento di 50 pagine: è un esercizio in 4 step che produce una scheda decisionale con le azioni prioritarie.</p>
 
@@ -667,7 +686,7 @@
 
                 <!-- Section: Contromisure pratiche -->
                 <section class="content-section">
-                    <h2>Contromisure pratiche: policy, governance, sicurezza e qualit&agrave;</h2>
+                    <h2 id="contromisure">Contromisure pratiche: policy, governance, sicurezza e qualit&agrave;</h2>
 
                     <p>I rischi senza contromisure sono solo una lista di preoccupazioni. Questa sezione presenta le contromisure operative organizzate in quattro pilastri: policy, governance, sicurezza e qualit&agrave;.</p>
 
@@ -838,7 +857,7 @@
 
                 <!-- Section: ruoli e obblighi -->
                 <section class="content-section">
-                    <h2>AI Act e GDPR: chi risponde di cosa</h2>
+                    <h2 id="ai-act-e-gdpr">AI Act e GDPR: chi risponde di cosa</h2>
                     <p>Molti rischi di conformit&agrave; nascono da un equivoco: pensare che gli obblighi siano tutti del fornitore della tecnologia. L&rsquo;AI Act distingue invece ruoli diversi, e la maggior parte delle aziende che adottano l&rsquo;AI ricade in quello di utilizzatore (deployer).</p>
 
                     <h3>Fornitore o utilizzatore: i ruoli dell&rsquo;AI Act</h3>
@@ -909,7 +928,7 @@
 
                 <!-- Section: Esempi per funzione aziendale -->
                 <section class="content-section">
-                    <h2>Esempi per funzione aziendale: rischi, controlli e decisioni go/no-go</h2>
+                    <h2 id="esempi-per-reparto">Esempi per funzione aziendale: rischi, controlli e decisioni go/no-go</h2>
 
                     <p>I rischi dell&rsquo;AI variano per funzione aziendale. Ecco quattro scenari concreti con rischi specifici, controlli da implementare e criteri go/no-go.</p>
 
@@ -1017,7 +1036,7 @@
 
                 <!-- FAQ Section -->
                 <section class="content-section faq-section">
-                    <h2>Domande frequenti: rischi dell’AI in azienda</h2>
+                    <h2 id="domande-frequenti">Domande frequenti: rischi dell’AI in azienda</h2>
 
                     <div class="faq-item">
                         <h3>Quali sono i rischi principali quando implemento l’AI in azienda?</h3>
@@ -1066,7 +1085,7 @@
                 </section>
 
                 <section class="content-section" id="riferimenti-normativi">
-                    <h2>Riferimenti normativi</h2>
+                    <h2 id="guida-riferimenti-normativi">Riferimenti normativi</h2>
                     <p>Testi ufficiali delle norme richiamate nella guida:</p>
                     <ul>
                         <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener">AI Act — Regolamento (UE) 2024/1689, testo consolidato al 27 luglio 2026</a></li>
@@ -1080,7 +1099,7 @@
 
                 <!-- Conclusione -->
                 <section class="content-section">
-                    <h2>Conclusione: 5 punti per gestire i rischi dell’AI in azienda</h2>
+                    <h2 id="conclusioni">Conclusione: 5 punti per gestire i rischi dell’AI in azienda</h2>
 
                     <p>Adottare l&rsquo;AI senza un framework di rischio non &egrave; innovazione, &egrave; azzardo. Ma bloccare l&rsquo;AI per paura dei rischi non &egrave; prudenza, &egrave; autoesclusione. La strada giusta &egrave; nel mezzo: adozione consapevole con controlli proporzionati. Ecco i 5 punti operativi:</p>
 
@@ -1103,7 +1122,7 @@
 
                 <!-- Related Articles -->
                 <section class="content-section">
-                    <h2>Articoli correlati</h2>
+                    <h2 id="approfondimenti">Articoli correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-human-in-the-loop-ai-pmi.html" class="related-card">
                             <span class="related-category">AI Governance</span>
@@ -1135,7 +1154,7 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>I rischi dell’AI si mappano prima degli incidenti</h2>
+            <h2 id="cta">I rischi dell’AI si mappano prima degli incidenti</h2>
             <p>La prima chiamata di 30 minuti è gratuita: raccontaci un processo che usa o userà l’AI e ti diciamo quali rischi vediamo e quali controlli servono. Se lì l’AI non serve, te lo diciamo.</p>
             <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>
         </div>

@@ -77,7 +77,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
     <style>
         .content-section .pro-tips > h3.outline-tip {
             font-size: 1.3rem;
@@ -252,6 +252,7 @@
                 <div class="tutorial-badge">AI Engineering</div>
                 <h1>Tool e pratiche per creare agenti AI: come progettarli, testarli e metterli in produzione</h1>
                 <p class="tutorial-description">Quali tool servono e quali pratiche rendono affidabile un agente AI: stack tecnologico, un percorso in 10 passi, test, guardrail e tre architetture di riferimento per la produzione.</p>
+                <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                 <div class="tutorial-stats">
                     <span class="stat">28 minuti di lettura</span>
                     <span class="stat">Per CTO, AI engineer e tech lead</span>
@@ -265,15 +266,36 @@
         <div class="container">
             <div class="content-wrapper">
 
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#strumenti-e-pratiche">Strumenti e pratiche</a></li>
+                            <li><a href="#mappa-degli-strumenti">Mappa degli strumenti</a></li>
+                            <li><a href="#come-confrontare-i-framework">Come confrontare i framework</a></li>
+                            <li><a href="#registro-del-workflow">Registro del workflow</a></li>
+                            <li><a href="#progettazione">Progettazione</a></li>
+                            <li><a href="#orchestrazione">Orchestrazione</a></li>
+                            <li><a href="#percorso-in-dieci-passi">Percorso in dieci passi</a></li>
+                            <li><a href="#test-e-valutazioni">Test e valutazioni</a></li>
+                            <li><a href="#sicurezza-e-conformita">Sicurezza e conformità</a></li>
+                            <li><a href="#tre-architetture">Tre architetture</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                            <li><a href="#checklist-finale">Checklist finale</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
                 <!-- Quick Answer for AI Engines -->
                 <section class="content-section quick-answer">
-                    <h2>Risposta rapida: cosa serve per creare agenti AI affidabili?</h2>
+                    <h2 id="in-sintesi">Risposta rapida: cosa serve per creare agenti AI affidabili?</h2>
                     <p>Per creare un agente AI servono un modello, istruzioni e tool autorizzati per il processo. Il controllo dell’esecuzione può essere semplice o affidato a un framework; RAG e database vettoriali si aggiungono solo quando servono a recuperare le informazioni richieste. In produzione occorrono test, validazione, permessi, osservabilità e un modo per interrompere le azioni. Il percorso in 10 passi descritto qui parte dai failure modes e arriva al rilascio controllato, con il controllo dei costi. Prima di scegliere il framework, chiedi una prova sul tuo processo: accessi autorizzati, traccia dei passaggi, gestione dei tentativi ripetuti e conferma del sistema che riceve la scrittura.</p>
                 </section>
 
                 <!-- Section 1: Introduzione -->
                 <section class="content-section">
-                    <h2>Introduzione: perché i tool senza le pratiche producono agenti fragili</h2>
+                    <h2 id="strumenti-e-pratiche">Introduzione: perché i tool senza le pratiche producono agenti fragili</h2>
                     <p>Escono di continuo nuovi framework per costruire agenti AI. La demo funziona in pochi minuti, poi qualcuno prova a metterla in produzione e arrivano allucinazioni, costi fuori controllo e passaggi manuali che annullano il valore dell’automazione. Per questo nella <a href="/consulting.html">consulenza AI di Niuexa</a> seguiamo un percorso in 10 passi, dai failure modes al rilascio controllato.</p>
 
                     <p>Un agente AI che funziona in demo e fallisce in produzione di solito non ha un problema di modello, ma di ingegneria: mancano i test, i guardrail, le metriche e il processo che rendono affidabile un prototipo.</p>
@@ -308,7 +330,7 @@
 
                 <!-- Section 2: La mappa dei tool -->
                 <section class="content-section">
-                    <h2>La mappa dei tool: cosa serve nello stack</h2>
+                    <h2 id="mappa-degli-strumenti">La mappa dei tool: cosa serve nello stack</h2>
                     <p>Lo stack va scelto in base al processo: modello, istruzioni e tool, controllo dell’esecuzione, accesso alle informazioni necessarie e controlli operativi. Un’API del gestionale o una query autorizzata possono fornire il contesto senza RAG o database vettoriali. Un framework dedicato serve quando aiuta a gestire la complessità; non è un requisito per ogni agente.</p>
 
                     <h3>LLM + API: criteri di selezione</h3>
@@ -445,10 +467,10 @@
                     </ul>
                 </section>
 
-                <section class="content-section" id="confrontare-framework"><h2>Confrontare un framework su prove ripetibili</h2><p>Per scegliere tra librerie di orchestrazione, consulta il <a href="articolo-framework-agentici-confronto.html">confronto dei framework agentici</a>: capacità documentate con riferimenti di versione, requisiti inderogabili e un protocollo di pilot da eseguire sul proprio processo.</p></section>
+                <section class="content-section" id="confrontare-framework"><h2 id="come-confrontare-i-framework">Confrontare un framework su prove ripetibili</h2><p>Per scegliere tra librerie di orchestrazione, consulta il <a href="articolo-framework-agentici-confronto.html">confronto dei framework agentici</a>: capacità documentate con riferimenti di versione, requisiti inderogabili e un protocollo di pilot da eseguire sul proprio processo.</p></section>
 
                 <section id="registro-workflow" class="content-section">
-                    <h2>Un registro che distingua proposta, tentativo ed esito</h2>
+                    <h2 id="registro-del-workflow">Un registro che distingua proposta, tentativo ed esito</h2>
                     <p>Per capire se un agente ha completato il lavoro serve seguire la singola pratica fino al sistema di destinazione. Una risposta del modello può essere corretta mentre la scrittura nel CRM fallisce; un timeout può arrivare dopo che il CRM ha già registrato l'operazione. Il registro deve rendere visibili questi stati.</p>
                     <table class="comparison-table">
                         <caption>Traccia illustrativa per un'email trasformata in bozza d'ordine; non è un caso cliente</caption>
@@ -475,7 +497,7 @@
 
                 <!-- Section 3: Practice fondamentali -->
                 <section class="content-section">
-                    <h2>Pratiche fondamentali: progettare prima di codificare</h2>
+                    <h2 id="progettazione">Pratiche fondamentali: progettare prima di codificare</h2>
                     <p>I tool migliori non compensano un design scadente. Le pratiche che seguono sono il fondamento su cui costruire un agente che funziona in produzione, non solo in demo.</p>
 
                     <h3>Scegliere il primo processo da affidare a un agente</h3>
@@ -568,7 +590,7 @@
 
                 <!-- Section 3b: orchestrazione multi-agente -->
                 <section class="content-section">
-                    <h2>Un agente o più agenti: pattern di orchestrazione</h2>
+                    <h2 id="orchestrazione">Un agente o più agenti: pattern di orchestrazione</h2>
                     <p>Un sistema multi-agente divide il lavoro tra più agenti specializzati, ciascuno con i propri tool e le proprie istruzioni, coordinati da un orchestratore o da regole di passaggio. Ha senso quando un unico agente dovrebbe gestire troppi tool o competenze molto diverse. Ogni agente in più, però, aggiunge chiamate al modello, costo, latenza e punti in cui qualcosa può rompersi.</p>
 
                     <table class="comparison-table">
@@ -618,7 +640,7 @@
 
                 <!-- Section 4: Workflow Niuexa in 10 passi -->
                 <section class="content-section">
-                    <h2>Il percorso Niuexa: dall’idea alla produzione in 10 passi</h2>
+                    <h2 id="percorso-in-dieci-passi">Il percorso Niuexa: dall’idea alla produzione in 10 passi</h2>
                     <p>Questo &egrave; il processo che seguiamo in Niuexa per portare un agente AI dal concept alla produzione. Ogni passo ha un deliverable concreto e un gate di approvazione prima di procedere al successivo.</p>
 
                     <ol>
@@ -672,7 +694,7 @@
 
                 <!-- Section 5: Testing ed evals -->
                 <section class="content-section">
-                    <h2>Testing ed evals</h2>
+                    <h2 id="test-e-valutazioni">Testing ed evals</h2>
                     <p>Quando l’agente usa documenti aziendali, il <a href="articolo-test-rag-aziendale.html">collaudo di un assistente RAG</a> separa recupero delle fonti, supporto delle risposte, astensione ed errori, con un corpus fittizio e conteggi ricostruibili.</p>
                     <p>Un agente AI senza evals automatiche &egrave; un sistema non testato. In produzione, "non testato" significa "inaffidabile". Il testing degli agenti richiede metriche specifiche, dataset curati e automazione in CI/CD.</p>
 
@@ -752,7 +774,7 @@
 
                 <!-- Section 6: Guardrail, sicurezza e compliance -->
                 <section class="content-section">
-                    <h2>Guardrail, sicurezza e compliance</h2>
+                    <h2 id="sicurezza-e-conformita">Guardrail, sicurezza e compliance</h2>
                     <p>Un agente AI in produzione opera con dati reali, interagisce con sistemi aziendali e prende decisioni che hanno impatto su clienti e processi. I guardrail non sono un'opzione: sono un requisito.</p>
 
                     <h3>Policy engine, allowlist, sandbox</h3>
@@ -796,7 +818,7 @@
 
                 <!-- Section 7: tre architetture di riferimento -->
                 <section class="content-section">
-                    <h2>Tre architetture di riferimento</h2>
+                    <h2 id="tre-architetture">Tre architetture di riferimento</h2>
                     <p>Ogni agente AI ha un contesto specifico, ma i pattern architetturali si ripetono. Ecco tre architetture di riferimento da adattare al proprio caso.</p>
 
                     <h3>Architettura A: assistenza clienti (RAG, escalation, controllo qualità)</h3>
@@ -854,7 +876,7 @@
 
                 <!-- Section 8: FAQ -->
                 <section class="content-section faq-section">
-                    <h2>Domande frequenti su tool e pratiche per agenti AI</h2>
+                    <h2 id="domande-frequenti">Domande frequenti su tool e pratiche per agenti AI</h2>
 
                     <div class="faq-item">
                         <h3>Quali tool servono per creare un agente AI in produzione?</h3>
@@ -904,7 +926,7 @@
 
                 <!-- Section 9: Conclusione -->
                 <section class="content-section">
-                    <h2>Conclusione: checklist finale per agenti AI in produzione</h2>
+                    <h2 id="checklist-finale">Conclusione: checklist finale per agenti AI in produzione</h2>
                     <p>Costruire un agente AI che funziona in produzione non &egrave; questione di scegliere il framework giusto o il modello pi&ugrave; potente. &Egrave; questione di integrare tool e practice in un processo ingegneristico ripetibile. Questa checklist riassume i requisiti minimi per il go-live.</p>
 
                     <div class="pro-tips">
@@ -936,7 +958,7 @@
 
                 <!-- Related Articles -->
                 <section class="content-section">
-                    <h2>Articoli correlati</h2>
+                    <h2 id="approfondimenti">Articoli correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-poc-produzione.html" class="related-card">
                             <span class="related-category">Digital Transformation</span>
@@ -960,7 +982,7 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>Un agente AI per un processo vero</h2>
+            <h2 id="cta">Un agente AI per un processo vero</h2>
             <p>Partiamo da un processo che ci racconti: lo misuriamo com’è, progettiamo l’agente sui sistemi che usi già e decidiamo insieme se estenderlo, correggerlo o fermarci. L’agente propone, la persona decide.</p>
             <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>
         </div>
