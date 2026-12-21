@@ -38,7 +38,10 @@
     <meta property="og:description" content="We measure the process first, then automate it: AI agents built on the systems you already use, practical training and visibility in AI assistants. Milan and Turin.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://niuexa.ai/en/">
-    <meta property="og:image" content="https://niuexa.ai/img/niuexalogo.png">
+    <meta property="og:image" content="https://niuexa.ai/img/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NIUEXA AI Solutions">
     <meta property="og:site_name" content="Niuexa">
     <meta property="og:locale" content="en_US">
 
@@ -46,7 +49,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AI Consulting for Businesses | Niuexa">
     <meta name="twitter:description" content="AI consulting for SMEs: we measure the process first, then automate it.">
-    <meta name="twitter:image" content="https://niuexa.ai/img/niuexalogo.png">
+    <meta name="twitter:image" content="https://niuexa.ai/img/og-default.png">
+    <meta name="twitter:image:alt" content="NIUEXA AI Solutions">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://niuexa.ai/en/">
@@ -103,11 +107,11 @@
             "url": "https://niuexa.ai",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://niuexa.ai/img/niuexalogo.png",
-                "width": "600",
-                "height": "60"
+                "url": "https://niuexa.ai/img/niuexa-icon-512.png",
+                "width": 512,
+                "height": 512
             },
-            "image": "https://niuexa.ai/img/niuexalogo.png",
+            "image": "https://niuexa.ai/img/og-default.png",
             "description": "Niuexa provides AI consulting and artificial intelligence solutions for Italian businesses: process automation, AI training and development of intelligent agents.",
             "address": [
                 {
@@ -254,11 +258,13 @@
             "isPartOf": {"@id": "https://niuexa.ai/#website"},
             "about": {"@id": "https://niuexa.ai/#organization"},
             "datePublished": "2026-07-14",
-            "dateModified": "2026-12-16",
+            "dateModified": "2026-12-21",
             "description": "Niuexa measures a business process as it is, automates it with AI agents on the systems already in use and measures the result again.",
             "primaryImageOfPage": {
                 "@type": "ImageObject",
-                "url": "https://niuexa.ai/img/niuexalogo.png"
+                "url": "https://niuexa.ai/img/og-default.png",
+                "width": 1200,
+                "height": 630
             },
             "speakable": {
                 "@type": "SpeakableSpecification",
@@ -353,6 +359,7 @@
         }
     ]
     </script>
+    <link rel="stylesheet" href="/journey.css?v=2026122101">
 </head>
 <body class="home-page">
     <!-- Google Tag Manager (noscript) -->
@@ -364,44 +371,69 @@
     <div id="nav-placeholder"></div>
 
     <main id="main-content">
-    <div class="ai-summary" role="region" aria-label="Page summary">
-        <p>Niuexa (NIUEXA S.R.L.) is an AI consultancy with offices in Turin and Milan, Italy, started as a project in 2024 and incorporated as an S.r.l. in 2026. It works on three fronts: process automation with AI agents built on the systems a company already uses, visibility in AI assistants (AEO/GEO), and practical training.</p>
-        <p>The method: measure the process as it is, automate it, measure again, then decide together whether to extend, correct or stop. Exceptions go to a person: the agent proposes, the person decides.</p>
-        <p>Niuexa publishes no prices and guarantees no savings figures: a project's cost is set in a written quote after the analysis. The first 30-minute call is free.</p>
-    </div>
-
     <!-- Hero Section -->
-    <header id="home" class="hero">
-        <div class="hero-background">
-            <div class="hero-particles"></div>
-            <div class="hero-gradient"></div>
-        </div>
+    <header id="home" class="hero hero-immersive journey-hero">
+        <img class="chapter-photo" src="/img/home/hero-1920.webp" srcset="/img/home/hero-960.webp 960w, /img/home/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" alt="A Niuexa workshop in Milan">
         <div class="hero-container">
             <div class="hero-content">
-                <h1 class="hero-title">AI consulting for businesses: <span class="highlight">we measure first, then automate</span></h1>
-                <p class="hero-subtitle">We map the process as it is, build AI agents on the systems you already use and measure the result again. Exceptions stay with a person. If AI is not needed, we tell you.</p>
+                <h1 class="hero-title">Bring AI into your business processes.</h1>
+                <p class="hero-subtitle">AI consulting, training and products for SMEs in Italy. We measure what one process costs today, then automate it on the systems you already use.</p>
                 <div class="hero-buttons">
                     <a href="#contact" class="btn btn-primary">
-                        Show us a process
+                        Request a free 30-minute call
                     </a>
                     <a href="/en/ai-readiness-tool.html" class="btn btn-secondary">
-                        Check your AI visibility
+                        Check your homepage
                     </a>
                 </div>
             </div>
         </div>
     </header>
 
+    <!-- Services Overview -->
+    <section id="services" class="services-overview">
+        <div class="container">
+            <h2 class="section-title">Our services</h2>
+            <div class="services-grid">
+                <a href="/en/consulting.html" class="service-card" data-service="consulting">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    </div>
+                    <h3>AI Consulting</h3>
+                    <p>We map and measure the process as it is, rank use cases by priority and feasibility, and set a roadmap that starts from the systems already in use.</p>
+                    <span class="service-link">Service details <span aria-hidden="true">→</span></span>
+                </a>
+                <a href="/en/training.html" class="service-card" data-service="training">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <h3>AI Training</h3>
+                    <p>Practical courses for teams and managers, in person or online, with examples taken from their own work and methods that stay with the company after the course.</p>
+                    <span class="service-link">Service details <span aria-hidden="true">→</span></span>
+                </a>
+                <a href="/en/products.html" class="service-card" data-service="product">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                    </div>
+                    <h3>AI Products</h3>
+                    <p>AI agents for marketing, sales and customer service, connected to CRM and management software via API. On critical steps the agent proposes and a person decides.</p>
+                    <span class="service-link">Service details <span aria-hidden="true">→</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
     <!-- AEO Banner -->
     <div class="aeo-banner">
         <div class="aeo-banner-container">
             <div class="aeo-banner-content">
                 <div class="aeo-banner-text">
-                    <h2 class="aeo-banner-title">Is your site <span class="aeo-highlight">visible</span> to AI assistants?</h2>
-                    <p class="aeo-banner-subtitle">According to <a href="https://aisearch.similarweb.com/blog/ai-referral-traffic-by-industry/" rel="noopener" target="_blank">Similarweb</a>, between June 2025 and May 2026 AI platforms such as ChatGPT, Claude and Perplexity sent an average of 770.7 million visits a month to websites, 117.4% more than the year before. Check whether AI assistants cite your company.</p>
+                    <h2 class="aeo-banner-title">Can AI search crawlers read your homepage?</h2>
+                    <p class="aeo-banner-subtitle">The free check reviews homepage structure, content and crawler access. Mentions and citations are measured separately.</p>
                 </div>
                 <div class="aeo-banner-cta">
-                    <a href="/en/ai-readiness-tool.html" class="aeo-banner-btn">Free analysis</a>
+                    <a href="/en/ai-readiness-tool.html" class="aeo-banner-btn">Run the free check</a>
                 </div>
             </div>
         </div>
@@ -412,9 +444,9 @@
         <div class="container">
             <div class="company-content">
                 <div class="company-text">
-                    <h2 class="section-title">About Us</h2>
+                    <h2 class="section-title">About us</h2>
                     <p class="company-description">
-                        Niuexa S.r.l. works with Italian SMEs one process at a time. First we measure how it works today: volumes, times, exceptions, who decides. Then we build the automation on the systems the company already uses, measure again and decide together whether to extend, correct or stop.
+                        Niuexa S.r.l. is an AI consultancy with offices in Turin and Milan. We work with Italian SMEs on one process at a time. First we measure how it works today: volumes, times, exceptions, who decides. Then we build the automation on the systems the company already uses, measure again and decide together whether to extend, correct or stop.
                     </p>
                     <p class="company-description">
                         Started as a project in 2024 and incorporated as an S.r.l. in 2026, Niuexa is led by Gregor Maric, CEO, who has worked in process automation since 2012, and Roberto Botto, who leads Libera Brand Building Group. Niuexa is controlled by Libera, active in digital communication for more than 20 years, and is a member of AUSED, the association of Italian CIOs. It also belongs to Assolombarda, the business association for the Milan area, and Anitec-Assinform, the Italian association for information and communication technology.
@@ -499,11 +531,11 @@
     <section class="partners-section events-strip" aria-labelledby="fiere-title">
         <div class="container">
             <h2 class="section-title" id="fiere-title">Trade fairs and conferences</h2>
-            <p class="events-strip__intro">Where we have presented Niuexa, and the next dates to meet us in person. <a href="/en/recognition.html">All memberships and events</a>.</p>
+            <p class="events-strip__intro">Niuexa at trade fairs and conferences, including applications and confirmed appearances. <a href="/en/recognition.html">All memberships and events</a>.</p>
             <div class="initiatives-marquee" data-marquee data-pause-label="Pause" data-resume-label="Resume scrolling">
                 <ul class="events-strip__list">
                     <li>
-                        <a class="event-card" href="https://www.ces.tech/" target="_blank" rel="noopener" data-until="2027-01-09">
+                        <a class="event-card is-upcoming" href="https://www.ces.tech/" target="_blank" rel="noopener" data-until="2027-01-09">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/ces.svg" alt="CES" loading="lazy" width="131" height="32" decoding="async">
                                 <span class="event-card__status">Upcoming</span>
@@ -514,7 +546,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="event-card" href="https://exporivaschuh.it/en/innovation-village-what" target="_blank" rel="noopener" data-until="2027-01-19">
+                        <a class="event-card is-upcoming" href="https://exporivaschuh.it/en/innovation-village-what" target="_blank" rel="noopener" data-until="2027-01-19">
                             <span class="event-card__logo">
                                 <span class="event-card__wordmark">Expo Riva Schuh &amp; Gardabags</span>
                                 <span class="event-card__status">Upcoming</span>
@@ -525,7 +557,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="event-card" href="https://www.worldaicannes.com/" target="_blank" rel="noopener" data-until="2027-02-11">
+                        <a class="event-card is-upcoming" href="https://www.worldaicannes.com/" target="_blank" rel="noopener" data-until="2027-02-11">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
                                 <span class="event-card__status">Upcoming</span>
@@ -536,7 +568,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="event-card" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener" data-until="2027-03-04">
+                        <a class="event-card is-upcoming" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener" data-until="2027-03-04">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
                                 <span class="event-card__status">Upcoming</span>
@@ -550,7 +582,7 @@
                         <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/312" target="_blank" rel="noopener" data-until="2026-11-23">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                                <span class="event-card__status">Upcoming</span>
+                                <span class="event-card__status">Past</span>
                             </span>
                             <span class="event-card__name">Italy-Azerbaijan Business Forum</span>
                             <span class="event-card__where">Baku · 23 November 2026</span>
@@ -561,29 +593,29 @@
                         <a class="event-card" href="https://websummit.com/" target="_blank" rel="noopener" data-until="2026-11-12">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/web-summit.svg" alt="Web Summit" loading="lazy" width="156" height="77" decoding="async">
-                                <span class="event-card__status">Upcoming</span>
+                                <span class="event-card__status">Past</span>
                             </span>
                             <span class="event-card__name">Web Summit 2026</span>
                             <span class="event-card__where">Lisbon · 9-12 November 2026</span>
-                            <span class="event-card__role">Attending</span>
+                            <span class="event-card__role">Participation</span>
                         </a>
                     </li>
                     <li>
                         <a class="event-card" href="https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/270" target="_blank" rel="noopener" data-until="2026-10-29">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/ice-agenzia.png" alt="ICE-Agenzia" loading="lazy" width="300" height="169" decoding="async">
-                                <span class="event-card__status">Upcoming</span>
+                                <span class="event-card__status">Past</span>
                             </span>
                             <span class="event-card__name">Italy-Canada Business Forum 2026</span>
                             <span class="event-card__where">Toronto · 29 October 2026</span>
-                            <span class="event-card__role">Attending with ICE-Agenzia (ITA)</span>
+                            <span class="event-card__role">Participation with ICE-Agenzia (ITA)</span>
                         </a>
                     </li>
                     <li>
                         <a class="event-card" href="https://www.aetexpo.it/en/vicenza" target="_blank" rel="noopener" data-until="2026-10-29">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/aet-automation-testing.svg" alt="A&amp;T Automation &amp; Testing" loading="lazy" width="1103" height="218" decoding="async">
-                                <span class="event-card__status">Upcoming</span>
+                                <span class="event-card__status">Past</span>
                             </span>
                             <span class="event-card__name">A&amp;T Vicenza 2026</span>
                             <span class="event-card__where">Vicenza Expo Centre · 27-29 October 2026</span>
@@ -594,7 +626,7 @@
                         <a class="event-card" href="https://www.aifestival.it/" target="_blank" rel="noopener" data-until="2026-01-22">
                             <span class="event-card__logo">
                                 <img src="/img/eventi/fiere/ai-festival.png" alt="AI Festival" loading="lazy" width="720" height="243" decoding="async">
-                                <span class="event-card__status">Upcoming</span>
+                                <span class="event-card__status">Past</span>
                             </span>
                             <span class="event-card__name">AI Festival 2026</span>
                             <span class="event-card__where">Bocconi University, Milan · 21-22 January 2026</span>
@@ -603,14 +635,6 @@
                     </li>
                 </ul>
             </div>
-            <script>
-                (function () {
-                    var today = new Date().toISOString().slice(0, 10);
-                    document.querySelectorAll('.event-card[data-until]').forEach(function (card) {
-                        if (card.getAttribute('data-until') >= today) { card.classList.add('is-upcoming'); }
-                    });
-                })();
-            </script>
         </div>
     </section>
 
@@ -674,7 +698,7 @@
                     <a class="event-card" href="https://codeweek.eu/view/1522563/dalla-risposta-ai-allazione-costruisci-un-flusso-che-puoi-controllare" target="_blank" rel="noopener" data-until="2026-10-22">
                         <span class="event-card__logo">
                             <img src="/img/iniziative-ue/eu-code-week.svg" alt="EU Code Week" loading="lazy" width="329" height="78" decoding="async">
-                            <span class="event-card__status">Upcoming</span>
+                            <span class="event-card__status">Past</span>
                         </span>
                         <span class="event-card__name">EU Code Week 2026</span>
                         <span class="event-card__where">Official activity · online · 22 October 2026, 17:00</span>
@@ -806,40 +830,6 @@
         </div>
     </section>
 
-    <!-- Services Overview -->
-    <section id="services" class="services-overview">
-        <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <div class="services-grid">
-                <a href="/en/consulting.html" class="service-card" data-service="consulting">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                    </div>
-                    <h3>AI Consulting</h3>
-                    <p>We map and measure the process as it is, rank use cases by priority and feasibility, and set a roadmap that starts from the systems already in use.</p>
-                    <span class="service-link">Service details <span aria-hidden="true">→</span></span>
-                </a>
-                <a href="/en/training.html" class="service-card" data-service="training">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                    </div>
-                    <h3>AI Training</h3>
-                    <p>Practical courses for teams and managers, in person or online, with examples taken from their own work and methods that stay with the company after the course.</p>
-                    <span class="service-link">Service details <span aria-hidden="true">→</span></span>
-                </a>
-                <a href="/en/products.html" class="service-card" data-service="product">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                    </div>
-                    <h3>AI Products</h3>
-                    <p>AI agents for marketing, sales and customer service, connected to CRM and management software via API. On critical steps the agent proposes and a person decides.</p>
-                    <span class="service-link">Service details <span aria-hidden="true">→</span></span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-
     <!-- Courses Section -->
     <section class="courses-section">
         <div class="container">
@@ -946,8 +936,8 @@
         <div class="events-hero-container">
             <div class="events-hero-content">
                 <h2 class="events-hero-title"><span class="highlight">Niuexa</span> evenings in Milan</h2>
-                <p class="events-hero-subtitle">Evenings on AI in business at the Libera office, Via Rutilia 10/8, at 5:30 pm. Real processes, with time for questions. Talks are in Italian.</p>
-                <a href="/en/events.html" class="btn btn-primary btn-large">See the dates</a>
+                <p class="events-hero-subtitle">The autumn 2026 series has ended. Explore the three sessions on AI search, business processes and marketing.</p>
+                <a href="/en/events.html" class="btn btn-primary btn-large">Explore past meetings</a>
             </div>
         </div>
     </section>

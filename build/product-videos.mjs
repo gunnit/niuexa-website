@@ -155,7 +155,7 @@ page({
   main: `<div class="catalog-wrap" id="products">
       <header class="catalog-intro">
         <h1>Prodotti <span>AI</span> per le aziende</h1>
-        <p>Scopri le ${products.length} soluzioni Niuexa. Scegli un prodotto per vedere come funziona.</p>
+        <p>Le ${products.length} soluzioni Niuexa coprono vendite, marketing, assistenza e processi aziendali. Scegli un prodotto per vedere la demo e leggere come funziona.</p>
       </header>
       <nav class="catalog-index" aria-label="Vai al prodotto">
         ${products.map(p => `<a href="#${p.id}">${escape(p.short || p.name)}</a>`).join('\n        ')}

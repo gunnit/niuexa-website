@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {EVENTS} from '../build/event-content.mjs';
+import {renderEventCards} from '../build/render-event-cards.mjs';
 import {refreshDispatch} from '../build/dispatch-event-refresh.mjs';
 const root=resolve(import.meta.dirname,'..');
 const head='a'.repeat(40), parent='b'.repeat(40), live='c'.repeat(40);
@@ -37,6 +38,7 @@ test('scheduled dispatch is pinned to the checked SHA even if master moves',()=>
  assert.match(workflow('github-pages.yml'),/if: .*inputs\.indexnow_expected == '' \|\| inputs\.indexnow_expected == github\.sha/);
  assert.match(workflow('github-pages.yml'),/inputs\.indexnow_expected != github\.sha && format\('stale-refresh-\{0\}', github\.run_id\)/);
 });
+const cardPages=['en/index.html','riconoscimenti.html','en/recognition.html'];
 // Render the event pages as of a given day into a scratch copy; the committed pages are never touched.
 function renderAs(today,{hub}={}){
  const dir=mkdtempSync(join(tmpdir(),'events-'));
@@ -44,7 +46,8 @@ function renderAs(today,{hub}={}){
   mkdirSync(join(dir,'eventi-ai-aziende'));
   copyFileSync(join(root,'eventi-ai-aziende/index.html'),join(dir,'eventi-ai-aziende/index.html'));
   if(hub) writeFileSync(join(dir,'eventi-ai-aziende/index.html'),hub(readFileSync(join(dir,'eventi-ai-aziende/index.html'),'utf8')));
-  for(const f of ['sitemap.xml','llms.txt']) copyFileSync(join(root,f),join(dir,f));
+  mkdirSync(join(dir,'en'));
+  for(const f of ['sitemap.xml','llms.txt',...cardPages]) copyFileSync(join(root,f),join(dir,f));
   execFileSync(process.execPath,['build/render-events.mjs',`--today=${today}`],{cwd:root,env:{...process.env,EVENTS_ROOT:dir},stdio:'pipe'});
  } catch(error) {rmSync(dir,{recursive:true,force:true});throw error;} // a failed render leaves nothing behind
  const read=p=>readFileSync(join(dir,p),'utf8');
@@ -72,6 +75,7 @@ for(const [today,openDates] of states) test(`as of ${today} the pages offer exac
   assert.ok(r.hub.includes(`<div class="next-date"><span>${next?'PROSSIMO APPUNTAMENTO':'ULTIMO INCONTRO DEL CICLO'}</span><time datetime="${shown.date}T17:30:00${shown.offset}">${shown.label}</time>`));
   assert.ok(r.hub.includes(`<span id="selected-date">${next?next.label:'Richieste chiuse'}</span>`));
   assert.equal(r.hub.includes('Gli incontri d’autunno<br>si sono conclusi.'),!next);
+  assert.equal(r.hub.includes('Il ciclo si è concluso.'),!next);
   // Once no date is open, nothing on the hub or in llms.txt may still invite a request.
   for(const invite of ['Invia la tua richiesta di partecipazione.','Richiedi la partecipazione.','Nel modulo di questa pagina puoi scegliere','Scegli una data e inserisci','PRIMA DI INCONTRARCI','Dove si svolgono gli incontri','La tua partecipazione','LA TUA PARTECIPAZIONE','Vai al modulo','Questa pagina raccoglie richieste'])
    assert.equal(r.hub.includes(invite),Boolean(next),invite);
@@ -101,6 +105,42 @@ for(const [today,openDates] of states) test(`as of ${today} the pages offer exac
   }
   assert.equal(r.read('llm.txt'),r.read('llms.txt'));
  } finally {rmSync(r.dir,{recursive:true,force:true});}
+});
+test('dated cards roll over after the last day in Milan in the HTML published by the refresh',()=>{
+ const onDate=renderAs('2027-01-09'), after=renderAs('2027-01-10');
+ try {
+  for(const file of cardPages){
+   const label=file.startsWith('en/')?'Upcoming':'Prossimo';
+   const committed=readFileSync(join(root,file),'utf8');
+   for(const card of committed.matchAll(/data-until="2026-[^"]+"[\s\S]*?<\/a>/g)) assert.ok(!card[0].includes(label),file);
+   for(const [render,date] of [[onDate,'2027-01-09'],[after,'2027-01-10']]){
+    const html=render.read(file);
+    const cards=[...html.matchAll(/<a class="event-card( is-upcoming)?" [^>]*data-until="([^"]+)"[\s\S]*?<\/a>/g)];
+    assert.ok(cards.some(m=>m[2]==='2027-01-09'),file);
+    for(const [card,active,until] of cards){
+     assert.equal(!!active,until>=date,`${file} ${until}`);
+     assert.equal(card.includes(`<span class="event-card__status">${label}</span>`),until>=date,`${file} ${until}`);
+    }
+    assert.equal(renderEventCards(html,date,file),html,'a second render must not change the page');
+   }
+   assert.throws(()=>renderEventCards(committed.replace('event-card__status','missing-status'),'2027-01-10',file),/missing event badge/);
+  }
+ } finally {rmSync(onDate.dir,{recursive:true,force:true});rmSync(after.dir,{recursive:true,force:true});}
+});
+test('closed series and Code Week give visitors useful next steps with JavaScript off',()=>{
+ const page=file=>readFileSync(join(root,file),'utf8');
+ assert.doesNotMatch(page('index.html'),/Vedi le prossime date/);
+ assert.doesNotMatch(page('en/index.html'),/See the dates/);
+ const archive=page('en/events.html');
+ assert.match(archive,/registration is closed/);
+ assert.doesNotMatch(archive,/Pick a date|Request a place|#registration|signals-register/i);
+ for(const {slug} of EVENTS) assert.ok(archive.includes(`href="/eventi-ai-aziende/${slug}/"`),slug);
+ assert.match(page('eventi-ai-aziende/index.html'),/href="\/code-week-ai-2026\.html/);
+ const workshop=page('code-week-ai-2026.html');
+ assert.match(workshop,/ISCRIZIONI CHIUSE/);
+ assert.doesNotMatch(workshop,/<form\b|code-week-registration\.mjs|EventScheduled/);
+ assert.match(workshop,/href="#scheda"[\s\S]*id="scheda"/);
+ assert.match(workshop,/href="\/corsi-ai-in-pratica\.html"/);
 });
 test('the render fails instead of skipping a hub block it can no longer find',()=>{
  assert.throws(()=>renderAs('2026-10-07',{hub:h=>h.replace('<div class="next-date">','<div class="next-dates">')}),/no match/);

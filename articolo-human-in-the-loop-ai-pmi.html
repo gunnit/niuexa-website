@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
     <link rel="stylesheet" href="article-visuals.css?v=20260812">
 
     <script type="application/ld+json">
@@ -151,6 +151,7 @@
                     <div class="tutorial-badge">AI Governance Operativa</div>
                     <h1>Human-in-the-Loop per PMI: come progettare il controllo umano dell’AI</h1>
                     <p class="tutorial-description">Non basta “mettere una persona nel processo”. Bisogna stabilire quando l’AI può agire, quando deve chiedere conferma e quando deve fermarsi. Questa guida propone una matrice pratica per workflow e AI agent.</p>
+                    <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                     <div class="tutorial-stats"><span class="stat">10 minuti di lettura</span><span class="stat">Per CEO, COO e responsabili di processo</span><span class="stat">Framework operativo</span><span class="stat">Aggiornato il <time datetime="2026-10-05">5 ottobre 2026</time></span></div>
                 </div>
             </div>
@@ -158,25 +159,44 @@
 
         <article class="tutorial-content">
             <div class="container"><div class="content-wrapper">
+
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#il-controllo-umano">Il controllo umano</a></li>
+                            <li><a href="#quattro-livelli-di-autonomia">Quattro livelli di autonomia</a></li>
+                            <li><a href="#gestione-delle-eccezioni">Gestione delle eccezioni</a></li>
+                            <li><a href="#il-flusso-di-controllo">Il flusso di controllo</a></li>
+                            <li><a href="#ruoli-nelle-pmi">Ruoli nelle PMI</a></li>
+                            <li><a href="#kpi">KPI</a></li>
+                            <li><a href="#checklist">Checklist</a></li>
+                            <li><a href="#fonti">Fonti</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
+                <section class="content-section quick-answer">
+                    <h2 id="in-sintesi">Risposta rapida: cos’è il human-in-the-loop?</h2>
+                    <p>Il <strong>human-in-the-loop</strong> (HITL) è un modello operativo in cui una persona interviene in punti definiti del ciclo decisionale dell’AI per approvare, correggere, sospendere o sostituire un’azione. Non significa revisionare manualmente tutto. Significa assegnare un livello di autonomia proporzionato al rischio: esecuzione automatica per attività a basso impatto e facilmente reversibili; controllo a campione per output standard; approvazione preventiva o blocco per decisioni con effetti rilevanti su persone, denaro, sicurezza o obblighi.</p>
+                </section>
+
                 <figure class="article-visual article-visual-hero">
                     <img src="img/articles/human-in-the-loop-ai-pmi/human-in-the-loop-ai-pmi-og.png" alt="Matrice Niuexa per decidere il livello di controllo umano in un workflow AI" width="1200" height="630" loading="eager" decoding="async">
                     <figcaption>Il controllo umano efficace è progettato nel workflow: non aggiunto alla fine come controllo generico.</figcaption>
                 </figure>
 
-                <section class="content-section quick-answer">
-                    <h2>Risposta rapida: cos’è il human-in-the-loop?</h2>
-                    <p>Il <strong>human-in-the-loop</strong> (HITL) è un modello operativo in cui una persona interviene in punti definiti del ciclo decisionale dell’AI per approvare, correggere, sospendere o sostituire un’azione. Non significa revisionare manualmente tutto. Significa assegnare un livello di autonomia proporzionato al rischio: esecuzione automatica per attività a basso impatto e facilmente reversibili; controllo a campione per output standard; approvazione preventiva o blocco per decisioni con effetti rilevanti su persone, denaro, sicurezza o obblighi.</p>
-                </section>
-
                 <section class="content-section">
-                    <h2>Perché “un umano controllerà” non è un controllo</h2>
+                    <h2 id="il-controllo-umano">Perché “un umano controllerà” non è un controllo</h2>
                     <p>Molti progetti AI dichiarano di avere supervisione umana, ma non specificano chi deve controllare, con quali informazioni, entro quanto tempo e con quale autorità. Il risultato è una falsa sicurezza: l’operatore vede l’output troppo tardi, non comprende perché sia stato prodotto oppure conferma quasi tutto per velocità.</p>
                     <p>Il NIST AI Risk Management Framework sottolinea che ruoli e responsabilità nelle configurazioni uomo-AI devono essere chiaramente definiti. Evidenzia inoltre che l’interazione non è automaticamente migliore della decisione umana o dell’AI presa separatamente: in alcune condizioni l’AI può amplificare bias umani. La supervisione, quindi, deve essere <strong>competente, informata e realmente azionabile</strong>.</p>
                     <p>Per una PMI questo non richiede un comitato complesso. Richiede cinque decisioni operative: quale evento attiva la revisione, chi è il revisore, quali prove vede, quali azioni può compiere e come viene registrato l’esito.</p>
                 </section>
 
                 <section class="content-section">
-                    <h2>La matrice Niuexa: quattro livelli di autonomia</h2>
+                    <h2 id="quattro-livelli-di-autonomia">La matrice Niuexa: quattro livelli di autonomia</h2>
                     <figure class="article-visual article-diagram">
                         <img src="img/articles/human-in-the-loop-ai-pmi/matrice-autonomia-controllo.svg" alt="Quattro livelli di autonomia AI in base a impatto e reversibilità" width="1200" height="760" loading="eager" decoding="async">
                         <figcaption>La matrice combina impatto dell’errore e reversibilità dell’azione. Più l’impatto cresce e la reversibilità diminuisce, più il controllo deve precedere l’azione.</figcaption>
@@ -194,7 +214,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>Come progettare l’escalation in sei passaggi</h2>
+                    <h2 id="gestione-delle-eccezioni">Come progettare l’escalation in sei passaggi</h2>
                     <h3>1. Definire l’unità di lavoro</h3>
                     <p>Evita obiettivi vaghi come “controllare il chatbot”. Definisci un oggetto verificabile: una risposta, una riga estratta, un ticket classificato, un preventivo o un aggiornamento nel CRM.</p>
                     <h3>2. Elencare gli errori che contano</h3>
@@ -210,7 +230,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>Il workflow di controllo: dall’output all’apprendimento</h2>
+                    <h2 id="il-flusso-di-controllo">Il workflow di controllo: dall’output all’apprendimento</h2>
                     <figure class="article-visual article-diagram">
                         <img src="img/articles/human-in-the-loop-ai-pmi/workflow-escalation-ai.svg" alt="Workflow di escalation AI con controlli automatici, revisione umana e feedback" width="1200" height="650" loading="eager" decoding="async">
                         <figcaption>Un’escalation ben progettata non è un vicolo cieco: produce un esito operativo e un feedback utilizzabile per migliorare regole, dati e istruzioni.</figcaption>
@@ -219,7 +239,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>Ruoli minimi per una PMI</h2>
+                    <h2 id="ruoli-nelle-pmi">Ruoli minimi per una PMI</h2>
                     <ul>
                         <li><strong>Process owner:</strong> risponde del risultato del workflow e stabilisce limiti, KPI e priorità.</li>
                         <li><strong>Revisore operativo:</strong> conosce il lavoro e può approvare o correggere l’output.</li>
@@ -230,7 +250,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>KPI: misurare il controllo, non solo la velocità</h2>
+                    <h2 id="kpi">KPI: misurare il controllo, non solo la velocità</h2>
                     <ul>
                         <li><strong>Tasso di escalation:</strong> quota di casi inviati a revisione; deve essere interpretata insieme alla qualità.</li>
                         <li><strong>Tasso di override:</strong> quante proposte vengono modificate o rifiutate e per quali motivi.</li>
@@ -243,7 +263,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>Checklist prima del go-live</h2>
+                    <h2 id="checklist">Checklist prima del go-live</h2>
                     <ol>
                         <li>L’unità di lavoro e l’azione dell’AI sono definite?</li>
                         <li>Impatto e reversibilità degli errori sono classificati?</li>
@@ -258,7 +278,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>Fonti e perimetro</h2>
+                    <h2 id="fonti">Fonti e perimetro</h2>
                     <p>Questa guida traduce principi pubblici in un modello operativo per PMI. Le fonti principali sono:</p>
                     <ul>
                         <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST, AI Risk Management Framework</a>, framework volontario per integrare l’affidabilità nella progettazione, nell’uso e nella valutazione dei sistemi AI.</li>
@@ -270,7 +290,7 @@
                 </section>
 
                 <section class="content-section faq-section">
-                    <h2>FAQ sul human-in-the-loop</h2>
+                    <h2 id="domande-frequenti">FAQ sul human-in-the-loop</h2>
                     <div class="faq-item"><h3>Cos’è il human-in-the-loop nell’AI?</h3><p>È un modello in cui una persona controlla, approva, corregge o interrompe decisioni e azioni AI in punti precisi del workflow.</p></div>
                     <div class="faq-item"><h3>Serve sempre una revisione umana?</h3><p>No. Il controllo deve essere proporzionato a impatto, reversibilità, qualità dei dati e capacità di rilevare l’errore.</p></div>
                     <div class="faq-item"><h3>Quali decisioni non dovrebbero essere automatiche?</h3><p>Quelle con effetti significativi su persone, denaro, sicurezza, diritti o obblighi richiedono normalmente una decisione umana competente e tracciabile.</p></div>
@@ -279,7 +299,7 @@
                 </section>
 
                 <section class="content-section">
-                    <h2>Approfondimenti correlati</h2>
+                    <h2 id="approfondimenti">Approfondimenti correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-ai-workflow-operativi-enterprise.html" class="related-card"><span class="related-category">AI Automation</span><h3>AI nei workflow operativi: dal pilot al valore misurabile</h3></a>
                         <a href="articolo-rischi-ai-azienda.html" class="related-card"><span class="related-category">AI Risk</span><h3>I rischi principali dell’AI in azienda e come mitigarli</h3></a>
@@ -291,7 +311,7 @@
         </article>
 
         <section class="cta-section"><div class="container">
-            <h2>Chi decide sulle eccezioni nei tuoi workflow AI?</h2>
+            <h2 id="cta">Chi decide sulle eccezioni nei tuoi workflow AI?</h2>
             <p>Nei nostri progetti l’agente propone e la persona decide: le eccezioni vanno a una persona, mai direttamente nel gestionale o nel CRM. Raccontaci la tua esigenza e, nella prima chiamata di 30 minuti, gratuita, guardiamo insieme dove serve il controllo.</p>
             <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>
             <a href="consulting.html" class="btn btn-secondary" style="margin-left:15px;">Come lavoriamo</a>

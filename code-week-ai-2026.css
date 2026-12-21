@@ -4,9 +4,11 @@
 .cw-facts dt{color:var(--mint);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:7px}
 .cw-facts dd{margin:0;font-size:14px;line-height:1.7}
 .code-week-page .form-intro{max-width:none}
-.cw-checkbox{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-weight:400}
-.cw-checkbox input{width:18px;min-height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:var(--teal)}
-.cw-checkbox>span{float:none;font-size:12px;color:var(--ink)}
+.cw-review{padding-left:1.25rem;margin:1.5rem 0}
+.cw-review li{padding:.6rem 0;border-top:1px solid var(--line)}
+.cw-review li::marker{color:var(--teal);font-weight:600}
+.cw-open{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:2rem;background:var(--teal);color:white;text-decoration:none;font-weight:600}
+.cw-open:hover,.cw-open:focus-visible{background:#095D5B}
 .cw-section{max-width:1268px;padding:72px 6%;margin:auto}
 .cw-two-columns{display:grid;grid-template-columns:1fr 1fr;gap:10%}
 .cw-section .eyebrow{color:var(--teal);margin-bottom:20px}
@@ -37,5 +39,7 @@
   .cw-worksheet{padding:22px}
   .cw-facts{gap:20px}
   .code-week-page .hero-inner{padding-top:38px}
+  .code-week-page .editorial{margin-bottom:32px}
+  .code-week-page .header{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.code-week-page *{scroll-behavior:auto!important;transition:none!important}}

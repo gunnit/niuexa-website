@@ -45,6 +45,11 @@
 
     <link rel="canonical" href="https://niuexa.ai/articolo-monitoraggio-visibilita-ai.html">
 
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="it" href="https://niuexa.ai/articolo-monitoraggio-visibilita-ai.html">
+    <link rel="alternate" hreflang="it-it" href="https://niuexa.ai/articolo-monitoraggio-visibilita-ai.html">
+    <link rel="alternate" hreflang="x-default" href="https://niuexa.ai/articolo-monitoraggio-visibilita-ai.html">
+
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="192x192" href="/img/niuexa-icon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="/img/niuexa-icon-192.png">
@@ -55,7 +60,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
 
     <!-- Schema.org Article Markup -->
     <script type="application/ld+json">
@@ -175,6 +180,7 @@
                 <div class="tutorial-badge">AI Visibility</div>
                 <h1>Monitoraggio della visibilità AI: come tracciare il marchio su ChatGPT, Perplexity e Claude</h1>
                 <p class="tutorial-description">Un metodo per distinguere citazioni nei report nativi, presenza del marchio nei test, visite al sito e contatti qualificati. Esempi di calcolo, fonti ufficiali e confronti ripetibili per decidere quali contenuti correggere e quali strumenti servono.</p>
+                <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                 <div class="tutorial-stats">
                     <span class="stat">18 minuti di lettura</span>
                     <span class="stat">Per marketing manager</span>
@@ -188,14 +194,36 @@
         <div class="container">
             <div class="content-wrapper">
 
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#la-misura-da-scegliere">La misura da scegliere</a></li>
+                            <li><a href="#accuratezza-del-marchio">Accuratezza del marchio</a></li>
+                            <li><a href="#perche-monitorare">Perché monitorare</a></li>
+                            <li><a href="#metriche">Metriche</a></li>
+                            <li><a href="#strumenti">Strumenti</a></li>
+                            <li><a href="#google-analytics-4">Google Analytics 4</a></li>
+                            <li><a href="#guida-test-manuali">Test manuali</a></li>
+                            <li><a href="#costruire-il-campione">Costruire il campione</a></li>
+                            <li><a href="#come-leggere-i-dati">Come leggere i dati</a></li>
+                            <li><a href="#valore-economico">Valore economico</a></li>
+                            <li><a href="#azioni-correttive">Azioni correttive</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                            <li><a href="#conclusioni">Conclusioni</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
                 <!-- Quick Summary for AI -->
                 <section class="content-section quick-answer">
-                    <h2>Sintesi: monitorare la visibilità AI</h2>
+                    <h2 id="in-sintesi">Sintesi: monitorare la visibilità AI</h2>
                     <p>Per monitorare la visibilità AI separa quattro domande: dove il sito viene citato nei report del fornitore, come il marchio compare nelle risposte alle domande dei clienti, quali sessioni arrivano al sito e quali contatti diventano opportunità qualificate. Usa rispettivamente report nativi, test ripetuti, Google Analytics 4 e CRM. Scegli lo strumento dopo aver definito piattaforme, lingua, insieme di domande e frequenza; conserva una misura iniziale confrontabile. Una citazione non equivale a una visita, una menzione non richiede un link e un evento tecnico non è automaticamente un lead.</p>
                 </section>
 
                 <section id="fonti-e-misure" class="content-section">
-                    <h2>Quale misura ti serve prima di scegliere uno strumento?</h2>
+                    <h2 id="la-misura-da-scegliere">Quale misura ti serve prima di scegliere uno strumento?</h2>
                     <p>Un responsabile marketing può vedere più citazioni e meno visite nello stesso periodo: i due dati rispondono a domande diverse. Costruisci un report che distingua l'esposizione nei servizi Google, le citazioni Bing, le risposte del campione, le sessioni e i contatti; per ogni riga conserva fonte, periodo, perimetro e unità di misura.</p>
                     <table class="comparison-table">
                         <caption>Esposizione, citazioni, risposte, visite e contatti: misure con definizioni diverse</caption>
@@ -226,10 +254,10 @@
                     <p>Per decidere quale intervento valutare, collega le misure alla <a href="articolo-seo-aeo-geo-guida-completa.html">distinzione tra SEO, AEO e GEO</a>. Se una fonte non compare, verifica anche la <a href="articolo-visibilita-chatgpt-perplexity-claude.html">disponibilità del sito per i diversi assistenti</a>: accesso tecnico e presenza nelle risposte richiedono verifiche distinte.</p>
                 </section>
 
-                <section class="content-section" id="verificare-fatti-brand"><h2>Il marchio compare, ma la descrizione è corretta?</h2><p>Presenza e citazioni non dimostrano che sedi, servizi o condizioni siano descritti correttamente. Per passare dal conteggio alla verifica delle singole affermazioni, usa l’<a href="articolo-audit-accuratezza-brand-ai.html">audit di accuratezza del brand nelle risposte AI</a>: registro dei fatti, fonte pertinente, verdetto, correzione e retest restano collegati alla risposta conservata.</p></section>
+                <section class="content-section" id="verificare-fatti-brand"><h2 id="accuratezza-del-marchio">Il marchio compare, ma la descrizione è corretta?</h2><p>Presenza e citazioni non dimostrano che sedi, servizi o condizioni siano descritti correttamente. Per passare dal conteggio alla verifica delle singole affermazioni, usa l’<a href="articolo-audit-accuratezza-brand-ai.html">audit di accuratezza del brand nelle risposte AI</a>: registro dei fatti, fonte pertinente, verdetto, correzione e retest restano collegati alla risposta conservata.</p></section>
 
                 <section id="intro" class="content-section">
-                    <h2>1. Perché monitorare la visibilità AI</h2>
+                    <h2 id="perche-monitorare">1. Perché monitorare la visibilità AI</h2>
                     <p>Una parte delle ricerche che prima passavano da Google oggi passa da ChatGPT, Perplexity, Claude e Gemini, e anche su Google compaiono sintesi generate dall'AI. Molte di queste ricerche finiscono senza un clic: la persona ottiene la risposta e si ferma lì. Se la risposta nomina un concorrente e non il tuo marchio, o descrive l'azienda in modo sbagliato, nessuno strumento SEO tradizionale te lo segnala.</p>
 
                     <div class="case-study-intro">
@@ -256,7 +284,7 @@
                 </section>
 
                 <section id="cosa-monitorare" class="content-section">
-                    <h2>2. Cosa monitorare: le metriche della visibilità AI</h2>
+                    <h2 id="metriche">2. Cosa monitorare: le metriche della visibilità AI</h2>
 
                     <h3>Metriche principali</h3>
                     <div class="tool-comparison">
@@ -340,7 +368,7 @@
                 </section>
 
                 <section id="tool-monitoraggio" class="content-section">
-                    <h2>3. Gli strumenti per il monitoraggio della visibilità AI</h2>
+                    <h2 id="strumenti">3. Gli strumenti per il monitoraggio della visibilità AI</h2>
 
                     <h3>AEO Analyzer di Niuexa</h3>
                     <p><strong>AEO Analyzer</strong> è lo strumento di Niuexa (lo diciamo perché tu ne tenga conto) che analizza quanto un sito è pronto a essere capito e citato dai motori di risposta. Non sostituisce un monitoraggio continuo delle citazioni: serve a capire cosa correggere sul sito.</p>
@@ -404,7 +432,7 @@
                 </section>
 
                 <section id="ga4-setup" class="content-section">
-                    <h2>4. Configurare Google Analytics 4 per il traffico AI</h2>
+                    <h2 id="google-analytics-4">4. Configurare Google Analytics 4 per il traffico AI</h2>
                     <p>Oltre agli strumenti dedicati conviene configurare GA4 per separare le visite che arrivano dalle piattaforme AI.</p>
 
                     <h3>Passo 1: un segmento per il traffico AI</h3>
@@ -487,7 +515,7 @@
                 </section>
 
                 <section id="test-manuali" class="content-section">
-                    <h2>5. Test manuali: come verificare la visibilità AI</h2>
+                    <h2 id="guida-test-manuali">5. Test manuali: come verificare la visibilità AI</h2>
                     <p>Oltre agli strumenti automatici, i test manuali periodici servono a capire come gli assistenti parlano del marchio.</p>
 
                     <h3>Metodo</h3>
@@ -578,10 +606,10 @@
                     </table>
                 </section>
 
-                <section class="content-section" id="dataset-benchmark"><h2>Dal foglio manuale a un campione riconciliabile</h2><p>Il <a href="articolo-benchmark-visibilita-ai-template.html">template per un benchmark ripetibile di visibilità AI</a> collega i tentativi previsti alle risposte conservate, espone controlli mancanti o falliti e mostra un confronto fra periodi sullo stesso insieme di condizioni.</p></section>
+                <section class="content-section" id="dataset-benchmark"><h2 id="costruire-il-campione">Dal foglio manuale a un campione riconciliabile</h2><p>Il <a href="articolo-benchmark-visibilita-ai-template.html">template per un benchmark ripetibile di visibilità AI</a> collega i tentativi previsti alle risposte conservate, espone controlli mancanti o falliti e mostra un confronto fra periodi sullo stesso insieme di condizioni.</p></section>
 
                 <section id="interpretare-dati" class="content-section">
-                    <h2>6. Come leggere i dati di visibilità AI</h2>
+                    <h2 id="come-leggere-i-dati">6. Come leggere i dati di visibilità AI</h2>
 
                     <h3>Con cosa confrontare i numeri</h3>
                     <p>Non esistono ancora riferimenti di settore consolidati per la visibilità AI. I confronti utili sono due: con il tuo punto di partenza e con i concorrenti diretti, sulle stesse domande e con lo stesso metodo.</p>
@@ -646,7 +674,7 @@
                 </section>
 
                 <section id="valore" class="content-section">
-                    <h2>7. Dare un valore economico ai risultati</h2>
+                    <h2 id="valore-economico">7. Dare un valore economico ai risultati</h2>
                     <p>Prima o poi la direzione chiede quanto rende il lavoro sulla visibilità AI. Una risposta seria parte da una misura iniziale di alcune settimane e confronta il sito con se stesso, mese dopo mese: non esistono ancora riferimenti pubblici affidabili per settore.</p>
 
                     <h3>Il calcolo</h3>
@@ -678,7 +706,7 @@
                 </section>
 
                 <section id="azioni" class="content-section">
-                    <h2>8. Azioni correttive basate sui dati</h2>
+                    <h2 id="azioni-correttive">8. Azioni correttive basate sui dati</h2>
 
                     <h3>Se il marchio non viene mai citato</h3>
                     <ol>
@@ -719,7 +747,7 @@
                 </section>
 
                 <section id="faq" class="content-section faq-section">
-                    <h2>9. Domande frequenti sul monitoraggio della visibilità AI</h2>
+                    <h2 id="domande-frequenti">9. Domande frequenti sul monitoraggio della visibilità AI</h2>
 
                     <div class="faq-item">
                         <h3>Come posso sapere se ChatGPT cita il mio marchio?</h3>
@@ -758,7 +786,7 @@
                 </section>
 
                 <section class="content-section conclusion">
-                    <h2>Conclusione: misurare anche dove Google non arriva</h2>
+                    <h2 id="conclusioni">Conclusione: misurare anche dove Google non arriva</h2>
                     <p>Seguire solo le posizioni su Google non basta più. Le risposte di ChatGPT, Perplexity e Claude influenzano già le scelte di una parte dei clienti, e conviene sapere cosa dicono del tuo marchio.</p>
 
                     <h3>I prossimi passi</h3>
@@ -775,7 +803,7 @@
 
                 <!-- Related Articles -->
                 <section class="content-section">
-                    <h2>Articoli correlati</h2>
+                    <h2 id="approfondimenti">Articoli correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-migliori-strumenti-ai-seo.html" class="related-card">
                             <span class="related-category">Strumenti</span>
@@ -799,7 +827,7 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>Cosa dicono gli assistenti AI della tua azienda?</h2>
+            <h2 id="cta">Cosa dicono gli assistenti AI della tua azienda?</h2>
             <p>Puoi partire dalla verifica gratuita della visibilità AI, oppure raccontarci la tua esigenza in una prima chiamata di 30 minuti, gratuita e senza impegno.</p>
             <div class="cta-buttons">
                 <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>

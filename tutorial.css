@@ -1,25 +1,33 @@
 /* Tutorial Detail Page Styles */
 
-/* Tutorial Header */
-.tutorial-header {
-    background: var(--gradient-cta);
-    padding: 120px 0 60px;
-    color: white;
-    position: relative;
+/* Shared reading header for guides, tutorials and research. */
+.tutorial-header,
+.tutorial-hero {
+    background: #0d2131;
+    padding: clamp(5rem, 7vw, 6rem) 0 clamp(1.25rem, 3vw, 2rem);
+    color: #f6f8f7;
+    overflow-wrap: anywhere;
+}
+
+.tutorial-header > .container,
+.tutorial-hero > .container {
+    max-width: 1040px;
 }
 
 .breadcrumb {
-    margin-bottom: 2rem;
+    margin-bottom: 0.75rem;
     font-size: 0.9rem;
+    color: #cfdae0;
 }
 
-/* The two nested opacity: 0.8 rules multiplied to 0.64, which put these links
-   at 2.70:1 on the hero. Full-strength white, and the link is padded out to a
-   24px target since a breadcrumb row is a real tap zone (WCAG 2.5.8). */
-.breadcrumb a {
+.breadcrumb a,
+.article-meta a {
     color: var(--white);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.breadcrumb a {
     display: inline-flex;
     align-items: center;
     padding: 4px 2px;
@@ -27,56 +35,77 @@
 }
 
 .breadcrumb a:hover,
-.breadcrumb a:focus-visible {
+.breadcrumb a:focus-visible,
+.article-meta a:hover,
+.article-meta a:focus-visible {
     text-decoration-thickness: 2px;
 }
 
-.tutorial-badge {
+.tutorial-badge,
+.category-badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
+    color: #87dfc2;
+    font: 500 0.85rem/1.4 var(--font-primary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
-.tutorial-header h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
+.tutorial-badge,
+.tutorial-meta {
+    margin-bottom: 0.65rem;
+}
+
+.tutorial-header h1,
+.tutorial-hero h1 {
+    font: 500 clamp(1.95rem, 1.3rem + 2.5vw, 3.375rem)/1.1 var(--font-primary);
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.85rem;
 }
 
 .tutorial-description {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-    max-width: 800px;
+    color: #e1e9ed;
+    font-size: clamp(1.025rem, 1rem + 0.2vw, 1.15rem);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    max-width: 76ch;
+}
+
+.tutorial-stats,
+.tutorial-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #cfdae0;
 }
 
 .tutorial-stats {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
+    margin-top: 0.65rem;
 }
 
-.stat {
+.tutorial-stats .stat {
     display: flex;
     align-items: center;
-    /* Flex drops the whitespace text node between "Aggiornato il" and <time>;
-       the gap keeps the space. */
-    gap: 0.3em;
-    font-size: 0.95rem;
-    opacity: 0.9;
+    flex-wrap: wrap;
+    gap: 0 0.3em;
+    text-align: left;
 }
 
-.article-meta {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    font-size: 0.9rem;
-    opacity: 0.85;
+.article-meta,
+.tutorial-header .author-attribution {
+    font-size: 0.925rem;
+    line-height: 1.6;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    color: #e1e9ed;
+}
+
+.article-meta > span {
+    display: inline-block;
+    margin-inline-start: 0.75rem;
 }
 
 .article-meta address.author-info {
@@ -84,18 +113,11 @@
     margin-bottom: 0.3rem;
 }
 
-.article-meta a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.article-meta a:hover {
-    opacity: 1;
-}
-
-.article-meta time {
-    font-size: 0.85rem;
+@media (max-width: 480px) {
+    .article-meta > span {
+        display: block;
+        margin-inline-start: 0;
+    }
 }
 
 .page-meta.author-bio {
@@ -336,7 +358,8 @@
 
 /* Tutorial Content */
 .tutorial-content {
-    padding: 4rem 0;
+    background: #f6f8f7;
+    padding: clamp(1rem, 2.5vw, 1.75rem) 0 3rem;
 }
 
 .content-wrapper {
@@ -457,60 +480,67 @@ table.data-table {
     color: var(--medium-gray);
 }
 
-/* Table of contents — emitted on every generated article by build/build.mjs.
-   Section anchors are what an AI answer deep-links to when it cites a section. */
+/* A native disclosure keeps the first answer in reach with or without JS. */
 .article-toc {
-    margin: 0 0 3rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-    background: var(--light-gray);
-    border-left: 4px solid var(--primary-blue);
-    border-radius: 0 8px 8px 0;
+    margin: 0 0 1.25rem;
+    background: var(--white);
 }
 
-.article-toc h2 {
-    font-family: var(--font-primary);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue-text);
-    margin: 0 0 1rem;
-    padding: 0;
-    border-bottom: none;
+.article-toc summary {
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    min-height: 48px;
+    color: #0d2131;
+    font: 500 1.075rem/1.4 var(--font-primary);
+}
+
+.article-toc summary::marker {
+    color: var(--signal);
 }
 
 .article-toc ul {
     list-style: none;
     display: grid;
-    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    column-gap: 1.5rem;
     margin: 0;
-    padding: 0;
+    padding: 0 1.1rem 0.5rem;
 }
 
 .article-toc li {
     margin: 0;
-    line-height: 1.5;
+    border-top: 1px solid var(--border-light);
 }
 
 .article-toc a {
-    color: var(--dark-gray);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    color: var(--blue-text);
     font-size: 1rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
     text-decoration: none;
-    border-bottom: 1px solid transparent;
 }
 
 .article-toc a:hover,
-.article-toc a:focus-visible {
-    color: var(--blue-text);
-    border-bottom-color: var(--primary-blue);
+.article-toc summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.article-toc :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
 }
 
 /* The extractable answer: rendered first, covered by the speakable selector. */
 .content-section.quick-answer {
-    background: var(--light-gray);
-    border-radius: 10px;
-    padding: clamp(1.5rem, 4vw, 2rem);
-    margin-bottom: 3rem;
+    background: var(--white);
+    border-radius: 12px;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    margin-bottom: 2rem;
 }
 
 .content-section.quick-answer h2 {
@@ -838,36 +868,12 @@ table.data-table {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .tutorial-header {
-        padding: 100px 0 40px;
-    }
-    
-    .tutorial-header h1 {
-        font-size: 2.2rem;
-    }
-    
-    .tutorial-description {
-        font-size: 1.1rem;
-    }
-    
-    .tutorial-stats {
-        gap: 1rem;
-    }
-    
     .table-of-contents {
         padding: 2rem 0;
     }
     
     .toc-wrapper {
         padding: 1.5rem;
-    }
-    
-    .tutorial-content {
-        padding: 3rem 0;
-    }
-    
-    .content-wrapper {
-        padding: 0 1.25rem;
     }
     
     .content-section {
@@ -925,17 +931,8 @@ table.data-table {
 }
 
 @media (max-width: 480px) {
-    .tutorial-header h1 {
-        font-size: 1.8rem;
-    }
-    
     .content-section h2 {
         font-size: 1.6rem;
-    }
-    
-    .tutorial-stats {
-        flex-direction: column;
-        gap: 0.5rem;
     }
     
     .certification-cta {
@@ -971,70 +968,6 @@ table.data-table {
         padding: 1rem 1.5rem;
         font-size: 0.9rem;
     }
-}
-
-/* ========================================
-   Tutorial Hero (alias for tutorial-header)
-   ======================================== */
-.tutorial-hero {
-    background: var(--gradient-cta);
-    padding: 120px 0 60px;
-    color: white;
-    position: relative;
-}
-
-/* AA fix. White text over the bare --gradient-primary measures 4.61:1 at the
-   blue stop but 3.37:1 at the teal and 2.80:1 at the green, so the breadcrumb,
-   the meta row and the description were all failing on every tutorial and
-   article page. A 25% ink scrim deepens the gradient without changing its hue
-   and lifts the worst stop to 4.67:1. .tutorial-header and .tutorial-hero are
-   the same hero under two class names, so both carry it. */
-.tutorial-header::before,
-.tutorial-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(10, 26, 38, 0.25);
-    pointer-events: none;
-}
-
-.tutorial-header > *,
-.tutorial-hero > * {
-    position: relative;
-    z-index: 1;
-}
-
-.tutorial-hero h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-}
-
-/* Tutorial Meta (in hero) */
-.tutorial-meta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 1.5rem;
-}
-
-.category-badge {
-    display: inline-block;
-    /* A 20% white pill lifted its own backdrop to 4.05:1 under the label. An
-       ink pill darkens instead, so the white label reads at 8.9:1. */
-    background: rgba(10, 26, 38, 0.35);
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-}
-
-.reading-time,
-.last-updated {
-    font-size: 0.9rem;
 }
 
 /* ========================================
@@ -1455,18 +1388,6 @@ table.data-table {
    Mobile Responsive: New Components
    ======================================== */
 @media (max-width: 768px) {
-    .tutorial-hero {
-        padding: 100px 0 40px;
-    }
-
-    .tutorial-hero h1 {
-        font-size: 2.2rem;
-    }
-
-    .tutorial-meta {
-        gap: 0.5rem;
-    }
-
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1509,10 +1430,6 @@ table.data-table {
 }
 
 @media (max-width: 480px) {
-    .tutorial-hero h1 {
-        font-size: 1.8rem;
-    }
-
     .stats-grid {
         grid-template-columns: 1fr;
     }
@@ -1858,10 +1775,6 @@ table.data-table {
 }
 
 /* Header controls (print) added by tutorial.js */
-.tutorial-stats {
-    align-items: center;
-}
-
 .tutorial-action-btn {
     display: inline-flex;
     align-items: center;
@@ -2160,22 +2073,24 @@ table.comparison-table td {
     .back-to-top,
     .tutorial-action-btn,
     .social-share,
+    .article-toc,
     .cta-section,
     #cookie-banner {
         display: none !important;
     }
 
-    .tutorial-header {
+    .tutorial-header,
+    .tutorial-hero,
+    .tutorial-content {
         background: none;
-        color: var(--black);
         padding: 0 0 1rem;
     }
 
-    .tutorial-header h1,
-    .tutorial-description,
-    .tutorial-stats,
-    .breadcrumb a {
-        color: var(--black);
+    .tutorial-header,
+    .tutorial-header *,
+    .tutorial-hero,
+    .tutorial-hero * {
+        color: var(--black) !important;
     }
 
     .content-section {
