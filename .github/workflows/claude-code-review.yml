@@ -90,7 +90,6 @@ jobs:
         shell: python
         run: |
           import json, os, pathlib, re, sys
-          from http import HTTPStatus
 
           def fail(message):
               print("::error::" + message)
@@ -104,31 +103,69 @@ jobs:
           text = result.get("result") or ""
           if result.get("is_error") or os.environ["REVIEW_STATUS"] != "success":
               # Use only predefined messages. Never publish the execution log.
-              error = " ".join(str(result.get(k, "")) for k in ("result", "subtype", "errors"))
-              # Prefer the API status. In free text, ignore numbers in IDs and timings.
+              # Keep fields separate. A status or phrase must come from one message.
+              errors = result.get("errors") or []
+              fields = [text, result.get("subtype")]
+              for error in (errors if isinstance(errors, list) else [errors]):
+                  if isinstance(error, dict):
+                      fields.extend((error.get("type"), error.get("message")))
+                  else:
+                      fields.append(error)
+              lines = [line.strip().casefold() for field in fields if isinstance(field, str)
+                       for line in field.splitlines() if line.strip()]
+
+              # Accept complete status lines, not counts, timings or quoted examples.
+              reasons = {
+                  "401": "unauthorized", "403": "forbidden", "404": "not found",
+                  "429": "too many requests", "500": "internal server error", "502": "bad gateway",
+                  "503": "service unavailable", "504": "gateway timeout", "529": "overloaded",
+              }
+              prefix = re.compile(
+                  r"^(?:(?:http |api )?error|(?:http |request failed with )?status(?:[ _]code)?|http(?:/\d(?:\.\d)?)?)"
+                  r"(?:\s*[:=]\s*|\s+)")
+
+              def status_code(line):
+                  value, labelled = prefix.subn("", line)
+                  if labelled:
+                      # Claude can append JSON details to "API Error: 401".
+                      value = value.partition("{")[0].partition(": ")[0].strip()
+                  code, _, reason = value.partition(" ")
+                  if code in reasons and (not reason or reason.strip().removeprefix("- ") == reasons[code]):
+                      return code
+
+              turn_limit = "Claude exhausted the review turn limit."
               status = str(result.get("api_error_status") or "").strip()
-              if not re.fullmatch(r"[45]\d{2}", status):
-                  match = re.search(
-                      r"\b(?:HTTP(?:/\d(?:\.\d)?)?|status(?:[ _]code)?|error)\b\s*[:=]?\s*([45]\d{2})\b",
-                      error, re.I)
-                  # An unlabelled result must be a bare code or an exact HTTP status line.
-                  raw = str(text).strip().casefold()
-                  phrases = {f"{s.value} {s.phrase}".casefold(): str(s.value) for s in HTTPStatus}
-                  status = match.group(1) if match else phrases.get(raw, raw)
+              if not re.fullmatch(r"[45][0-9]{2}", status):
+                  if result.get("subtype") == "error_max_turns":
+                      fail(turn_limit)
+                  status = next(filter(None, map(status_code, lines)), None)
+
+              # Match complete failure phrases. Ignore any advice or details after them.
+              phrases = []
+              for line in lines:
+                  failure = re.sub(r"^(?:api )?error:\s*", "", line)
+                  phrases.append(re.split(r" · |: |[.!] ", failure, maxsplit=1)[0].rstrip(".!"))
               diagnostics = [
                   (("401",), r"invalid api key", "Claude authentication failed (401 or invalid key). Check CLAUDE_CODE_OAUTH_TOKEN."),
-                  ((), r"authentication|oauth|please run /login", "Claude authentication failed. Check CLAUDE_CODE_OAUTH_TOKEN."),
-                  (("429",), r"rate.limit|usage.limit|hit your limit|extra usage", "Claude usage limit reached. Retry after the reset."),
-                  (("404",), r"model.*(unavailable|not found|access)", "Claude model unavailable for this account."),
+                  ((), r"authentication[ _](?:failed|error|required)|oauth[ _]error|please run /login|"
+                       r"invalid oauth token|oauth token (?:has |is )?(?:expired|invalid|revoked)",
+                   "Claude authentication failed. Check CLAUDE_CODE_OAUTH_TOKEN."),
+                  (("429",), r"(?:rate|usage)[ _-]limit(?:_error| reached| exceeded)?|"
+                             r"(?:you've |you have )?hit your limit|extra usage (?:exhausted|limit reached)",
+                   "Claude usage limit reached. Retry after the reset."),
+                  (("404",), r"(?:the )?model(?: claude[\w.-]*)? (?:is )?(?:unavailable|not found|access denied)|"
+                             r"(?:no|you (?:do not|don't) have) access to (?:this |the )?model(?: claude[\w.-]*)?",
+                   "Claude model unavailable for this account."),
                   (("403",), r"forbidden", "Claude access denied. Check organization permissions."),
-                  ((), r"max_turns", "Claude exhausted the review turn limit."),
-                  (("500", "502", "503", "504", "529"), r"overloaded|timed out|connection error", "Claude service or connection failure."),
+                  ((), r"max_turns", turn_limit),
+                  (("500", "502", "503", "504", "529"), r"overloaded(?:_error)?|(?:(?:request|connection) )?timed out|connection error",
+                   "Claude service or connection failure."),
               ]
               for codes, _, message in diagnostics:
                   if status in codes:
                       fail(message)
               for _, pattern, message in diagnostics:
-                  if re.search(pattern, error, re.I):
+                  if any(re.fullmatch(pattern, phrase) for phrase in phrases):
                       fail(message)
               fail("Claude failed before a review was available.")
           if not isinstance(text, str) or not text.strip() or not result.get("modelUsage"):
