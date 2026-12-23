@@ -40,6 +40,26 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/corsi-in-pratica/niuexa.webp" type="image/webp">
   <link rel="stylesheet" href="/corsi-in-pratica.css?v=2026122101">
+  <style>
+    .catalog-book { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: clamp(16px, 2vw, 24px); background: #eff6f7; border: 1px solid #c7ddde; border-radius: 12px; }
+    .catalog-book header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .catalog-book img { width: 85px; height: auto; box-shadow: 0 4px 10px #10213626; }
+    .catalog-book header div { flex: 1 1 135px; }
+    .catalog-book small { color: #155b60; font-weight: 650; }
+    .catalog-book h2 { margin: 6px 0; font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
+    .catalog-book p { color: var(--secondary); }
+    .catalog-book .actions { margin-top: auto; border-top: 1px solid #c7ddde; padding-top: 14px; gap: 8px; font-size: .91rem; }
+    .catalog-book .actions a { display: inline-flex; justify-content: center; align-items: center; flex: 1; min-height: 44px; border-radius: 6px; background: #155b60; color: white; font-weight: 650; text-decoration: none; }
+    .catalog-book .actions a:hover { background: var(--ink); }
+    @media (min-width: 681px) and (max-width: 1060px), (max-width: 360px) {
+      .catalog-book .actions span { width: 100%; }
+      .catalog-book, .catalog-book header { gap: 10px; }
+      .catalog-book img { width: 52px; }
+      .catalog-book header div { flex-basis: 96px; }
+      .catalog-book h2 { font-size: 1.2rem; }
+      .catalog-book p { font-size: .95rem; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,6 +170,23 @@
             <div class="card-foot"><span>Apri il videocorso</span><span aria-hidden="true">→</span></div>
           </div>
         </a>
+        <aside class="catalog-book" id="libro" aria-labelledby="libro-pmi">
+          <header>
+            <img src="/assets/corsi-in-pratica/oltre-il-divario-digitale.webp" width="320" height="512" loading="lazy" alt="">
+            <div>
+              <small>Libro in italiano</small>
+              <h2 id="libro-pmi">Oltre il Divario Digitale</h2>
+              <p>Gregor Maric</p>
+            </div>
+          </header>
+          <p><strong>Quanto risparmi con l’AI?</strong> Se un preventivo richiedeva 30 minuti e ora ne servono 5 per la bozza e 20 per i controlli, ne recuperi 5.</p>
+          <p>Con il metodo ROSA valuti in 90 giorni il primo progetto AI della tua PMI.</p>
+          <div class="actions">
+            <span>Su Amazon.it</span>
+            <a href="https://www.amazon.it/dp/B0FMKGMMKS" target="_blank" rel="noopener noreferrer" aria-label="Kindle su Amazon.it · Oltre il Divario Digitale">Kindle</a>
+            <a href="https://www.amazon.it/dp/B0FN4MCN8K" target="_blank" rel="noopener noreferrer" aria-label="Cartaceo su Amazon.it · Oltre il Divario Digitale">Cartaceo</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
