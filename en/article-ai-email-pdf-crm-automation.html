@@ -353,6 +353,8 @@
                     </ul>
                     <p>This is the <strong>human-in-the-loop</strong> step. The share of documents that can pass without any human touch depends on your documents, and you only know it after testing on a real sample. The rest is flagged for a quick review: not reprocessing, just a look at the flagged fields and a confirmation. In Niuexa's projects the agent proposes and the person decides: exceptions never go straight into the CRM.</p>
 
+                    <p><strong>Test the exact approval limit.</strong> Create mock invoices for $4,999.99, $5,000 and $5,000.01. Run each through the same rules. If one rule handles amounts below $5,000 and another handles amounts above it, neither catches the middle invoice. Decide who reviews it and send any unmatched invoices to a review queue. Gregor Maric covers this case in Chapter 13 of <em>The No-Code AI Automation Bible</em> (Kindle on <a href="https://www.amazon.com/dp/B0GQTTG3YG" target="_blank" rel="noopener noreferrer" aria-label="Amazon.com · The No-Code AI Automation Bible · Kindle">Amazon.com</a> or <a href="https://www.amazon.it/dp/B0GQTTG3YG" target="_blank" rel="noopener noreferrer" aria-label="Amazon.it · The No-Code AI Automation Bible · Kindle">Amazon.it</a>).</p>
+
                     <h3>Stage 5: CRM Routing (writing clean data where it belongs)</h3>
                     <p>The final stage writes validated records into your CRM through its official API. The common platforms all expose one:</p>
                     <ul>
