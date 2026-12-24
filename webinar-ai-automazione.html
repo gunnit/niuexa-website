@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="/webinar-ai.css?v=2026122401">
+    <link rel="stylesheet" href="/webinar-ai.css?v=2026122402">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,6 +81,7 @@
                     <p class="web-intro">L’email dice dodici scatole, il PDF ne indica dieci. Seguiamo l’ordine fino al gestionale e vediamo come bloccare un inserimento sbagliato.</p>
                     <p class="web-date">Per chi gestisce ordini, acquisti e amministrazione delle vendite.</p>
                     <a class="btn btn-primary" data-track-cta="webinar_automazione_inizio" href="/contatti.html?intent=webinar-automazione#form-column">Richiedi l’invito <span aria-hidden="true">→</span></a>
+                    <a class="web-jump" href="#esercizio">Prova l’esercizio e scarica la scheda ↓</a>
                     <p class="web-note">Ciclo da gennaio 2027, ogni due settimane. Data e ora da confermare.</p>
                 </div>
                 <aside class="web-example" aria-label="Esempio per il webinar">
@@ -94,6 +95,19 @@
                     <p class="web-outcome">L’ordine resta in attesa. Chi lo gestisce vede entrambe le fonti e chiede conferma della quantità.</p>
                 </aside>
             </header>
+            <section class="web-follow web-preview" id="esercizio" aria-labelledby="prova">
+                <div>
+                    <p class="web-label">Prima del webinar</p>
+                    <h2 id="prova">Controlla lo stesso ordine tre volte</h2>
+                </div>
+                <div>
+                    <p>Prima prova. Tieni separate le due quantità e sospendi l’inserimento. Se manca l’unità di misura, chiedi anche se si tratta di scatole o di pezzi. Copiare il numero più alto potrebbe far partire due scatole in più.</p>
+                    <blockquote>«Per l’ordine DEMO-014 confermate 12 scatole di A14 come nell’email oppure 10 come nel PDF?»</blockquote>
+                    <p>Seconda prova. Simula una conferma scritta per 12 scatole e registra una sola riga. Poi importa di nuovo lo stesso documento. Cerca la coppia DEMO-014 e A14 nel foglio di prova. Alla fine deve restare una riga per 12 scatole.</p>
+                    <a class="web-download" download data-track-cta="webinar_automazione_scheda" href="/downloads/webinar-automazione.csv">Scarica il registro delle verifiche <span>CSV ↓</span></a>
+                    <p class="web-note">Apri il file con Excel o Fogli Google. Se richiesto, seleziona il punto e virgola come separatore. Usa dati di prova.</p>
+                </div>
+            </section>
             <section class="web-program" aria-labelledby="titolo-programma">
                 <h2 id="titolo-programma">Cosa faremo insieme</h2>
                 <ol class="web-steps">
@@ -113,12 +127,15 @@
                         <p>Simuliamo un invio dopo la conferma della quantità. Ripetiamo la prova con lo stesso ordine per capire come evitare di registrarlo due volte.</p>
                     </li>
                 </ol>
-                <p class="web-reading">Per prepararti <a href="/articolo-ordini-email-pdf-erp.html">Come controllare gli ordini prima di inserirli nel gestionale <span aria-hidden="true">↗</span></a></p>
+                <div class="web-reading">Per approfondire <a href="/articolo-ordini-email-pdf-erp.html">Come controllare gli ordini prima di inserirli nel gestionale <span aria-hidden="true">↗</span></a>
+                    <a href="/corso-claude-in-pratica.html">Claude per email e documenti <span aria-hidden="true">↗</span></a>
+                    <a href="/consulting.html">Consulenza per automatizzare gli ordini <span aria-hidden="true">↗</span></a>
+                </div>
             </section>
             <section class="web-follow" aria-labelledby="materiali">
                 <h2 id="materiali">Materiali e registrazione</h2>
                 <div>
-                    <p>Dopo il webinar troverai qui uno schema per verificare ogni campo dell’ordine, individuare le eccezioni e assegnarle a chi può risolverle. Pubblicheremo anche la registrazione, se disponibile.</p>
+                    <p>Puoi già usare la scheda senza iscriverti. Dopo il webinar pubblicheremo qui la registrazione, se disponibile.</p>
                     <p>Richiedi l’invito e ti scriveremo quando avremo confermato la data. La richiesta non riserva un posto.</p>
                     <a class="btn btn-primary" data-track-cta="webinar_automazione_materiali" href="/contatti.html?intent=webinar-automazione#form-column">Richiedi l’invito <span aria-hidden="true">→</span></a>
                     <p class="web-call">Vuoi individuare il primo controllo da automatizzare sui tuoi ordini? <a data-track-cta="webinar_automazione_consulenza" href="/contatti.html?intent=ai-readiness#form-column">Richiedi una consulenza gratuita di 30 minuti <span aria-hidden="true">→</span></a></p>

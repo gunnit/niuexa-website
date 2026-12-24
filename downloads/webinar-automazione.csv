@@ -1,0 +1,5 @@
+﻿Prova;ID ordine;Codice;Quantità email;Quantità PDF;Unità;Conferma simulata;Azione attesa;Righe totali attese;Quantità totale attesa;Righe osservate;Quantità osservata;Responsabile;Esito
+1;DEMO-014;A14;12;10;Scatole;Assente;Sospendere e chiedere conferma;0;0;;;;
+2;DEMO-014;A14;12;10;Scatole;12 scatole per iscritto;Registrare la quantità confermata;1;12;;;;
+3;DEMO-014;A14;12;10;Scatole;Stessa conferma reinviata;Bloccare il duplicato;1;12;;;;
+4;DEMO-015;A14;12;12;;Assente;Chiedere se si tratta di pezzi o scatole;0;0;;;;

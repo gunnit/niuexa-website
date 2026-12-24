@@ -1,7 +1,7 @@
 // Course interactions are not submissions. Never send prompts, form data or URL parameters.
 (() => {
   const course = document.querySelector("#in-azienda")?.dataset.course;
-  const courses = ["catalogo", "chatgpt", "copilot", "claude", "gemini", "ai-marketing-agent"];
+  const courses = ["catalogo", "chatgpt", "copilot", "claude", "gemini", "ai-marketing-agent", "agenti-ai-vendite"];
   if (!courses.includes(course) || !["niuexa.ai", "www.niuexa.ai"].includes(location.hostname)) return;
 
   function report(name, fields) {

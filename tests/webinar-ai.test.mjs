@@ -61,3 +61,32 @@ test('Invitation requests carry the right topic and distinguish the two calls to
     assert.match(source, /non riserva un posto/);
   }
 });
+
+test('Each exercise offers a matching worksheet, course and service without registration', () => {
+  const paths = {
+    agenti: ['agenti-ai-vendite', 'consulting', '30 postazioni', '15%'],
+    automazione: ['claude-in-pratica', 'consulting', 'DEMO-014', 'A14'],
+    chatgpt: ['chatgpt-in-pratica', 'consulenza-aeo-geo', 'Milano', 'agenti commerciali']
+  };
+  for (const [slug, [course, service, ...samples]] of Object.entries(paths)) {
+    const source = html(slug);
+    assert.ok(source.includes('href="#esercizio"'));
+    assert.ok(source.includes('id="esercizio"'));
+    assert.ok(source.includes('href="/corso-' + course + '.html"'));
+    assert.ok(source.includes('href="/' + service + '.html"'));
+    const path = 'downloads/webinar-' + slug + '.csv';
+    assert.ok(source.includes('download data-track-cta="webinar_' + slug + '_scheda" href="/' + path + '"'));
+    const csv = read(path);
+    assert.equal(csv.charCodeAt(0), 0xfeff);
+    const [columns, ...examples] = csv.trim().split(/\r?\n/).map(row => row.split(';'));
+    assert.ok(examples.length >= 3);
+    for (const row of examples) {
+      assert.equal(row.length, columns.length);
+      assert.ok(row.every(value => !/^[=+@-]/.test(value)));
+    }
+    for (const sample of samples) {
+      assert.ok(csv.includes(sample), sample);
+      assert.ok(source.includes(sample), sample);
+    }
+  }
+});

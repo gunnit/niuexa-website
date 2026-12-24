@@ -11,8 +11,8 @@ const guide = '/downloads/guida-ai-in-azienda.pdf';
 const training = '/contatti.html?intent=formazione-ai#form-column';
 const assessment = '/contatti.html?intent=ai-readiness#form-column';
 
-test('all six pages provide two independent contact links and the free PDF without JavaScript', () => {
-  assert.equal(new Set(lessons).size, 5);
+test('the catalogue and all courses provide two independent contact links and the free PDF without JavaScript', () => {
+  assert.equal(new Set(lessons).size, 6);
   for (const file of [catalogue, ...lessons]) {
     const html = read(file);
     const section = html.split('id="in-azienda"')[1]?.split('</section>')[0];
@@ -120,4 +120,17 @@ test('consent is checked on each action and unavailable analytics never blocks l
   assert.ok(p.events.some(([, , data]) => data.course_id === 'catalogo'));
   p.window.gtag = () => { throw Error('blocked'); };
   assert.doesNotThrow(p.click);
+});
+
+test('the written sales course uses the same consent and self-report rules as videos', () => {
+  const allowed = page(granted, 'niuexa.ai', 'agenti-ai-vendite');
+  const blocked = page(null, 'niuexa.ai', 'agenti-ai-vendite');
+  for (const p of [allowed, blocked]) {
+    p.box.checked = true;
+    p.box.activate('change');
+  }
+  assert.equal(allowed.events.length, 1);
+  assert.equal(allowed.events[0][1], 'course_complete');
+  assert.equal(allowed.events[0][2].course_id, 'agenti-ai-vendite');
+  assert.deepEqual(blocked.events, []);
 });

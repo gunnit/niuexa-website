@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-ai-pmi-italia.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-inventario-ai-pmi.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-visibilita-chatgpt-perplexity-claude.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -459,7 +459,7 @@
   <!-- End Product videos -->
   <url>
     <loc>https://niuexa.ai/research.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -543,7 +543,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-ordini-email-pdf-erp.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -608,11 +608,11 @@
   </url>
   <url>
     <loc>https://niuexa.ai/ufficio-milano.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/sede-torino.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/corsi-ai-in-pratica.html</loc>
@@ -688,5 +688,20 @@
   <url>
     <loc>https://niuexa.ai/webinar-ai-chatgpt.html</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/corso-agenti-ai-vendite.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/articolo-tempo-risparmiato-ai.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/articolo-preventivo-ai-dati-mancanti.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

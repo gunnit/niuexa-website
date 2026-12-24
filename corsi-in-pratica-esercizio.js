@@ -1,8 +1,7 @@
-const copyButton = document.querySelector("[data-copy-prompt]");
-const promptText = document.querySelector("#prompt");
-const feedback = document.querySelector("#copy-feedback");
-
-if (copyButton && promptText && feedback && navigator.clipboard?.writeText) {
+for (const copyButton of document.querySelectorAll("[data-copy-prompt]")) {
+  const promptText = document.getElementById(copyButton.getAttribute("aria-controls") || "prompt");
+  const feedback = copyButton.nextElementSibling;
+  if (!promptText || !feedback || !navigator.clipboard?.writeText) continue;
   copyButton.hidden = false;
   copyButton.addEventListener("click", async () => {
     try {

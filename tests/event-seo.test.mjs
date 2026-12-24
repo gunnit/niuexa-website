@@ -24,7 +24,7 @@ test('topic metadata fits the search title while retaining the approved event na
 });
 test('canonical, title, indexability, clean URL and static direct answers are consistent',()=>{
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
- assert.match(html,/<title>Eventi AI per aziende: incontri 2026 \| NIUEXA<\/title>/);
+ assert.match(html,/<title>Eventi AI per aziende e webinar 2027 \| Niuexa<\/title>/);
  assert.match(html,/<link rel="canonical" href="https:\/\/niuexa.ai\/eventi-ai-aziende\/">/);
  assert.match(html,/<meta property="og:url" content="https:\/\/niuexa.ai\/eventi-ai-aziende\/">/);
  assert.ok(!/noindex|demo|anteprima locale|iscrizioni non ancora aperte/i.test(html));

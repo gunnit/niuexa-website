@@ -195,6 +195,13 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .txt li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:10px;flex:none}
 .home-product{display:grid;align-content:center;gap:14px;scroll-margin-top:155px}
 .home-product .more{justify-self:start}
+.home-paths{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.home-paths a{display:inline-flex;align-items:center;min-height:44px}
+.aeo-choice{border-left:3px solid var(--teal);padding:4px 0 4px clamp(12px,2vw,22px)}
+.aeo-choice h3{font-size:clamp(20px,2vw,25px);font-weight:500;line-height:1.25}
+.aeo-choice p{color:var(--mut);font-size:16px;margin:8px 0 14px;max-width:52ch}
+.aeo-choice .pill{white-space:normal;text-align:center}
+.aeo-choice .more{font-size:16px}
 
 /* METHOD: ruled list */
 .method{background:var(--card);padding-top:clamp(24px,4vw,56px)}

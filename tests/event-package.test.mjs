@@ -26,11 +26,15 @@ test('Pages builds the allowlisted artifact with static includes and unchanged s
  console.log('Verified release/review packages, deterministic static includes, asset parity and excluded private/QA paths.');
 });
 test('nested event package allows only known pages, resolves links and rejects private JSON/HTML',()=>{
- const fixtures=['eventi-ai-aziende/qa-private.json','eventi-ai-aziende/qa-private.html','eventi-ai-aziende/seo-in-pensione-aeo-geo/qa-private.json','eventi-ai-aziende/farsi-trovare-era-ai/qa-private.html'];
+ const fixtures=['downloads/qa-private.csv','eventi-ai-aziende/qa-private.json','eventi-ai-aziende/qa-private.html','eventi-ai-aziende/seo-in-pensione-aeo-geo/qa-private.json','eventi-ai-aziende/farsi-trovare-era-ai/qa-private.html'];
  try {
   for(const p of fixtures) {assert.ok(!existsSync(resolve(root,p)));writeFileSync(resolve(root,p),'PRIVATE TEST FIXTURE');}
   execFileSync(process.execPath,['build/package-pages.mjs'],{cwd:root});
   for(const p of fixtures) assert.ok(!existsSync(resolve(root,'_site',p)),p);
+  for(const topic of ['agenti','automazione','chatgpt']){
+   const path='downloads/webinar-'+topic+'.csv';
+   assert.deepEqual(readFileSync(resolve(root,'_site',path)),readFileSync(resolve(root,path)),path);
+  }
   for(const event of EVENTS){
    const path=`eventi-ai-aziende/${event.slug}/index.html`;
    const html=readFileSync(resolve(root,'_site',path),'utf8');
