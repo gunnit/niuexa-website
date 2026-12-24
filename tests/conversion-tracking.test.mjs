@@ -173,6 +173,9 @@ test('native provider callback requires its own recent token and path; reloads c
   assert.equal(browser({ path: '/thank-you-page.html?niuexa_submission=wrong', session, local }).events('generate_lead').length, 0);
   const success = browser({ path: redirect, session, local });
   assert.equal(success.events('form_submit').length, 1);
+  assert.equal(success.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === 'form_submit').length, 0,
+    'a native redirect must not trigger the same Ads tag again through gtag');
+  assert.equal(success.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === 'generate_lead').length, 1);
   assert.equal(success.events('generate_lead').length, 1);
   assert.equal(success.events('generate_lead')[0].confirmation_method, 'provider_redirect');
   assert.equal(success.ctx.location.search, '', 'one-use callback token is removed from the address');
@@ -269,7 +272,9 @@ for (const kind of ['simple-signup-form', 'contact-form', 'ai-readiness-form', '
       const expected = result === 'success' ? 1 : 0;
       assert.equal(page.events('form_submit').length, expected);
       assert.equal(page.events('generate_lead').length, expected);
-      assert.equal(page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'form_submit').length, expected);
+      assert.equal(page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'form_submit').length, 0,
+        'GTM already consumes the confirmed form_submit object');
+      assert.equal(page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'generate_lead').length, expected);
       if (expected) {
         assert.equal(page.events('generate_lead')[0].confirmation_method, 'provider_response');
         if (kind !== 'ai-readiness-form') {
@@ -481,6 +486,9 @@ for (const kind of ['contact-form', 'contact-page']) {
       };
       const submitted = page.f.fire('submit');
       await settleTasks();
+      assert.equal(page.events('form_submit').length, 1, 'one confirmed object for the native Ads tag');
+      assert.equal(received.filter(event => event.name === 'form_submit').length, 0);
+      assert.equal(received.filter(event => event.name === 'form_submit_attempt').length, 1);
       const leads = received.filter(event => event.destination === 'G-8JW0S3PJKM' && event.name === 'generate_lead');
       assert.equal(leads.length, 1, 'confirmed lead cannot depend on a default gtag group or GTM forwarding');
       assert.ok(received.every(event => event.destination === 'G-8JW0S3PJKM'), 'no event goes to another brand');
@@ -717,6 +725,66 @@ for (const marketing of [false, true]) {
     assert.equal(new URL(f.querySelector('[name="current_page"]').value).searchParams.has('gclid'), marketing);
   });
 }
+
+for (const [query, marketing, source, medium] of [
+  ['', true, 'unassigned', 'unassigned'],
+  ['utm_campaign=guides', true, 'unassigned', 'unassigned'],
+  ['utm_source=google', true, 'google', 'unassigned'],
+  ['utm_medium=cpc', true, 'unassigned', 'cpc'],
+  ['gclid=click', true, 'google', 'cpc'],
+  ['gbraid=click&utm_source=Google', true, 'Google', 'cpc'],
+  ['wbraid=click&utm_medium=CPC', true, 'google', 'CPC'],
+  ['gclid=click&utm_source=linkedin', true, 'linkedin', 'unassigned'],
+  ['gbraid=click&utm_medium=organic', true, 'unassigned', 'organic'],
+  ['wbraid=click&utm_source=partner&utm_medium=referral', true, 'partner', 'referral'],
+  ['gclid=click&utm_source=google', false, 'google', 'unassigned'],
+  ['gclid=click&utm_source=google&utm_medium=cpc', false, 'google', 'cpc'],
+  ['wbraid=click', false, 'unassigned', 'unassigned'],
+  ['gclid=%20', true, 'unassigned', 'unassigned'],
+  ['gclid=%7Bgclid%7D', true, 'unassigned', 'unassigned'],
+]) {
+  test(`confirmed attribution with marketing ${marketing} and ${query || 'no tags'}`, async () => {
+    const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing })]]);
+    const page = contactPage('contact-page', { local, path: '/contatti.html?' + query });
+    await page.f.fire('submit');
+    const ads = page.events('form_submit');
+    const ga = page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'generate_lead');
+    assert.equal(ads.length, 1);
+    assert.equal(ga.length, 1);
+    assert.equal(ads[0].submission_id, ga[0][2].submission_id);
+    for (const props of [ads[0], ga[0][2]]) {
+      assert.equal(props.lead_source, source);
+      assert.equal(props.lead_medium, medium);
+      for (const key of ['gclid', 'gbraid', 'wbraid']) assert.equal(key in props, false);
+    }
+  });
+}
+
+test('consented ad click survives internal navigation but never becomes an explicit lead parameter', async () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/training.html?wbraid=origin-click' });
+  const page = contactPage('contact-form', { local, path: '/?service=formazione#contact' });
+  await page.f.fire('submit');
+  const [lead] = page.events('generate_lead');
+  assert.equal(lead.lead_source, 'google');
+  assert.equal(lead.lead_medium, 'cpc');
+  assert.ok(!JSON.stringify(lead).includes('origin-click'));
+});
+
+test('AEO retains its single GA4 confirmation path for a consented click without manual UTMs', async () => {
+  const page = aeoPage({
+    consent: JSON.stringify({ analytics: true, marketing: true }),
+    path: '/consulenza-aeo-geo.html?gbraid=aeo-click#contact',
+  });
+  await page.f.fire('submit');
+  assert.equal(page.events('form_submit').length, 0);
+  assert.equal(page.leadCalls().length, 1);
+  const props = page.leadCalls()[0][2];
+  assert.equal(props.lead_source, 'google');
+  assert.equal(props.lead_medium, 'cpc');
+  assert.equal(props.page_location, 'https://niuexa.ai/consulenza-aeo-geo.html?gbraid=aeo-click#contact');
+  assert.equal('gbraid' in props, false);
+});
 
 test('a tagged landing replaces the entire prior visit before untagged navigation to a form', async () => {
   const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);

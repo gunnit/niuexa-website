@@ -315,8 +315,7 @@
       });
     }
     try {
-      // Preserve both existing interfaces: the deployed GTM container decides which
-      // tags consume each. Consent defaults/updates remain owned by the consent code.
+      // Consent defaults and updates remain owned by the consent code.
       window.dataLayer = window.dataLayer || [];
       var layerData = Object.assign({}, data);
       if (callbacks.gtm) {
@@ -324,7 +323,9 @@
         layerData.eventTimeout = LEAD_DELIVERY_TIMEOUT;
       }
       window.dataLayer.push(layerData);
-      if (typeof window.gtag === 'function') {
+      // GTM consumes form_submit here. A second copy via gtag fires the same Ads
+      // conversion twice, even when directed to GA4. GA4 gets generate_lead separately.
+      if (eventName !== 'form_submit' && typeof window.gtag === 'function') {
         // GTM's Google tag may not join gtag's default group. Route these site
         // analytics events explicitly, independently of the native Ads tag.
         var gtagProps = Object.assign({}, data, { send_to: NIUEXA_MEASUREMENT_ID });
@@ -344,6 +345,16 @@
 
   function newSubmission(form) {
     var data = attribution();
+    var source = typeof data.utm_source === 'string' ? data.utm_source.trim() : '';
+    var medium = typeof data.utm_medium === 'string' ? data.utm_medium.trim() : '';
+    // attribution() strips click IDs without marketing consent. Use only their presence
+    // to fill compatible gaps, never infer organic traffic from missing campaign tags.
+    var googleClick = (!source || /^google$/i.test(source)) &&
+      (!medium || /^(cpc|ppc|paid[-_ ]?search)$/i.test(medium)) &&
+      CLICK_ID_KEYS.some(function (key) {
+        var id = data[key];
+        return typeof id === 'string' && /^[a-z0-9._~-]+={0,2}$/i.test(id) && !/^(null|undefined)$/i.test(id);
+      });
     var submission = Object.assign({
       submission_id: window.crypto && typeof window.crypto.randomUUID === 'function'
         ? window.crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (letter) {
@@ -353,8 +364,8 @@
       created_at: Date.now(),
       form_name: formName(form),
       campaign: data.utm_campaign || inferCampaign(form),
-      lead_source: data.utm_source || 'website',
-      lead_medium: data.utm_medium || 'organic'
+      lead_source: source || (googleClick ? 'google' : 'unassigned'),
+      lead_medium: medium || (googleClick ? 'cpc' : 'unassigned')
     }, leadContext(form));
     // Only this AJAX offer needs the original address for its GA4 rule. Do not add
     // page URLs to the native forms' persisted callback-correlation records.
