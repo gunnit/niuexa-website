@@ -77,18 +77,29 @@ for(const [today,openDates] of states) test(`as of ${today} the pages offer exac
   assert.equal(r.hub.includes('Gli incontri d’autunno<br>si sono conclusi.'),!next);
   assert.equal(r.hub.includes('Il ciclo si è concluso.'),!next);
   // Once no date is open, nothing on the hub or in llms.txt may still invite a request.
-  for(const invite of ['Invia la tua richiesta di partecipazione.','Richiedi la partecipazione.','Nel modulo di questa pagina puoi scegliere','Scegli una data e inserisci','PRIMA DI INCONTRARCI','Dove si svolgono gli incontri','La tua partecipazione','LA TUA PARTECIPAZIONE','Vai al modulo','Questa pagina raccoglie richieste'])
+  for(const invite of ['Invia la tua richiesta di partecipazione.','Richiedi la partecipazione ↗','Nel modulo di questa pagina puoi scegliere','Scegli una data e inserisci','PRIMA DI INCONTRARCI','Dove si svolgono gli incontri','La tua partecipazione','LA TUA PARTECIPAZIONE','Vai al modulo','Questa pagina raccoglie richieste'])
    assert.equal(r.hub.includes(invite),Boolean(next),invite);
   assert.equal(r.read('llms.txt').includes('modulo unico per richiedere la partecipazione'),Boolean(next));
   assert.equal(r.hub.includes('Dove si sono svolti gli incontri e a che ora?'),!next);
-  // Closed: the pinned form stays in the markup but is hidden (event-details.css), and links go to the dates.
+  // Closed: the pinned form stays in the markup but is hidden (event-details.css), and navigation distinguishes webinars from the archive.
   assert.equal(r.hub.includes('<section class="registration is-closed" id="registration"'),!next);
-  assert.equal(r.hub.includes('<a class="skip" href="#calendar">Vai alle date</a>'),!next);
-  assert.equal(r.hub.includes('<a class="header-link" href="#calendar">Tutte le date'),!next);
+  assert.equal(r.hub.includes('<a class="skip" href="#webinar">Vai ai webinar</a>'),!next);
+  assert.equal(r.hub.includes('<a class="header-link" href="#calendar">Archivio 2026'),!next);
   // Every date written on the hub is one of the events, so a moved date cannot linger in its text.
   const dayMonths=new Set(EVENTS.map(e=>e.label.replace(/ \d{4}$/,'')));
   for(const [m] of r.hub.matchAll(/\b\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/g))
    assert.ok(dayMonths.has(m),`hub mentions ${m}, which is not an event date`);
+  if (!next) {
+   const summary=r.hub.match(/<meta name="description" content="([^"]+)"/)[1];
+   assert.match(summary,/Webinar 2027/);
+   const page=JSON.parse(r.hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n=>n['@type']==='WebPage');
+   assert.equal(page.description,summary);
+   assert.equal(page.name,r.hub.match(/<title>([^<]+)<\/title>/)[1]);
+   assert.ok(r.hub.indexOf('id="webinar"') < r.hub.indexOf('id="registration"'));
+   for(const topic of ['aziende','agenti','automazione','chatgpt'])
+    assert.ok(r.hub.includes('href="/webinar-ai-'+topic+'.html"'));
+   assert.ok(r.hub.includes('La richiesta non riserva un posto.'));
+  }
   faqParity(r.hub);
   for(const e of EVENTS){
    const open=openDates.includes(e.date), html=r.page(e);

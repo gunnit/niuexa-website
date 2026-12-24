@@ -24,6 +24,9 @@
 - Telefono +39 351 643 6038; email ai@niuexa.ai. Orari lunedì–venerdì 09:00–18:00. Concordare prima giorno, orario e modalità degli incontri.
 - [Come contattare Niuexa](https://niuexa.ai/contatti.html) per fissare la prima chiamata gratuita di 30 minuti. Risposta entro 24 ore lavorative.
 
+## Webinar AI
+- [Webinar AI per aziende](https://niuexa.ai/webinar-ai-aziende.html) da gennaio 2027, con date da confermare. [Agenti per le vendite](https://niuexa.ai/webinar-ai-agenti.html), [ordini da email e PDF](https://niuexa.ai/webinar-ai-automazione.html) e [visibilità su ChatGPT](https://niuexa.ai/webinar-ai-chatgpt.html).
+
 ## Eventi AI per aziende
 - [Decifrare il futuro: incontri NIUEXA, autunno 2026](https://niuexa.ai/eventi-ai-aziende/): ciclo concluso, richieste di partecipazione chiuse. Tutte le date alle 17:30 (Europe/Rome), Ufficio Libera, Via Rutilia 10/8, 20141 Milano.
 - [La SEO va in pensione, benvenuta AEO/GEO](https://niuexa.ai/eventi-ai-aziende/seo-in-pensione-aeo-geo/): 9 novembre 2026, incontro concluso. Come cambia la ricerca quando i clienti chiedono risposte all’AI. Contenuti, fonti e misurazione per una presenza aziendale riconoscibile.
@@ -56,7 +59,8 @@
 - [AI Training](https://niuexa.ai/training.html): Practical AI training for teams and managers, in person or online
 - [AI Training (English)](https://niuexa.ai/en/training.html): Training page in English
 - Hands-on workshops with examples from the participants' own work
-- [Videocorsi AI in italiano](https://niuexa.ai/corsi-ai-in-pratica.html) di Gregor Maric. Ogni lezione include capitoli, slide in PDF e un esercizio.
+- [Videocorsi AI in italiano](https://niuexa.ai/corsi-ai-in-pratica.html) di Gregor Maric. I cinque video includono esercizi e trascrizioni integrali o parziali.
+- [Agenti AI per le vendite](https://niuexa.ai/corso-agenti-ai-vendite.html) è una lezione scritta con un caso da risolvere.
 - [Microsoft Copilot in pratica](https://niuexa.ai/corso-copilot-in-pratica.html) spiega come preparare un report settimanale e verificare i numeri con i dati di partenza.
 - [Google Gemini in pratica](https://niuexa.ai/corso-gemini-in-pratica.html) mostra come preparare un preventivo con un Gem e verificare le fonti in un notebook.
 - [ChatGPT in pratica](https://niuexa.ai/corso-chatgpt-in-pratica.html) mostra come scrivere il brief di un webinar e confrontare le risposte di ChatGPT.
@@ -83,6 +87,8 @@
 - [Research hub](https://niuexa.ai/research.html): All Italian guides, frameworks and the tutorial, free and without registration
 
 ## Articles: AI Consulting & Business Strategy (Italian)
+- [Come preparare un preventivo con l’AI se il cliente non ha dato tutti i dati](https://niuexa.ai/articolo-preventivo-ai-dati-mancanti.html)
+- [Quanto tempo fa risparmiare l’AI in ufficio? Fai la prova su 40 ordini](https://niuexa.ai/articolo-tempo-risparmiato-ai.html)
 - [Consulenza AI in Italia: Come Scegliere il Partner Giusto](https://niuexa.ai/articolo-consulenza-ai-italia.html): Guide to choosing an AI consulting partner in Italy, comparing Big 4 firms, system integrators and boutique specialists
 - [AI per le PMI italiane: da dove partire e come misurare i risultati](https://niuexa.ai/articolo-ai-pmi-italia.html): Practical guide for Italian SMBs: five applications to start from, what to measure, what drives cost, incentives to check
 - [Il Management Chiede 'Mettiamo GenAI?': Framework Niuexa](https://niuexa.ai/articolo-management-genai-framework.html): Framework for responding to management requests for GenAI: value estimate, governance, triage

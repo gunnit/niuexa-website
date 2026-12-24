@@ -3,14 +3,14 @@ lang: it
 type: Article
 speakable: false
 title: Ordini da email e PDF al gestionale
-meta_title: "Ordini da email e PDF a ERP: runbook AI | Niuexa"
-h1: "Ordini da email e PDF al gestionale: validare i dati prima di scrivere"
-description: "Come portare ordini da email e PDF al gestionale: campi, righe, controlli, approvazioni, duplicati e ricevute incerte. Esempio e test di collaudo."
-standfirst: Estrarre una quantità da un PDF e creare un ordine nel gestionale sono due risultati diversi. Questo runbook separa lettura, validazione, approvazione e conferma, con un ordine di esempio e prove sugli errori che una demo riuscita non mostra.
+meta_title: "Automatizzare gli ordini da email e PDF al gestionale | Niuexa"
+h1: "Come automatizzare gli ordini da email e PDF al gestionale con l’AI"
+description: "Dal PDF alla bozza in ERP. Prova l’inserimento ordini con un esempio, misura il tempo di verifica e controlla prezzi, doppioni e conferme del gestionale."
+standfirst: L’ufficio ordini riceve un allegato, controlla codici e prezzi e ricopia le righe nel gestionale. Ecco come provare l’estrazione automatica, misurare il lavoro che resta alle persone e verificare che ogni ordine venga registrato una sola volta.
 section: AI Engineering e Processi
 badge: Automazione documentale
 published: 2026-11-06
-modified: 2026-11-06
+modified: 2026-12-24
 author: redazione-niuexa
 reading_time: 12 minuti di lettura
 audience: Per responsabili operations, amministrazione e IT
@@ -18,9 +18,9 @@ format: Runbook con esempio e prove di accettazione
 visuals: false
 breadcrumb: [Home, Ricerca]
 breadcrumb_label: Ordini da email e PDF a ERP
-og_title: "Dall'email all'ordine ERP: controlli, approvazioni ed esiti"
-og_description: "Un runbook per validare righe d'ordine, evitare duplicati e verificare le scritture nel gestionale. Esempio sintetico e scheda di collaudo."
-twitter_description: "Email e PDF non sono ancora ordini ERP: un metodo per verificare dati, approvazioni, duplicati e ricevute incerte."
+og_title: "Automatizzare gli ordini da email e PDF al gestionale | Niuexa"
+og_description: "Dal PDF alla bozza in ERP. Prova l’inserimento ordini con un esempio, misura il tempo di verifica e controlla prezzi, doppioni e conferme del gestionale."
+twitter_description: "Dal PDF alla bozza in ERP. Prova l’inserimento ordini con un esempio, misura il tempo di verifica e controlla prezzi, doppioni e conferme del gestionale."
 og_image:
   src: img/articles/ordini-email-pdf-erp/ordini-email-pdf-erp-og.png
   alt: Ordini da email e PDF al gestionale: validare i dati prima di scrivere
@@ -89,11 +89,21 @@ related:
 cta:
   heading: Quale passaggio degli ordini vuoi verificare per primo?
   body: "Raccontaci come arrivano gli ordini e dove vengono registrati. Nella prima chiamata gratuita di 30 minuti definiamo il processo da approfondire e le evidenze necessarie per valutarlo."
-  primary_label: Raccontaci il processo
-  primary_href: /#contact
+  primary_label: Valuta il flusso ordini in 30 minuti
+  primary_href: /contatti.html?intent=ai-readiness#form-column
   secondary_label: Come lavoriamo
   secondary_href: consulting.html
 ---
+
+## Quanto tempo si può recuperare nell'inserimento degli ordini?
+
+Prendi un campione di messaggi già lavorati, oscura i dati riservati e usa un ambiente di prova senza scrittura sul gestionale. Includi ordini ordinari, scansioni poco leggibili e rettifiche. Fai confrontare ogni bozza con l'ordine effettivamente accettato. Cronometra anche la ricerca del listino, le correzioni e l'approvazione.
+
+**Esempio di calcolo su 40 ordini simulati.** Con l'inserimento manuale a 8 minuti per ordine servono 320 minuti. Con l'estrazione assistita, 30 bozze richiedono 2 minuti di verifica ciascuna e 10 eccezioni richiedono 10 minuti ciascuna. In totale sono 160 minuti di lavoro. Il tempo recuperato è di 2 ore e 40 minuti per il lotto, a parità di ordini corretti.
+
+Se un errore di quantità supera la verifica, correggi il controllo e ripeti la prova prima di estenderla. Se il problema sono i codici cliente diversi da quelli interni, confronta il costo di una tabella di corrispondenza con quello di una nuova integrazione.
+
+Usa la [scheda di collaudo](#la-scheda-di-accettazione-da-copiare) per registrare gli errori. Per riprodurre l'esempio nel [calcolatore ROI](/roi-calculator.html), imposta 8 minuti, una quota del 50% e il tuo volume mensile. [Richiedi una prima valutazione del flusso ordini](/contatti.html?intent=ai-readiness#form-column) indicando il gestionale e l'eccezione più frequente. Lascia fuori nomi dei clienti e allegati.
 
 ## Il perimetro: dall'allegato a una proposta verificabile
 

@@ -1,0 +1,20 @@
+/* The online series and the in-person registration form have separate lifecycles. */
+#webinar .hero-inner { align-items: center; }
+#webinar-title { text-wrap: balance; }
+.lead-webinar { color: #c5d2db; max-width: 40ch; font-size: 1.15rem; line-height: 1.55; }
+.series-link { display: inline-flex; align-items: center; gap: 1.5rem; padding: .9rem 1.2rem; border-radius: 3px; background: var(--mint); color: var(--navy); font-weight: 600; text-decoration: none; }
+.series-topics { background: white; color: var(--ink); padding: clamp(20px,3vw,40px); border-radius: 4px; }
+.series-topics .eyebrow { color: var(--teal); }
+.series-topics a { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: baseline; padding: 1.15rem 0; border-top: 1px solid var(--line); color: var(--teal); text-decoration: none; }
+.series-topics strong { color: var(--ink); font: 500 clamp(1.2rem,1.7vw,1.48rem)/1.2 var(--font-title); letter-spacing: -.03em; }
+.series-topics small { display: block; color: var(--muted); font: 400 1rem/1.4 var(--font-body); letter-spacing: normal; margin-top: .4rem; }
+.series-topics p:last-child { border-top: 1px solid var(--line); padding-top: 1rem; margin: 0; }
+.series-topics a:hover strong, .series-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.event-archive { border-top: 1px solid #3f5363; }
+.event-archive .hero-inner { padding-block: 40px; }
+.event-archive #hero-title { font-size: clamp(1.8rem,3vw,2.5rem); margin-bottom: 1rem; }
+.event-archive .next-date { margin-top: 1.5rem; }
+@media (max-width:720px) {
+    .series-topics { margin-top: 2rem; }
+    .series-topics a { gap: .75rem; }
+}

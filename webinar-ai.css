@@ -136,3 +136,27 @@
     .webinar .btn, .webinar .btn::before { transition: none; }
     .webinar .btn:hover { transform: none; }
 }
+
+.web-jump { display: block; width: fit-content; padding-block: 16px 4px; }
+.web-preview { scroll-margin-top: 85px; }
+.web-preview .web-label { margin-bottom: 12px; }
+.web-preview blockquote {
+    max-width: 50ch;
+    border-left: 3px solid var(--web-teal);
+    margin-block: 26px;
+    padding-left: 20px;
+    font: 500 clamp(1.25rem, 2vw, 1.65rem)/1.35 var(--font-primary);
+    color: var(--web-teal);
+}
+.web-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 14px 18px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.web-download span { white-space: nowrap; font-size: .85rem; }
+.web-download:hover { text-decoration: underline; }
+.web-preview .web-note { margin-bottom: 0; }
