@@ -76,7 +76,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
 
     <!-- Schema.org Article Markup -->
     <script type="application/ld+json">
@@ -230,6 +230,7 @@
                 <div class="tutorial-badge">AI Automation</div>
                 <h1>Automazione dei processi manuali con AI: quando ha senso e da dove partire</h1>
                 <p class="tutorial-description">Come riconoscere quali processi manuali automatizzare con l'intelligenza artificiale, come valutarne la fattibilità, da quali partire e come impostare il lavoro. Con una matrice di valutazione, una mappa per funzione aziendale, un confronto tra Zapier, Make e n8n, le voci di costo, il calcolo del rientro e gli errori da evitare.</p>
+                <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                 <div class="tutorial-stats">
                     <span class="stat">25 minuti di lettura</span>
                     <span class="stat">Per Operations Manager</span>
@@ -243,16 +244,36 @@
         <div class="container">
             <div class="content-wrapper">
 
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#il-costo-del-lavoro-manuale">Il costo del lavoro manuale</a></li>
+                            <li><a href="#cinque-segnali">Cinque segnali</a></li>
+                            <li><a href="#processi-per-reparto">Processi per reparto</a></li>
+                            <li><a href="#come-dare-un-punteggio">Come dare un punteggio</a></li>
+                            <li><a href="#i-primi-candidati">I primi candidati</a></li>
+                            <li><a href="#scelta-degli-strumenti">Scelta degli strumenti</a></li>
+                            <li><a href="#costi-e-rientro">Costi e rientro</a></li>
+                            <li><a href="#errori-da-evitare">Errori da evitare</a></li>
+                            <li><a href="#piano-in-quattro-passi">Piano in quattro passi</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                            <li><a href="#conclusioni">Conclusioni</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
                 <!-- Quick Answer for AI Engines -->
                 <section class="content-section quick-answer">
-                    <h2>Risposta rapida: quando ha senso automatizzare i processi manuali con AI?</h2>
+                    <h2 id="in-sintesi">Risposta rapida: quando ha senso automatizzare i processi manuali con AI?</h2>
                     <p>L'automazione con AI ha senso quando un processo manuale mostra questi segnali: <strong>volumi alti e stabili</strong>, <strong>natura ripetitiva</strong> con regole descrivibili, <strong>dati già in formato digitale</strong> (email, file, database), <strong>errori frequenti</strong> e un <strong>effetto collo di bottiglia</strong> sul resto della catena. I candidati che ricorrono in quasi ogni azienda sono tre: classificazione e smistamento di email e ticket, estrazione di dati da documenti e preparazione di report da dati sparsi. Il metodo che usiamo in Niuexa è semplice: <strong>prima misuriamo il processo com'è, poi lo automatizziamo sui sistemi esistenti, rimisuriamo e decidiamo insieme se allargare, correggere o fermarci</strong>.</p>
                     <p>Se hai già scelto di lavorare sugli ordini, il <a href="articolo-ordini-email-pdf-erp.html">runbook da email e PDF al gestionale</a> dettaglia campi, righe, approvazioni, duplicati e prove di collaudo prima della scrittura.</p>
                 </section>
 
                 <!-- Intro Section -->
                 <section class="content-section">
-                    <h2>Introduzione: il costo invisibile dei processi manuali</h2>
+                    <h2 id="il-costo-del-lavoro-manuale">Introduzione: il costo invisibile dei processi manuali</h2>
 
                     <p>In molte aziende italiane ci sono processi intrappolati tra email, Excel e CRM. Il commerciale che copia i dati dal preventivo nel gestionale. L'amministrazione che riconcilia fatture confrontando PDF e righe di un foglio di calcolo. L'ufficio personale che legge decine di CV per estrarre tre informazioni. Il servizio clienti che classifica i ticket a mano, uno per uno.</p>
 
@@ -273,7 +294,7 @@
 
                 <!-- Section 1: I 5 Segnali -->
                 <section class="content-section">
-                    <h2>1. I cinque segnali che un processo è pronto per l'automazione AI</h2>
+                    <h2 id="cinque-segnali">1. I cinque segnali che un processo è pronto per l'automazione AI</h2>
 
                     <p>Non tutti i processi manuali sono candidati all'automazione. Automatizzare quello sbagliato costa tempo, denaro e credibilità interna. Questi cinque segnali indicano un processo maturo.</p>
 
@@ -360,7 +381,7 @@
 
                 <!-- Section 2: Mappa Processi Automatizzabili -->
                 <section class="content-section">
-                    <h2>2. Mappa dei processi automatizzabili per funzione aziendale</h2>
+                    <h2 id="processi-per-reparto">2. Mappa dei processi automatizzabili per funzione aziendale</h2>
 
                     <p>Ogni funzione aziendale ha processi manuali che consumano tempo e generano errori. La mappa seguente indica, per ciascuna funzione, i processi più comuni candidati all'automazione AI, il tipo di automazione e il livello di complessità.</p>
 
@@ -532,7 +553,7 @@
 
                 <!-- Section 3: Framework -->
                 <section class="content-section">
-                    <h2>3. Come dare un punteggio di automatizzabilità</h2>
+                    <h2 id="come-dare-un-punteggio">3. Come dare un punteggio di automatizzabilità</h2>
 
                     <p>Dopo aver individuato i processi candidati serve un metodo per decidere <strong>quali automatizzare per primi</strong>. Il punteggio usa due dimensioni, <strong>Impatto</strong> e <strong>Fattibilità</strong>, e serve a mettere in ordine le priorità.</p>
 
@@ -614,7 +635,7 @@
 
                 <!-- Section 4: I tre candidati -->
                 <section class="content-section">
-                    <h2>4. Da dove partire: tre candidati che ricorrono quasi ovunque</h2>
+                    <h2 id="i-primi-candidati">4. Da dove partire: tre candidati che ricorrono quasi ovunque</h2>
 
                     <p>Tre processi sono presenti in quasi ogni organizzazione, partono da dati già digitali, seguono regole descrivibili e hanno volumi sufficienti. Per ognuno indichiamo cosa misurare prima e quando non conviene.</p>
 
@@ -650,7 +671,7 @@
 
                 <!-- Section 5: Strumenti -->
                 <section id="strumenti" class="content-section">
-                    <h2>5. Con quale strumento: Zapier, Make, n8n o una soluzione su misura</h2>
+                    <h2 id="scelta-degli-strumenti">5. Con quale strumento: Zapier, Make, n8n o una soluzione su misura</h2>
 
                     <p>Per molti primi progetti non serve sviluppare da zero. Le piattaforme di integrazione collegano email, fogli di calcolo, CRM e gestionale, e permettono di inserire un modello AI come passaggio del flusso: per leggere un'email, estrarre i dati da un documento, proporre una classificazione. Le tre più diffuse si differenziano per facilità d'uso, logica che riescono a gestire, modo in cui contano l'uso e posto in cui stanno i dati.</p>
 
@@ -730,7 +751,7 @@
 
                 <!-- Section 6: Costi e rientro -->
                 <section class="content-section">
-                    <h2>6. Da cosa dipende il costo e come calcolare il rientro</h2>
+                    <h2 id="costi-e-rientro">6. Da cosa dipende il costo e come calcolare il rientro</h2>
 
                     <p>La domanda più frequente è &ldquo;quanto costa?&rdquo;. La risposta onesta è che non esiste un prezzo di listino: due automazioni con lo stesso nome possono avere perimetri molto diversi. Il costo dipende da alcune voci che conviene chiarire prima di chiedere un preventivo.</p>
 
@@ -811,7 +832,7 @@
 
                 <!-- Section 7: Errori da Evitare -->
                 <section class="content-section">
-                    <h2>7. Gli errori da evitare</h2>
+                    <h2 id="errori-da-evitare">7. Gli errori da evitare</h2>
 
                     <p>L'entusiasmo per l'automazione AI porta a errori costosi. Questi sono i più comuni e il modo per prevenirli.</p>
 
@@ -849,7 +870,7 @@
 
                 <!-- Section 8: Piano d'Azione -->
                 <section class="content-section">
-                    <h2>8. Checklist: un piano d'azione in quattro passi</h2>
+                    <h2 id="piano-in-quattro-passi">8. Checklist: un piano d'azione in quattro passi</h2>
 
                     <p>Ecco un piano concreto per passare dall'idea alla prima automazione. Le prime due settimane le può fare il tuo team da solo; i tempi dei passi successivi dipendono dal processo e si fissano nel piano di lavoro.</p>
 
@@ -997,7 +1018,7 @@
 
                 <!-- FAQ Section -->
                 <section class="content-section faq-section">
-                    <h2>Domande frequenti: automazione dei processi manuali con AI</h2>
+                    <h2 id="domande-frequenti">Domande frequenti: automazione dei processi manuali con AI</h2>
 
                     <div class="faq-item">
                         <h3>Quali processi manuali conviene automatizzare per primi?</h3>
@@ -1037,7 +1058,7 @@
 
                 <!-- Conclusione -->
                 <section class="content-section">
-                    <h2>Conclusione: cinque passi per partire</h2>
+                    <h2 id="conclusioni">Conclusione: cinque passi per partire</h2>
 
                     <p>L'automazione dei processi manuali con AI è una possibilità concreta oggi, a patto di scegliere bene il processo e di misurarlo prima e dopo. I cinque passi:</p>
 
@@ -1060,7 +1081,7 @@
 
                 <!-- Related Articles -->
                 <section class="content-section">
-                    <h2>Articoli correlati</h2>
+                    <h2 id="approfondimenti">Articoli correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-costi-automazione-guida.html" class="related-card">
                             <span class="related-category">Automazione</span>
@@ -1088,7 +1109,7 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>Prima misuriamo, poi automatizziamo</h2>
+            <h2 id="cta">Prima misuriamo, poi automatizziamo</h2>
             <p>La prima chiamata di 30 minuti è gratuita: raccontaci la tua esigenza e ti diciamo se l'AI può alleggerire il lavoro manuale. Se non serve, te lo diciamo.</p>
             <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>
         </div>

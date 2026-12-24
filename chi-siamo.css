@@ -382,6 +382,10 @@
     line-height: 1.65;
 }
 
+.about-page .timeline-content p + p {
+    margin-top: 0.6rem;
+}
+
 /* ---------- Offices ---------- */
 .about-page .offices-section {
     padding: var(--about-section) 0;

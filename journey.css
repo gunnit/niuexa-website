@@ -1,0 +1,290 @@
+/* Shared first screens for the service, discovery and conversion pages.
+   The home palette and display type carry over to the shared navigation. */
+body {
+    --journey-ink: #0f2638;
+    --journey-dark: #091620;
+    --journey-paper: #f6f8f7;
+    --polish-container: 1240px;
+}
+#main-content :is(.container, .hero-container) {
+    padding-inline: clamp(18px, 3vw, 24px);
+}
+#main-content :is(.hero-title, .section-title) {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+#main-content :is(.hero-title, .hero-subtitle, .hero-buttons) {
+    opacity: 1;
+    animation: none;
+    transform: none;
+}
+#main-content .btn {
+    border-radius: 100px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 100%;
+}
+#main-content :is(.journey-hero, .about-hero, .contact-hero, .calculator-hero, .consulting-hero, .rt-hero) .hero-title {
+    font-size: clamp(2.125rem, 4.8vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -.04em;
+    line-height: 1.06;
+    margin: 0 0 1.25rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+#main-content :is(.journey-hero, .contact-hero, .calculator-hero, .consulting-hero, .rt-hero) {
+    background: var(--journey-dark);
+    border-radius: 0 0 18px 18px;
+    padding: clamp(106px, 9vw, 138px) 0 40px;
+}
+#main-content :is(.contact-hero, .calculator-hero, .consulting-hero, .rt-hero, .about-hero)::before {
+    content: none;
+}
+#main-content :is(.journey-hero, .about-hero, .contact-hero, .calculator-hero, .consulting-hero, .rt-hero) .hero-subtitle {
+    text-align: left;
+    line-height: 1.5;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    padding: 0;
+    text-wrap: pretty;
+}
+#main-content :is(.journey-hero, .consulting-hero, .rt-hero, .calculator-hero) .hero-title .highlight {
+    color: inherit;
+}
+#main-content :is(.hero-buttons, .rt-actions) {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 0;
+}
+.aeo-campaign-page #main-content .rt-actions {
+    margin-block: 20px;
+}
+#main-content :is(.hero-buttons, .rt-actions) .btn {
+    min-height: 48px;
+    padding: 13px 21px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: none;
+}
+body:not(.aeo-campaign-page) #main-content :is(.hero-buttons, .rt-actions) .btn-primary {
+    color: var(--journey-ink);
+    background: white;
+    border: 1px solid white;
+}
+#main-content .hero-buttons .btn-secondary,
+.readiness-tool-page:not(.aeo-campaign-page) #main-content .rt-actions .btn-secondary {
+    color: white;
+    background: rgb(9 22 32 / 50%);
+    border: 1px solid rgb(255 255 255 / 65%);
+}
+body:not(.aeo-campaign-page) #main-content :is(.hero-buttons, .rt-actions) .btn:is(:hover, :focus-visible) {
+    background: #d2f6eb;
+    border-color: #d2f6eb;
+    color: var(--journey-ink);
+}
+
+/* Service pages use an actual Niuexa session. Keep the text on a dark
+   surface at all widths, including when the photo is still loading. */
+#main-content .journey-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: clamp(600px, 80vh, 780px);
+    padding: 136px 0 56px;
+}
+#main-content .journey-hero > .chapter-photo {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    height: calc(100% - 70px);
+    width: 64%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+@media (min-width: 761px) {
+    .home-page #main-content .journey-hero > .chapter-photo {
+        left: 30%;
+        width: 100%;
+    }
+}
+#main-content .journey-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    z-index: 1;
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+    animation: none;
+    background: linear-gradient(90deg, #091620 36%, rgb(9 22 32 / 86%) 49%, transparent 74%),
+                linear-gradient(0deg, rgb(9 22 32 / 55%), transparent 45%);
+}
+#main-content .journey-hero > :is(.hero-container, .container) {
+    display: block;
+    margin: auto;
+    padding-block: 0;
+    width: 100%;
+    max-width: 1240px;
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+#main-content .journey-hero .hero-content {
+    margin: 0;
+    max-width: min(55%, 598px);
+    text-align: left;
+}
+#main-content .journey-hero .hero-title {
+    max-width: 16ch;
+    color: white;
+}
+#main-content .journey-hero .hero-subtitle {
+    max-width: 45ch;
+    color: #dde6ec;
+    margin: 0 0 28px;
+}
+#main-content .journey-hero .hero-note {
+    color: #d4dfe7;
+    margin: 16px 0 0;
+    font-size: .94rem;
+    line-height: 1.45;
+}
+#main-content .journey-hero .hero-stats {
+    margin: 28px 0 0;
+}
+#main-content .journey-hero .stat-label {
+    font-size: .96rem;
+}
+
+.home-page #main-content .aeo-banner {
+    background: var(--journey-ink);
+    padding-block: 32px;
+}
+.home-page #main-content .aeo-banner::before {
+    content: none;
+}
+.home-page #main-content .services-overview {
+    padding-block: clamp(40px, 5vw, 76px);
+    background: var(--journey-paper);
+}
+.products-page #main-content .panel-main .btn-primary,
+.products-page #main-content .panel-rail .btn-primary {
+    background: var(--journey-ink);
+    box-shadow: none;
+    color: white;
+}
+.products-page #main-content .product-index {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 0;
+    padding-block: 5px;
+    border-block: 1px solid #c7d4d9;
+}
+.products-page #main-content .product-index a {
+    background: none;
+    color: var(--journey-ink);
+    border: none;
+    border-radius: 0;
+    padding: 6px 0;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+.products-page #main-content .product-index a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+@media (max-width: 920px) {
+    .products-page #main-content .product-index {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Task pages keep their form, calculator or contents near the top. */
+.about-page #main-content .about-hero, .aeo-campaign-page #main-content .rt-hero {
+    background: var(--journey-paper);
+    padding: clamp(104px, 9vw, 136px) 0 48px;
+}
+.about-page #main-content .about-hero .hero-content {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(24px, 6vw, 96px);
+}
+.about-page #main-content .about-hero .hero-title,
+.about-page #main-content .about-hero .hero-title .highlight {
+    color: var(--journey-ink);
+    margin: 0;
+}
+.aeo-campaign-page #main-content .rt-hero .hero-title {
+    font-size: clamp(2rem, 4.2vw, 3.75rem);
+}
+#main-content :is(.contact-hero, .calculator-hero) .hero-points {
+    margin-top: 20px;
+    padding-top: 16px;
+    gap: 10px 24px;
+}
+.contact-page #main-content .contact-hero .hero-content {
+    max-width: 100%;
+}
+.contact-page #main-content .contact-form-section {
+    background: var(--journey-paper);
+    padding-top: clamp(24px, 3vw, 42px);
+}
+.contact-page #main-content .form-column, .products-page #main-content .product-panel {
+    scroll-margin-top: 12px;
+}
+@media (max-width: 760px) {
+    .about-page #main-content .about-hero .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content .journey-hero {
+        --photo-height: clamp(206px, 54vw, 300px);
+        min-height: 0;
+        padding: calc(54px + var(--photo-height)) 0 36px;
+    }
+    #main-content .journey-hero > .chapter-photo {
+        left: 0;
+        top: 70px;
+        width: 100%;
+        height: var(--photo-height);
+        object-position: 50% 42%;
+    }
+    #main-content .journey-hero::before {
+        top: 70px;
+        height: var(--photo-height);
+        background: linear-gradient(0deg, #091620, transparent 50%);
+    }
+    #main-content .journey-hero .hero-content {
+        max-width: 100%;
+    }
+    #main-content :is(.contact-hero, .calculator-hero, .consulting-hero, .rt-hero, .journey-hero, .about-hero) .hero-title {
+        font-size: clamp(1.95rem, 8.6vw, 2.625rem);
+        margin-bottom: 16px;
+    }
+    #main-content .journey-hero .hero-subtitle {
+        margin-bottom: 22px;
+    }
+    #main-content .journey-hero .stat-item {
+        padding-block: 10px;
+    }
+}
+@media (max-width: 560px) {
+    #main-content :is(.hero-buttons, .rt-actions) .btn {
+        width: 100%;
+    }
+    #main-content :is(.contact-hero, .calculator-hero) .hero-points {
+        gap: 8px;
+    }
+}

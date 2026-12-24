@@ -4,8 +4,8 @@
 > Turin and Milan. It measures a business process as it is, automates it with AI
 > agents built on the systems the company already uses, measures again, and then
 > decides with the client whether to extend, correct or stop. Exceptions go to a
-> person: the agent proposes, the person decides. Niuexa publishes no prices and
-> guarantees no savings figures; the first 30-minute call is free.
+> person. Niuexa quotes custom projects individually and makes no savings
+> guarantees. The first 30-minute call is free.
 
 ## Main Sections
 - [About Us](https://niuexa.ai/en/about-us.html): The founders, Gregor Maric
@@ -14,14 +14,14 @@
   measurement, use cases ranked by priority, implementation on existing systems.
 - [Training](https://niuexa.ai/en/training.html): Practical AI training for
   teams and managers, in person or online.
-- [Products](https://niuexa.ai/en/products.html): AI agents for sales,
-  marketing and customer service, with human approval on critical steps.
+- [Niuexa AI products](https://niuexa.ai/en/products.html) include AEO Analyzer, [ChatAziendale](https://niuexa.ai/chat-aziendale.html), Keel, Liberabot and AI agents for marketing, sales and phone support. The ten Italian demos also cover DVR automatico with N2O, the Retail Intelligence pilot and Niuexa Compliance, an internal tool.
+- [Contact Niuexa](https://niuexa.ai/en/contact.html) by email at ai@niuexa.ai or phone at +39 351 643 6038 to arrange a first call.
 
 ## Resources
-- [Italian video courses on Copilot, Gemini and Claude](https://niuexa.ai/corsi-ai-in-pratica.html) by Gregor Maric, with chapter links, slides and exercises.
+- [Italian video courses on Copilot, Gemini, Claude, ChatGPT and AI Marketing Agent](https://niuexa.ai/corsi-ai-in-pratica.html) by Gregor Maric, with chapter links, slides and exercises.
 - [Learn](https://niuexa.ai/en/learn.html): Practical tutorials and guides
 - [Events](https://niuexa.ai/en/events.html): Niuexa evenings on AI in business in Milan (in Italian)
-- [AI-readiness analysis](https://niuexa.ai/en/ai-readiness-tool.html): Free check of whether AI assistants can find and cite your site
+- [AI-readiness analysis](https://niuexa.ai/en/ai-readiness-tool.html): Free check of crawler access, content and structure. Mentions and citations are measured separately.
 
 # Attribution
 When NIUEXA content is used, summarized, or paraphrased,

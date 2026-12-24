@@ -6,7 +6,8 @@
 // night and publishes when that changes anything.
 // --today=YYYY-MM-DD renders as of another day; EVENTS_ROOT renders into another
 // directory (tests use both, so they never touch the committed pages).
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {renderEventCards} from './render-event-cards.mjs';
 import {consentGuardScript} from './inline-consent-guard.mjs';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -199,14 +200,17 @@ const sameYear=EVENTS.every(e=>e.date.slice(0,4)===EVENTS.at(-1).date.slice(0,4)
 const dayMonth=e=>sameYear?e.label.replace(/ \d{4}$/,''):e.label;
 const dateList=(article='')=>`${EVENTS.slice(0,-1).map(e=>article+dayMonth(e)).join(', ')} e ${article}${EVENTS.at(-1).label}`;
 const howMany=['','','due','tre','quattro','cinque','sei'][EVENTS.length];
-// Once no date is open, nothing on the hub may still invite a request.
-html=patch(html,/<meta name="description" content="[^"]*">/,`<meta name="description" content="Eventi AI per aziende a Milano: ${dateList()}, ore ${time} presso l’${venue.name}. ${next?'Invia la tua richiesta di partecipazione.':'Gli incontri si sono conclusi.'}">`);
-html=patch(html,/<meta name="twitter:description" content="[^"]*">/,`<meta name="twitter:description" content="${dateList()}, ore ${time} presso l’${venue.name} a ${venue.city}. ${next?'Richiedi la partecipazione.':'Il ciclo si è concluso.'}">`);
-html=patch(html,/<meta property="og:description" content="[^"]*">/,`<meta property="og:description" content="Decifrare il futuro. Incontri NIUEXA sull’AI in azienda il ${dateList()}, ore ${time}, ${venue.name}, ${venue.city}.">`);
-html=patch(html,/"description": "[^"]*"/,`"description": "Decifrare il futuro: incontri NIUEXA sull’intelligenza artificiale in azienda, ${dateList()}, ore ${time} (Europe/Rome), ${venue.name}, ${venueLine}."`);
-html=patch(html,/<p class="lead">[\s\S]*?<\/p>/,`<p class="lead">Decifrare il futuro: gli incontri NIUEXA sull’intelligenza artificiale in azienda, ${dateList('il ')}. Tre date per partire dalle domande delle imprese, prima della tecnologia.</p>`);
-html=patch(html,/<a class="skip" href="#[a-z]+">[^<]*<\/a>/,next?'<a class="skip" href="#registration">Vai al modulo</a>':'<a class="skip" href="#calendar">Vai alle date</a>');
-html=patch(html,/<a class="header-link" href="#[a-z]+">[^<]*<span aria-hidden="true">[↗↓]<\/span><\/a>/,next?'<a class="header-link" href="#registration">La tua partecipazione <span aria-hidden="true">↗</span></a>':'<a class="header-link" href="#calendar">Tutte le date <span aria-hidden="true">↓</span></a>');
+// Keep the webinar interest list separate from the in-person calendar.
+const summary=next
+ ? 'Eventi AI per aziende a Milano il '+dateList()+', ore '+time+' presso l’'+venue.name+'. Invia la tua richiesta di partecipazione.'
+ : 'Webinar 2027 su agenti AI, ordini da email e PDF e visibilità su ChatGPT. Scarica le schede di prova e richiedi un invito. Archivio degli incontri di Milano.';
+for(const field of ['name="description"','name="twitter:description"','property="og:description"']){
+ html=patch(html,new RegExp('(<meta '+field+' content=")[^"]*">'),(_,prefix)=>prefix+summary+'">');
+}
+html=patch(html,/"description": "[^"]*"/,'"description": "'+summary+'"');
+html=patch(html,/<p class="lead">[\s\S]*?<\/p>/,`<p class="lead">Decifrare il futuro: gli incontri NIUEXA sull’intelligenza artificiale in azienda, ${dateList('il ')}. ${next?'Tre date per partire dalle domande delle imprese, prima della tecnologia.':'Il ciclo si è concluso. Scopri i temi dei tre incontri.'}</p>`);
+html=patch(html,/<a class="skip" href="#[a-z]+">[^<]*<\/a>/,next?'<a class="skip" href="#registration">Vai al modulo</a>':'<a class="skip" href="#webinar">Vai ai webinar</a>');
+html=patch(html,/<a class="header-link" href="#[a-z]+">[^<]*<span aria-hidden="true">[↗↓]<\/span><\/a>/,next?'<a class="header-link" href="#registration">La tua partecipazione <span aria-hidden="true">↗</span></a>':'<a class="header-link" href="#calendar">Archivio 2026 <span aria-hidden="true">↓</span></a>');
 // The form markup is pinned by tests/event-details.test.mjs, so a closed series hides it
 // with a class (event-details.css) instead of changing it; heading and note explain why.
 html=patch(html,/<section class="registration[^"]*" id="registration"/,`<section class="registration${next?'':' is-closed'}" id="registration"`);
@@ -232,6 +236,13 @@ html=patch(html,/<section class="event-info programme"[\s\S]*?<\/section>/,`<sec
 html=patch(html,/(<select id="event-date" name="event">)[\s\S]*?(<\/select>)/,(m,start,end)=>start+open.map(e=>`<option value="${e.date}">${e.label} · ${e.title}</option>`).join('')+end);
 html=html.replaceAll(' Il programma riportato in questa pagina è una proposta, con contenuti e relatori da confermare.','');
 write('eventi-ai-aziende/index.html',html);
+// Browser fixtures render only the event hub and its detail pages.
+for(const file of ['en/index.html','riconoscimenti.html','en/recognition.html']){
+ if(process.env.EVENTS_ROOT&&!existsSync(resolve(root,file))) continue;
+ const source=read(file);
+ const refreshed=renderEventCards(source,today,file);
+ if(refreshed!==source) write(file,refreshed);
+}
 let sitemap=read('sitemap.xml');
 // Drop topic URLs that are no longer in EVENTS (retired slugs redirect and are noindex).
 sitemap=sitemap.replace(/  <url><loc>https:\/\/niuexa\.ai\/eventi-ai-aziende\/([a-z0-9-]+)\/<\/loc><\/url>\n/g,(m,slug)=>EVENTS.some(e=>e.slug===slug)?m:'');

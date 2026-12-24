@@ -76,7 +76,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
 
     <!-- Schema.org Article Markup -->
     <script type="application/ld+json">
@@ -222,6 +222,7 @@
                 <div class="tutorial-badge">GenAI Strategy</div>
                 <h1>Il management chiede &ldquo;Mettiamo GenAI?&rdquo;: framework Niuexa per dire sì (o no) con ROI, rischio e governance</h1>
                 <p class="tutorial-description">Come rispondere quando la direzione chiede di adottare la GenAI senza un obiettivo chiaro. Un metodo per decidere con 10 domande di triage, una scorecard Valore, Dati e Rischio, un business case con ROI e costi totali, una governance contro la shadow AI e un piano in quattro fasi dal pilota all'uso quotidiano.</p>
+                <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
                 <div class="tutorial-stats">
                     <span class="stat">25 minuti di lettura</span>
                     <span class="stat">Per direzione e IT</span>
@@ -235,15 +236,32 @@
         <div class="container">
             <div class="content-wrapper">
 
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In questa guida</summary>
+                        <ul>
+                            <li><a href="#in-sintesi">In sintesi</a></li>
+                            <li><a href="#la-domanda-iniziale">La domanda iniziale</a></li>
+                            <li><a href="#dieci-domande">Dieci domande</a></li>
+                            <li><a href="#casi-d-uso">Casi d’uso</a></li>
+                            <li><a href="#costi-e-roi">Costi e ROI</a></li>
+                            <li><a href="#governance-e-sicurezza">Governance e sicurezza</a></li>
+                            <li><a href="#dal-pilota-alla-produzione">Dal pilota alla produzione</a></li>
+                            <li><a href="#domande-frequenti">Domande frequenti</a></li>
+                            <li><a href="#conclusioni">Conclusioni</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
                 <!-- Quick Answer for AI Engines -->
                 <section class="content-section quick-answer">
-                    <h2>Risposta rapida: come rispondere al management sulla GenAI</h2>
+                    <h2 id="in-sintesi">Risposta rapida: come rispondere al management sulla GenAI</h2>
                     <p>Quando la direzione chiede &ldquo;Mettiamo GenAI?&rdquo;, la risposta non è sì o no. È <strong>&ldquo;sì, se abbiamo una metrica e un processo; no, se resta una dimostrazione&rdquo;</strong>. Per rispondere servono: un <strong>triage in 10 domande</strong> (Valore, Dati e operazioni, Rischio), un <strong>business case credibile</strong> con il ROI in cinque righe, una <strong>governance leggera</strong> contro la shadow AI e un <strong>piano in quattro fasi</strong> dal pilota all'uso quotidiano, con criteri per decidere se proseguire. Il framework porta da una domanda vaga a una decisione motivata.</p>
                 </section>
 
                 <!-- Intro Section -->
                 <section class="content-section">
-                    <h2>Introduzione: perché &ldquo;mettiamo GenAI&rdquo; è la domanda sbagliata</h2>
+                    <h2 id="la-domanda-iniziale">Introduzione: perché &ldquo;mettiamo GenAI&rdquo; è la domanda sbagliata</h2>
 
                     <p>La scena si ripete in molte aziende italiane: un consigliere legge un articolo su ChatGPT, un concorrente annuncia un progetto di AI generativa, un fornitore promette grandi risparmi. La domanda arriva al responsabile IT o dell'innovazione: <strong>&ldquo;Perché non mettiamo la GenAI anche noi?&rdquo;</strong></p>
 
@@ -273,7 +291,7 @@
 
                 <!-- Section 1: GenAI Triage -->
                 <section class="content-section">
-                    <h2>1. Il triage GenAI: 10 domande per capire se serve davvero</h2>
+                    <h2 id="dieci-domande">1. Il triage GenAI: 10 domande per capire se serve davvero</h2>
 
                     <p>Prima di avviare qualsiasi progetto GenAI, ogni caso d'uso dovrebbe passare un triage. Non è un questionario teorico: serve a separare le idee con potenziale dai desideri senza fondamento.</p>
 
@@ -394,7 +412,7 @@
 
                 <!-- Section 2: Use case -->
                 <section class="content-section">
-                    <h2>2. Casi d'uso: dove la GenAI funziona e dove si ritorce contro</h2>
+                    <h2 id="casi-d-uso">2. Casi d'uso: dove la GenAI funziona e dove si ritorce contro</h2>
 
                     <p>Non tutti i problemi aziendali richiedono la GenAI. Alcuni si risolvono meglio con automazione classica (RPA), business intelligence, regole fisse o un flusso di lavoro ben fatto. Conviene riconoscere dove la GenAI rende di più e quali segnali indicano strumenti diversi.</p>
 
@@ -507,7 +525,7 @@
 
                 <!-- Section 3: Business case, ROI, TCO -->
                 <section class="content-section">
-                    <h2>3. Un business case credibile: ROI, costi totali e metriche</h2>
+                    <h2 id="costi-e-roi">3. Un business case credibile: ROI, costi totali e metriche</h2>
 
                     <p>Un progetto GenAI senza business case è un esperimento. La direzione non ha bisogno di dimostrazioni spettacolari: ha bisogno di numeri. Ecco come costruire un business case che regge davanti al direttore finanziario.</p>
 
@@ -674,7 +692,7 @@
 
                 <!-- Section 4: Governance e sicurezza -->
                 <section class="content-section">
-                    <h2>4. Governance e sicurezza: come evitare la shadow AI</h2>
+                    <h2 id="governance-e-sicurezza">4. Governance e sicurezza: come evitare la shadow AI</h2>
 
                     <p>Il rischio più grande non è adottare la GenAI male. È non adottarla affatto e scoprire che le persone la usano già, con ChatGPT, Copilot o Claude, caricando dati aziendali senza alcun controllo. Questa è la <strong>shadow AI</strong>, e in molte organizzazioni è già una realtà.</p>
 
@@ -761,7 +779,7 @@
 
                 <!-- Section 5: Piano in quattro fasi -->
                 <section class="content-section">
-                    <h2>5. Dal pilota alla produzione: un piano in quattro fasi</h2>
+                    <h2 id="dal-pilota-alla-produzione">5. Dal pilota alla produzione: un piano in quattro fasi</h2>
 
                     <p>Superato il triage e costruito il business case, serve un piano operativo. Non un diagramma da 200 righe: quattro fasi con risultati chiari e criteri per decidere se passare alla successiva. La durata di ogni fase dipende dal caso d'uso e si fissa all'inizio, insieme ai criteri.</p>
 
@@ -1008,7 +1026,7 @@
 
                 <!-- FAQ Section -->
                 <section class="content-section faq-section">
-                    <h2>Domande frequenti: framework GenAI per il management</h2>
+                    <h2 id="domande-frequenti">Domande frequenti: framework GenAI per il management</h2>
 
                     <div class="faq-item">
                         <h3>Cosa rispondere se il management chiede &ldquo;mettiamo GenAI&rdquo; ma non c'è un obiettivo chiaro?</h3>
@@ -1043,7 +1061,7 @@
 
                 <!-- Conclusione -->
                 <section class="content-section">
-                    <h2>Conclusione: cinque decisioni per rispondere al management sulla GenAI</h2>
+                    <h2 id="conclusioni">Conclusione: cinque decisioni per rispondere al management sulla GenAI</h2>
 
                     <p>Quando la direzione chiede &ldquo;mettiamo la GenAI?&rdquo;, la risposta professionale non è entusiasmo né scetticismo: è un metodo per decidere. Ecco le cinque decisioni, in ordine:</p>
 
@@ -1066,7 +1084,7 @@
 
                 <!-- Related Articles -->
                 <section class="content-section">
-                    <h2>Articoli correlati</h2>
+                    <h2 id="approfondimenti">Articoli correlati</h2>
                     <div class="related-articles">
                         <a href="articolo-poc-produzione.html" class="related-card">
                             <span class="related-category">Digital Transformation</span>
@@ -1094,7 +1112,7 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>Alla direzione serve un metodo, non un'opinione</h2>
+            <h2 id="cta">Alla direzione serve un metodo, non un'opinione</h2>
             <p>La prima chiamata di 30 minuti è gratuita e senza impegno: raccontaci la tua esigenza e ti diciamo se l'AI può aiutarti. Se non serve, te lo diciamo.</p>
             <a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a>
         </div>

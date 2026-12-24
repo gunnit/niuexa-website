@@ -329,32 +329,33 @@ function renderHeader(article, ctx) {
   const dateStat = modified
     ? `<span class="stat">Aggiornato il <time datetime="${attr(modified)}">${escapeHtml(formatItalianDate(modified))}</time></span>`
     : '';
+  const review = ctx.reviewer
+    ? ` <span>Revisione di <a href="${attr(ctx.reviewer.url)}">${escapeHtml(ctx.reviewer.name)}</a></span>`
+    : '';
   return [
     `${pad}<section class="tutorial-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">${crumbs}</nav><div class="tutorial-intro">`,
     `${pad}${INDENT}<div class="tutorial-badge">${escapeHtml(article.badge ?? article.section)}</div>`,
     `${pad}${INDENT}<h1>${renderInline(article.h1 ?? article.title)}</h1>`,
     `${pad}${INDENT}<p class="tutorial-description">${renderInline(article.standfirst ?? article.description)}</p>`,
-    ...(ctx.author.type === 'Organization' ? [
-      `${pad}${INDENT}<p class="article-meta">A cura di <a href="${attr(ctx.author.url)}">${escapeHtml(ctx.author.name)}</a></p>`,
-    ] : []),
+    `${pad}${INDENT}<p class="article-meta">A cura di <a href="${attr(ctx.author.url)}">${escapeHtml(ctx.author.name)}</a>${review}</p>`,
     `${pad}${INDENT}<div class="tutorial-stats">${stats}${dateStat}</div>`,
     `${pad}</div></div></section>`,
   ].join('\n');
 }
 
-function renderToc(sections, faqAnchor) {
+function renderToc(entries) {
   const pad = ' '.repeat(12);
-  const entries = [...sections.map((s) => ({ anchor: s.anchor, title: s.title }))];
-  if (faqAnchor) entries.push({ anchor: faqAnchor.anchor, title: faqAnchor.title });
   const items = entries
-    .map((e) => `${pad}${INDENT}${INDENT}<li><a href="#${e.anchor}">${escapeHtml(e.title)}</a></li>`)
+    .map((e) => `${pad}${INDENT.repeat(3)}<li><a href="#${attr(e.anchor)}">${escapeHtml(e.title)}</a></li>`)
     .join('\n');
   return [
     `${pad}<nav class="article-toc" aria-labelledby="article-toc-heading">`,
-    `${pad}${INDENT}<h2 id="article-toc-heading">Indice</h2>`,
-    `${pad}${INDENT}<ul>`,
+    `${pad}${INDENT}<details>`,
+    `${pad}${INDENT.repeat(2)}<summary id="article-toc-heading">In questa guida</summary>`,
+    `${pad}${INDENT.repeat(2)}<ul>`,
     items,
-    `${pad}${INDENT}</ul>`,
+    `${pad}${INDENT.repeat(2)}</ul>`,
+    `${pad}${INDENT}</details>`,
     `${pad}</nav>`,
   ].join('\n');
 }
@@ -516,15 +517,14 @@ export function renderArticle(article, { site, authors, allArticles = [] }) {
   };
 
   const body = [
-    ...(article.hero ? [renderHero(article.hero)] : []),
-    renderToc(
-      [
-        ...(article.quick_answer ? [{ anchor: 'risposta-rapida', title: 'Risposta rapida' }] : []),
-        ...sections,
-      ],
-      faqAnchor,
-    ),
+    renderToc([
+      ...(article.quick_answer ? [{ anchor: 'risposta-rapida', title: 'Risposta rapida' }] : []),
+      ...sections,
+      ...(hasSources(article) ? [{ anchor: 'fonti', title: article.sources_heading ?? 'Fonti e perimetro' }] : []),
+      ...(faqAnchor ? [faqAnchor] : []),
+    ]),
     ...(article.quick_answer ? [renderQuickAnswer(article)] : []),
+    ...(article.hero ? [renderHero(article.hero)] : []),
     ...sections.map((s) => s.html),
     ...(hasSources(article) ? [renderSources(article)] : []),
     ...(faqAnchor ? [renderFaq(article, faqAnchor)] : []),

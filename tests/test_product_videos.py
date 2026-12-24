@@ -94,13 +94,28 @@ class ProductVideoTests(unittest.TestCase):
             "/assets/products/compliance.mp4", "/assets/products/compliance-chatbot.mp4"])
         self.assertTrue((ROOT / "assets/products/compliance.it.vtt").read_text(encoding="utf-8").startswith("WEBVTT"))
 
+    def test_inthezon_has_its_own_captioned_amazon_demo(self):
+        catalog = Players("products.html")
+        watch = Players("video-inthezon.html")
+        self.assertIn("#inthezon", catalog.links)
+        self.assertIn("/products.html#inthezon", watch.links)
+        entry = catalog.html.split('id="inthezon"', 1)[1].split("</article>", 1)[0]
+        self.assertIn('href="/video-inthezon.html"', entry)
+        for html in (entry, watch.html):
+            self.assertIn('src="/assets/products/inthezon.mp4"', html)
+            self.assertIn('kind="captions" src="/assets/products/inthezon.it.vtt" srclang="it"', html)
+            self.assertIn("dati simulati", html.lower())
+        captions = (ROOT / "assets/products/inthezon.it.vtt").read_text(encoding="utf-8")
+        self.assertTrue(captions.startswith("WEBVTT"))
+        self.assertIn("Nuvella", captions)
+
     def test_catalog_watch_pages_and_sitemap_agree(self):
         catalog = Players("products.html")
         home = Players("index.html")
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         listing, = (item for item in catalog.schema if item.get("@type") == "ItemList")
         self.assertEqual(len(catalog.players), listing["numberOfItems"])
-        self.assertEqual(len({p["src"] for p in catalog.players}), 10)
+        self.assertEqual(len({p["src"] for p in catalog.players}), 11)
         self.assertIn("#retail-intelligence", catalog.links)
         self.assertEqual([p["src"] for p in home.players], ["/assets/products/aeo-analyzer.mp4"])
         for player, item in zip(catalog.players, listing["itemListElement"], strict=True):

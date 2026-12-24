@@ -70,7 +70,7 @@
     <link rel="stylesheet" href="/styles.css?v=20261029">
     <link rel="stylesheet" href="/polish.css?v=20261005">
     <!-- Same founder, card and CTA components as Chi siamo / About us -->
-    <link rel="stylesheet" href="/chi-siamo.css?v=20261218">
+    <link rel="stylesheet" href="/chi-siamo.css?v=20261224">
     <link rel="stylesheet" href="/gregor-maric.css?v=20261212">
 
     <!-- Schema.org JSON-LD -->
@@ -88,7 +88,7 @@
             "mainEntity": {"@id": "https://niuexa.ai/gregor-maric.html#person"},
             "inLanguage": "en",
             "datePublished": "2026-07-29",
-            "dateModified": "2026-10-05T17:44:27+02:00",
+            "dateModified": "2026-12-24",
             "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
@@ -176,10 +176,46 @@
         {
             "@context": "https://schema.org",
             "@type": "Book",
-            "name": "The MCP Blueprint",
+            "name": "Claude Code Mastery",
+            "bookFormat": ["https://schema.org/EBook", "https://schema.org/Paperback"],
+            "sameAs": ["https://www.amazon.com/dp/B0G5739K5S", "https://www.amazon.com/dp/B0H7QBVD8Y"],
+            "inLanguage": "en",
+            "author": {"@id": "https://niuexa.ai/gregor-maric.html#person"}
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "name": "CITED, NOT RANKED",
+            "bookFormat": ["https://schema.org/EBook", "https://schema.org/Paperback"],
+            "sameAs": ["https://www.amazon.com/dp/B0HB9TH5TR", "https://www.amazon.com/dp/B0HMG8NR1T"],
+            "inLanguage": "en",
+            "author": [{"@id": "https://niuexa.ai/gregor-maric.html#person"}, {"@type": "Person", "name": "Roberto Botto"}]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "name": "Il Protocollo MCP",
             "bookFormat": "https://schema.org/EBook",
+            "sameAs": "https://www.amazon.it/dp/B0GHT3RNR1",
+            "inLanguage": "it",
+            "author": {"@id": "https://niuexa.ai/gregor-maric.html#person"}
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "name": "Oltre il Divario Digitale",
+            "bookFormat": ["https://schema.org/EBook", "https://schema.org/Paperback"],
+            "sameAs": ["https://www.amazon.it/dp/B0FMKGMMKS", "https://www.amazon.it/dp/B0FN4MCN8K"],
+            "inLanguage": "it",
+            "author": {"@id": "https://niuexa.ai/gregor-maric.html#person"}
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "name": "The MCP Blueprint",
+            "bookFormat": ["https://schema.org/EBook", "https://schema.org/Paperback"],
             "url": "https://niuexa.ai/books/mcp-blueprint/resources.html",
-            "sameAs": "https://www.amazon.com/dp/B0GPNSPK3Y",
+            "sameAs": ["https://www.amazon.com/dp/B0GPNSPK3Y", "https://www.amazon.com/dp/B0HX1K4RK2"],
             "inLanguage": "en",
             "isPartOf": {"@type": "BookSeries", "name": "AI Operator Series", "url": "https://niuexa.ai/ai-operator-series.html"},
             "author": {"@id": "https://niuexa.ai/gregor-maric.html#person"}
@@ -243,9 +279,9 @@
             "@context": "https://schema.org",
             "@type": "Book",
             "name": "The AI Accounting Workbench",
-            "bookFormat": "https://schema.org/EBook",
+            "bookFormat": ["https://schema.org/EBook", "https://schema.org/Paperback"],
             "url": "https://accounting-workbench-kit.ai-0e0a.chatgpt.site/",
-            "sameAs": "https://www.amazon.com/dp/B0HVVDGTRY",
+            "sameAs": ["https://www.amazon.com/dp/B0HVVDGTRY", "https://www.amazon.com/dp/B0HX12YZ8Z"],
             "inLanguage": "en",
             "isPartOf": {"@type": "BookSeries", "name": "The AI Workbench"},
             "author": {"@id": "https://niuexa.ai/gregor-maric.html#person"}
@@ -285,7 +321,7 @@
                     "name": "What books has Gregor Maric written?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Gregor Maric wrote The MCP Blueprint, The One-Person Empire, The No-Code AI Automation Bible and The AI Agents Field Guide for the AI Operator Series. The AI Workbench series includes The AI Marketing Workbench, The AI Sales Workbench and The AI Accounting Workbench."
+                        "text": "Gregor Maric wrote Claude Code Mastery and co-authored CITED, NOT RANKED with Roberto Botto. His books in Italian include Il Protocollo MCP and Oltre il Divario Digitale. He wrote The MCP Blueprint, The One-Person Empire, The No-Code AI Automation Bible and The AI Agents Field Guide for the AI Operator Series. The AI Workbench series includes The AI Marketing Workbench, The AI Sales Workbench and The AI Accounting Workbench."
                     }
                 },
                 {
@@ -348,6 +384,7 @@
                         <p>Gregor Maric has worked in business process automation since 2012: document workflows, RPA and, today, AI agents. He founded Niuexa with Roberto Botto to bring the same approach to SMEs: start from the process, measure it, and use AI only where it is needed.</p>
                         <p>At Niuexa he leads the automation projects and the training. The work always starts from one process at a time: he measures it as it is, automates it on the systems the company already uses (CRM, ERP, document management) and measures it again with the same criteria.</p>
                         <p>The principle he brings to every project is simple: the agent proposes, the person decides. Exceptions go to a person, never straight into the ERP. And when AI is not needed, he says so.</p>
+                        <p><a class="ceo-profile-link" href="#books">Explore Gregor Maric’s books</a></p>
                     </div>
                     <div class="ceo-social">
                         <div class="social-item">
@@ -418,53 +455,93 @@
     <!-- Publications -->
     <section class="ceo-section publications-section">
         <div class="container">
-            <h2 class="section-title">Publications</h2>
-            <p class="section-intro">Gregor Maric is the author of <a href="/ai-operator-series.html">The AI Operator Series</a>, a collection of practical ebooks on implementing AI systems and agents.</p>
+            <h2 class="section-title" id="books">Books by Gregor Maric</h2>
+            <div class="values-grid">
+                <div class="value-card book-card" id="claude-code-mastery">
+                    <small>In English</small>
+                    <h3 lang="en">Claude Code Mastery</h3>
+                    <p>Set project rules in <code>CLAUDE.md</code>, choose which commands need approval and review Claude’s changes before you merge.</p>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0G5739K5S" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · Claude Code Mastery">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0G5739K5S" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · Claude Code Mastery">Kindle · Amazon.it</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0H7QBVD8Y" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.com · Claude Code Mastery">Paperback · Amazon.com</a>
+                </div>
+                <div class="value-card book-card" id="cited-not-ranked">
+                    <small>In English</small>
+                    <h3 lang="en">CITED, NOT RANKED</h3>
+                    <p>Written with Roberto Botto. Start with a buyer’s question, trace the sources an AI assistant cites and test one change to your site over 30 days.</p>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HB9TH5TR" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · CITED, NOT RANKED">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0HB9TH5TR" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · CITED, NOT RANKED">Kindle · Amazon.it</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HMG8NR1T" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.com · CITED, NOT RANKED">Paperback · Amazon.com</a>
+                </div>
+                <div class="value-card book-card" id="il-protocollo-mcp">
+                    <small>In Italian</small>
+                    <h3 lang="it">Il Protocollo MCP</h3>
+                    <p>Build an MCP server in Python and have your assistant ask for approval before it changes a customer record in the CRM.</p>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0GHT3RNR1" target="_blank" rel="noopener noreferrer" aria-label="Kindle on Amazon — Il Protocollo MCP">Kindle on Amazon</a>
+                </div>
+                <div class="value-card book-card" id="oltre-il-divario-digitale">
+                    <small>In Italian</small>
+                    <h3 lang="it">Oltre il Divario Digitale</h3>
+                    <p>Use the ROSA method and a 90-day plan to choose a first AI project for your small business and measure its costs and results.</p>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0FMKGMMKS" target="_blank" rel="noopener noreferrer" aria-label="Kindle on Amazon — Oltre il Divario Digitale">Kindle on Amazon</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0FN4MCN8K" target="_blank" rel="noopener noreferrer" aria-label="Paperback on Amazon — Oltre il Divario Digitale">Paperback on Amazon</a>
+                </div>
+            </div>
+            <p class="section-intro">The <a href="/ai-operator-series.html">AI Operator Series</a> includes four practical guides in English to building and deploying AI systems and agents.</p>
             <div class="values-grid">
                 <div class="value-card book-card">
                     <h3>The MCP Blueprint</h3>
                     <p>The Model Context Protocol applied to AI integrations in business.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GPNSPK3Y" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Kindle — The MCP Blueprint">Buy on Amazon</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GPNSPK3Y" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · The MCP Blueprint">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0GPNSPK3Y" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · The MCP Blueprint">Kindle · Amazon.it</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HX1K4RK2" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.com · The MCP Blueprint">Paperback · Amazon.com</a>
                     <a class="book-link" href="/books/mcp-blueprint/resources.html" aria-label="Free book resources — The MCP Blueprint">Free book resources <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="value-card book-card">
                     <h3>The One-Person Empire</h3>
                     <p>Building and growing an AI-based business run by a single person.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GPPC2XCL" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Kindle — The One-Person Empire">Buy on Amazon</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GPPC2XCL" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · The One-Person Empire">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0GPPC2XCL" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · The One-Person Empire">Kindle · Amazon.it</a>
                     <a class="book-link" href="/books/one-person-empire/resources.html" aria-label="Free book resources — The One-Person Empire">Free book resources <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="value-card book-card">
                     <h3>The No-Code AI Automation Bible</h3>
                     <p>32 ready-to-use automations you can build without writing code.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GQTTG3YG" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Kindle — The No-Code AI Automation Bible">Buy on Amazon</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GQTTG3YG" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · The No-Code AI Automation Bible">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0GQTTG3YG" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · The No-Code AI Automation Bible">Kindle · Amazon.it</a>
                     <a class="book-link" href="/books/no-code-ai-bible/resources.html" aria-label="Free book resources — The No-Code AI Automation Bible">Free book resources <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="value-card book-card">
                     <h3>The AI Agents Field Guide</h3>
                     <p>Taking AI agents into production reliably, with the controls they need.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GQN6G49M" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Kindle — The AI Agents Field Guide">Buy on Amazon</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0GQN6G49M" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · The AI Agents Field Guide">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0GQN6G49M" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · The AI Agents Field Guide">Kindle · Amazon.it</a>
                     <a class="book-link" href="/books/ai-agents-field-guide/resources.html" aria-label="Free book resources — The AI Agents Field Guide">Free book resources <span aria-hidden="true">→</span></a>
                 </div>
             </div>
-            <p class="section-intro"><strong>The AI Workbench</strong> brings ChatGPT and Claude into everyday marketing, sales and accounting tasks. Each book includes a free practice kit.</p>
+            <p class="section-intro">The three English-language books in <strong>The AI Workbench</strong> cover everyday marketing, sales and accounting tasks with ChatGPT and Claude. Each book includes a free practice kit.</p>
             <div class="values-grid">
                 <div class="value-card book-card">
                     <h3>The AI Marketing Workbench</h3>
                     <p>Use customer research to plan a campaign and decide what to change after launch.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVDQHMT1" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Kindle — The AI Marketing Workbench">Buy on Amazon · Kindle</a>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVRL5GC7" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Paperback — The AI Marketing Workbench">Buy on Amazon · Paperback</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVDQHMT1" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · The AI Marketing Workbench">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0HVDQHMT1" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · The AI Marketing Workbench">Kindle · Amazon.it</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVRL5GC7" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.com · The AI Marketing Workbench">Paperback · Amazon.com</a>
                     <a class="book-link" href="https://workbench-kit.ai-0e0a.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Free practice kit — The AI Marketing Workbench">Free practice kit <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="value-card book-card">
                     <h3>The AI Sales Workbench</h3>
                     <p>Follow a sale from the first customer call to a signed order.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVVBVHVC" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Paperback — The AI Sales Workbench">Buy on Amazon · Paperback</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVVBVHVC" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.com · The AI Sales Workbench">Paperback · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0HVVBVHVC" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.it · The AI Sales Workbench">Paperback · Amazon.it</a>
                     <a class="book-link" href="https://sales-workbench-kit.ai-0e0a.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Free practice kit — The AI Sales Workbench">Free practice kit <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="value-card book-card">
                     <h3>The AI Accounting Workbench</h3>
                     <p>Check invoices and work through a month-end close.</p>
-                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVVDGTRY" target="_blank" rel="noopener noreferrer" aria-label="Buy on Amazon · Kindle — The AI Accounting Workbench">Buy on Amazon · Kindle</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HVVDGTRY" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.com · The AI Accounting Workbench">Kindle · Amazon.com</a>
+                    <a class="btn btn-primary" href="https://www.amazon.it/dp/B0HVVDGTRY" target="_blank" rel="noopener noreferrer" aria-label="Kindle · Amazon.it · The AI Accounting Workbench">Kindle · Amazon.it</a>
+                    <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HX12YZ8Z" target="_blank" rel="noopener noreferrer" aria-label="Paperback · Amazon.com · The AI Accounting Workbench">Paperback · Amazon.com</a>
                     <a class="book-link" href="https://accounting-workbench-kit.ai-0e0a.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Free practice kit — The AI Accounting Workbench">Free practice kit <span aria-hidden="true">→</span></a>
                 </div>
             </div>
@@ -490,7 +567,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>What books has Gregor Maric written?</h3></summary>
-                    <p>Gregor Maric wrote The MCP Blueprint, The One-Person Empire, The No-Code AI Automation Bible and The AI Agents Field Guide for the AI Operator Series. The AI Workbench series includes The AI Marketing Workbench, The AI Sales Workbench and The AI Accounting Workbench.</p>
+                    <p>Gregor Maric wrote Claude Code Mastery and co-authored CITED, NOT RANKED with Roberto Botto. His books in Italian include Il Protocollo MCP and Oltre il Divario Digitale. He wrote The MCP Blueprint, The One-Person Empire, The No-Code AI Automation Bible and The AI Agents Field Guide for the AI Operator Series. The AI Workbench series includes The AI Marketing Workbench, The AI Sales Workbench and The AI Accounting Workbench.</p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Where can I follow Gregor Maric?</h3></summary>

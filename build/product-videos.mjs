@@ -126,8 +126,8 @@ function row(p) {
     </article>`;
 }
 
-const title = 'Prodotti e agenti AI per aziende | Video e soluzioni Niuexa';
-const summary = `Scopri le ${products.length} soluzioni AI di Niuexa. Guarda i video di AEO Analyzer, ChatAziendale, Retail Intelligence, Niuexa Compliance e degli agenti AI per le aziende.`;
+const title = 'Prodotti Niuexa e agenti AI per aziende | Demo video';
+const summary = `Confronta i prodotti Niuexa per aziende. Guarda le demo di AEO Analyzer, ChatAziendale, Keel, Liberabot e degli agenti AI per marketing, vendite e assistenza.`;
 const featured = products.find(p => p.id === 'aeo-analyzer');
 page({
   url: catalog, title, summary, preview: featured,
@@ -155,7 +155,7 @@ page({
   main: `<div class="catalog-wrap" id="products">
       <header class="catalog-intro">
         <h1>Prodotti <span>AI</span> per le aziende</h1>
-        <p>Scopri le ${products.length} soluzioni Niuexa. Scegli un prodotto per vedere come funziona.</p>
+        <p>Confronta i prodotti Niuexa per vendite, marketing, assistenza e processi aziendali. Per ciascuna delle ${products.length} soluzioni trovi una demo e un esempio pratico.</p>
       </header>
       <nav class="catalog-index" aria-label="Vai al prodotto">
         ${products.map(p => `<a href="#${p.id}">${escape(p.short || p.name)}</a>`).join('\n        ')}

@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
     <link rel="stylesheet" href="article-visuals.css?v=20260812">
 
     <script type="application/ld+json">
@@ -96,26 +96,33 @@
             <div class="tutorial-badge">AI Agents e Automazione</div>
             <h1>AI agent in produzione: progettare la coda di lavoro con il framework 4C</h1>
             <p class="tutorial-description">Una demo mostra una singola esecuzione. Un servizio operativo deve gestire priorità, capacità limitata, interruzioni e prove di completamento. Le 4C rendono questo turno di lavoro esplicito.</p>
+            <p class="article-meta">A cura di <a href="/chi-siamo.html#gregor-maric">Gregor Maric</a></p>
             <div class="tutorial-stats"><span class="stat">10 minuti di lettura</span><span class="stat">Per COO, IT e process owner</span><span class="stat">Framework operativo 4C</span><span class="stat">Aggiornato il <time datetime="2026-10-05">5 ottobre 2026</time></span></div>
         </div></div></section>
 
         <article class="tutorial-content"><div class="container"><div class="content-wrapper">
-            <figure class="article-visual article-visual-hero"><img src="img/articles/coda-lavoro-ai-agent/coda-lavoro-ai-agent-og.png" alt="Framework Niuexa delle 4C per gestire il turno operativo di un AI agent" width="1200" height="630" loading="eager" decoding="async"><figcaption>Un AI agent diventa un servizio quando ogni lavoro ha ingresso, capacità assegnata, stato recuperabile e prova finale.</figcaption></figure>
 
-            <nav class="article-toc" aria-labelledby="article-toc-heading"><h2 id="article-toc-heading">Indice</h2><ul>
-                <li><a href="#risposta-rapida">Risposta rapida</a></li>
-                <li><a href="#demo-servizio">Dalla demo al servizio</a></li>
-                <li><a href="#framework-4c">Il framework 4C</a></li>
-                <li><a href="#stati-operativi">Stati e riconciliazione</a></li>
-                <li><a href="#metriche">Metriche utili</a></li>
-                <li><a href="#pilota">Pilota in sei passaggi</a></li>
-                <li><a href="#faq">FAQ</a></li>
-            </ul></nav>
+            <nav class="article-toc" aria-labelledby="article-toc-heading">
+                <details>
+                    <summary id="article-toc-heading">In questa guida</summary>
+                    <ul>
+                        <li><a href="#risposta-rapida">Risposta rapida</a></li>
+                        <li><a href="#demo-servizio">Dalla demo al servizio</a></li>
+                        <li><a href="#framework-4c">Il framework 4C</a></li>
+                        <li><a href="#stati-operativi">Stati e riconciliazione</a></li>
+                        <li><a href="#metriche">Metriche utili</a></li>
+                        <li><a href="#pilota">Pilota in sei passaggi</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </details>
+            </nav>
 
             <section class="content-section quick-answer">
                 <h2 id="risposta-rapida">Risposta rapida: che cosa serve a un AI agent per lavorare in produzione?</h2>
                 <p>Un AI agent operativo deve ricevere unità di lavoro identificabili, ordinarle con regole aziendali, rispettare limiti di capacità, salvare checkpoint e chiudere ogni attività con una prova verificabile. Il framework 4C organizza questi requisiti in Coda, Capacità, Continuità e Consegna.</p>
             </section>
+
+            <figure class="article-visual article-visual-hero"><img src="img/articles/coda-lavoro-ai-agent/coda-lavoro-ai-agent-og.png" alt="Framework Niuexa delle 4C per gestire il turno operativo di un AI agent" width="1200" height="630" loading="eager" decoding="async"><figcaption>Un AI agent diventa un servizio quando ogni lavoro ha ingresso, capacità assegnata, stato recuperabile e prova finale.</figcaption></figure>
 
             <section class="content-section">
                 <h2 id="demo-servizio">La demo esegue una richiesta; il servizio gestisce il lavoro nel tempo</h2>

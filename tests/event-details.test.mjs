@@ -67,8 +67,9 @@ test('existing registration transport, config, styling and five-field form remai
   // and again when a received request started reporting event_registration to GTM,
   // and again when a received request started ending on the thank-you page (20 October 2026 email),
   // and for the privacy fix removing URL queries/fragments from that event (PR #305),
-  // then for controlled NIUEXA scope and event-registration classification (6 November 2026).
-  'event-registration.mjs':'191fc9cf2e0520a2af68073bf097bfb6a5d26a0271d7d6357731907c56458ce0',
+  // then for controlled NIUEXA scope and event-registration classification (6 November 2026),
+  // and for separating the internal event label from the visitor's campaign (24 December 2026).
+  'event-registration.mjs':'14d71974e5ed8c2f6a1fce1d1bd93a08c846be5a724adc8a124de77599e2fafc',
   // Re-pinned for the tu validation messages (6 October 2026 email),
   // then for the fixed event-registration classification in the private provider payload.
   'event-registration-core.mjs':'9fa2885ffd8fd00252b6e2f5b77a60ca760e3b1c1eb839ea49f6da25ee103655',

@@ -1,0 +1,162 @@
+/* Webinar series. Shared typography, navigation and controls live in styles.css. */
+.webinar {
+    --web-ink: #0f2638;
+    --web-teal: #0b6b69;
+    --web-space: clamp(44px, 6vw, 80px);
+    color: var(--web-ink);
+    background: #f6f8f7;
+    padding-top: 70px;
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+}
+.webinar a:not(.btn) { color: var(--web-teal); font-weight: 600; text-underline-offset: .22em; }
+.webinar a:focus-visible { outline: 3px solid var(--web-teal); outline-offset: 4px; }
+.webinar .btn { gap: 16px; }
+.webinar .btn span { font-size: 1.25em; line-height: 1; }
+.web-hero, .web-program, .web-follow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 74px);
+    padding-block: var(--web-space);
+}
+.web-detail { padding-top: clamp(24px, 3.7vw, 48px); }
+.web-back, .web-next a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+.web-back { margin-top: 22px; }
+.web-back:hover, .web-next a:hover { text-decoration: underline; }
+.web-label, .web-index {
+    font: 500 .8rem/1.5 'JetBrains Mono', monospace;
+    color: var(--web-teal);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.web-label { display: flex; gap: 12px; align-items: center; }
+.web-label::before { content: ''; width: 34px; border-top: 2px solid; flex: none; }
+.webinar h1, .webinar h2, .webinar h3 {
+    text-wrap: balance;
+    letter-spacing: -.04em;
+    font-weight: 500;
+    line-height: 1.1;
+}
+.webinar h1 {
+    font-size: clamp(3.2rem, 6.3vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    margin-block: 20px;
+}
+.webinar h1 span { display: block; color: var(--web-teal); }
+.webinar .web-detail h1 { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+.webinar h2 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); }
+.webinar h3 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); margin-bottom: 10px; }
+.web-intro { max-width: 43ch; font-size: clamp(1.15rem, 1.6vw, 1.34rem); line-height: 1.5; }
+.web-date { max-width: 48ch; color: var(--medium-gray); margin-block: 16px 24px; }
+.web-note, .web-hero figcaption { color: var(--medium-gray); font-size: .925rem; margin-top: 12px; }
+.web-hero img { width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; border-radius: 4px; display: block; }
+.web-example {
+    color: var(--white);
+    background: var(--gradient-hero-dark);
+    padding: clamp(28px, 3.7vw, 50px);
+    border-radius: 6px;
+}
+.web-example .web-label { color: var(--signal-on-dark); }
+.web-example blockquote {
+    font: 500 clamp(1.45rem, 2.45vw, 2rem)/1.26 var(--font-primary);
+    letter-spacing: -.028em;
+    margin-block: 28px;
+    text-wrap: pretty;
+}
+.web-example dl div {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 12px;
+    padding-block: 12px;
+    border-top: 1px solid rgb(255 255 255 / 22%);
+}
+.web-example dt { color: var(--border-medium); }
+.web-example dd { text-align: right; font-weight: 600; }
+.web-outcome { margin-top: 18px; color: var(--signal-on-dark); }
+.web-program, .web-follow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    align-items: start;
+    border-top: 1px solid var(--border-medium);
+    scroll-margin-top: 75px;
+    row-gap: 25px;
+}
+.web-program ol { list-style: none; }
+.web-program li + li { border-top: 1px solid var(--border-medium); }
+.web-list a, .web-steps li {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    column-gap: clamp(18px, 2.4vw, 32px);
+    padding-block: 28px;
+    text-decoration: none;
+}
+.web-list li:first-child a, .web-steps li:first-child { padding-top: 4px; }
+.web-list li:last-child a, .web-steps li:last-child { padding-bottom: 4px; }
+.web-list a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
+.web-list p { color: var(--web-ink); font-weight: 400; }
+.web-index { font-size: 1rem; margin-top: 4px; }
+.web-arrow { font-size: 1.6rem; line-height: 1.2; }
+.web-steps li { grid-template-columns: max-content minmax(0, 1fr); }
+.web-steps p { grid-column: 2; }
+.web-reading { grid-column: 2; color: var(--medium-gray); }
+.web-reading a { display: block; padding-block: 8px; }
+.web-follow p { max-width: 64ch; margin-bottom: 18px; }
+.web-follow .web-call { border-top: 1px solid var(--border-medium); padding-top: 24px; margin: 32px 0 0; }
+.web-call a { display: block; padding-top: 5px; min-height: 44px; }
+.web-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 26px 42px; border-top: 1px solid var(--border-medium); }
+@media (max-width: 850px) {
+    .web-hero, .web-program, .web-follow { grid-template-columns: minmax(0, 1fr); }
+    .webinar h1 span { display: inline; }
+    .webinar h1, .webinar .web-detail h1 { font-size: clamp(2.4rem, 9.5vw, 4.3rem); margin-block: 16px; }
+    .web-hero img { aspect-ratio: 16 / 9; }
+    .web-reading { grid-column: 1; }
+    .web-back { margin-top: 12px; }
+    .web-label { font-size: .74rem; }
+    .web-label::before { width: 20px; }
+    .web-list a, .web-steps li { padding-block: 22px; column-gap: 14px; }
+    .web-list p { margin-top: 8px; }
+}
+@media (max-width: 500px) {
+    .web-example { padding: 22px; }
+    .web-list a { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 8px; }
+    .web-list .web-arrow { grid-column: 2; grid-row: 1; }
+    .web-list div { grid-column: 1 / -1; }
+    .web-steps li { grid-template-columns: minmax(0, 1fr); }
+    .web-steps p { grid-column: 1; }
+    .web-steps .web-index { margin: 0 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .webinar .btn, .webinar .btn::before { transition: none; }
+    .webinar .btn:hover { transform: none; }
+}
+
+.web-jump { display: block; width: fit-content; padding-block: 16px 4px; }
+.web-preview { scroll-margin-top: 85px; }
+.web-preview .web-label { margin-bottom: 12px; }
+.web-preview blockquote {
+    max-width: 50ch;
+    border-left: 3px solid var(--web-teal);
+    margin-block: 26px;
+    padding-left: 20px;
+    font: 500 clamp(1.25rem, 2vw, 1.65rem)/1.35 var(--font-primary);
+    color: var(--web-teal);
+}
+.web-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 14px 18px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.web-download span { white-space: nowrap; font-size: .85rem; }
+.web-download:hover { text-decoration: underline; }
+.web-preview .web-note { margin-bottom: 0; }

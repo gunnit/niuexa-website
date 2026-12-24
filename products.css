@@ -1,124 +1,55 @@
-/* ============================================================
-   Products page (products.html + en/products.html)
-   Loaded after polish.css; everything is scoped to
-   body.products-page. Same language as the homepage and the paid
-   landing: dark left-aligned hero, navy left-aligned headings,
-   quiet panels, hairline metric rows, drawn SVG icons.
-   Tokens from styles.css only.
-   ============================================================ */
-
+/* English catalogue. Product links and demos share the Italian catalogue order. */
 .products-page {
     --pp-section: clamp(64px, 8vw, 104px);
     --pp-hairline-dark: color-mix(in srgb, var(--white) 16%, transparent);
 }
 
-/* ---------- Hero ---------- */
-.products-page .products-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: clamp(120px, 13vw, 160px) 0 clamp(64px, 8vw, 96px);
-    background: var(--gradient-hero-dark);
-    color: var(--white);
+.products-page main .products-section {
+    background: var(--journey-paper);
+    padding-top: clamp(108px, 9vw, 136px);
+}
+.products-page .catalog-intro .hero-title,
+.products-page .catalog-intro .hero-subtitle {
     text-align: left;
-}
-
-.products-page .products-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        radial-gradient(55% 75% at 92% 15%, color-mix(in srgb, var(--brand-teal) 22%, transparent), transparent 70%),
-        radial-gradient(45% 60% at 100% 100%, color-mix(in srgb, var(--primary-green) 14%, transparent), transparent 70%);
-}
-
-/* Hero copy is visible without JS: styles.css hides it until script.js
-   adds body.loaded, and the English pages do not load script.js */
-.products-page .products-hero .hero-title,
-.products-page .products-hero .hero-subtitle,
-.products-page .products-hero .hero-buttons {
-    opacity: 1;
-    transform: none;
-    animation: none;
-}
-
-.products-page .products-hero .hero-content {
-    max-width: 780px;
-}
-
-.products-page .products-hero .hero-title {
-    max-width: 20ch;
-    margin: 0 0 1.5rem;
-    font-size: clamp(2.3rem, 5vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-    color: var(--white);
-    animation: none;
-}
-
-.products-page .products-hero .hero-title .highlight {
-    position: static;
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    color: var(--signal-on-dark);
-}
-
-.products-page .products-hero .hero-title .highlight::after {
-    display: none;
-}
-
-.products-page .products-hero .hero-subtitle {
-    max-width: 60ch;
-    margin: 0 0 2.25rem;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-    line-height: 1.7;
-    color: var(--white);
-    animation: none;
-}
-
-.products-page .products-hero .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    max-width: 720px;
-    margin: 0 0 2.25rem;
+    color: var(--journey-ink);
     padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--pp-hairline-dark);
-    animation: none;
+    margin: 0 0 18px;
+    max-width: 64ch;
 }
-
-.products-page .products-hero .stat-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1rem 1.25rem 0 0;
-    text-align: left;
-}
-
-.products-page .products-hero .stat-number {
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--signal-on-dark);
-}
-
-.products-page .products-hero .stat-label {
-    margin: 0;
-    font-size: 1rem;
+.products-page .catalog-intro .hero-title {
+    font-size: clamp(2.125rem, 5vw, 4rem);
+    line-height: 1.08;
     font-weight: 500;
-    line-height: 1.4;
-    color: var(--white);
+    letter-spacing: -.04em;
 }
-
-.products-page .products-hero .hero-buttons {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.75rem;
-    margin: 0;
-    animation: none;
+.products-page .catalog-intro .hero-subtitle {
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+.products-page .panel-main > h3 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--journey-ink);
+}
+.products-page .example-video {
+    display: grid;
+    gap: 10px;
+    text-underline-offset: 4px;
+    color: var(--blue-text);
+    font-weight: 600;
+}
+.products-page .example-video img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    border-radius: 10px;
+}
+.products-page .panel-main, .products-page .panel-rail {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* ---------- Section rhythm and headers ---------- */
@@ -155,10 +86,6 @@
 }
 
 /* ---------- Products ---------- */
-.products-page .products-section {
-    background: var(--light-gray);
-}
-
 /* Anchor chips for jumping to a product */
 .products-page .product-index {
     display: flex;
@@ -208,7 +135,6 @@
     border: 1px solid var(--border-light);
     border-radius: 16px;
     box-shadow: var(--polish-card-shadow);
-    scroll-margin-top: 96px;
 }
 
 .products-page .product-panel:hover {
@@ -602,7 +528,6 @@
     padding: clamp(1.5rem, 3vw, 2.5rem);
     border: 1px solid var(--pp-hairline-dark);
     border-radius: 16px;
-    scroll-margin-top: 96px;
 }
 
 .products-page .custom-agents-content h3 {
@@ -748,19 +673,6 @@
 }
 
 @media (max-width: 768px) {
-    .products-page .products-hero .hero-stats {
-        grid-template-columns: minmax(0, 1fr);
-        border-top: 0;
-    }
-
-    .products-page .products-hero .stat-item {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 0.9rem;
-        padding: 0.75rem 0;
-        border-top: 1px solid var(--pp-hairline-dark);
-    }
-
     .products-page .pilot-gates {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -772,7 +684,6 @@
 }
 
 @media (max-width: 560px) {
-    .products-page .products-hero .hero-buttons .btn,
     .products-page .pilot-cta .btn,
     .products-page .ai-readiness-banner .btn,
     .products-page .btn-demo {

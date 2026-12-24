@@ -78,6 +78,7 @@ function browser({ path = '/contatti.html', forms = [], session = new Map(), loc
     createElement() { return element(); },
     querySelectorAll(selector) {
       if (selector === 'a[data-aeo-plan]') return ctas;
+      if (selector === 'a[href], button, [data-track-cta]') return ctas;
       if (selector === 'form[data-niuexa-tracking-bound="1"]') return forms.filter(f => f.dataset.niuexaTrackingBound === '1');
       if (selector.startsWith('form[action')) return forms;
       if (selector === 'form.simple-signup-form') return forms.filter(f => f.className === 'simple-signup-form');
@@ -173,12 +174,27 @@ test('native provider callback requires its own recent token and path; reloads c
   assert.equal(browser({ path: '/thank-you-page.html?niuexa_submission=wrong', session, local }).events('generate_lead').length, 0);
   const success = browser({ path: redirect, session, local });
   assert.equal(success.events('form_submit').length, 1);
+  assert.equal(success.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === 'form_submit').length, 0,
+    'a native redirect must not trigger the same Ads tag again through gtag');
+  assert.equal(success.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === 'generate_lead').length, 1);
   assert.equal(success.events('generate_lead').length, 1);
   assert.equal(success.events('generate_lead')[0].confirmation_method, 'provider_redirect');
   assert.equal(success.ctx.location.search, '', 'one-use callback token is removed from the address');
   success.ctx.NiuexaTracking.init();
   assert.equal(success.events('generate_lead').length, 1);
   assert.equal(browser({ path: redirect, session, local }).events('generate_lead').length, 0);
+});
+
+test('pre-deployment callbacks retain one confirmed lead without treating a default as a campaign', () => {
+  for (const campaign of ['niuexa_website_conversion', 'ai_readiness_pmi_2026', 'launch']) {
+    const saved = { submission_id: randomUUID(), created_at: Date.now(), redirect_path: '/thank-you-page.html', campaign };
+    const session = new Map([['niuexa_pending_lead_v1', JSON.stringify(saved)]]);
+    const page = browser({ session, local: analyticsConsent(), path: saved.redirect_path + '?niuexa_submission=' + saved.submission_id });
+    const leads = page.events('generate_lead');
+    assert.equal(leads.length, 1);
+    assert.equal(leads[0].campaign, campaign === 'launch' ? campaign : undefined);
+    assert.equal(leads[0].site_label, campaign === 'launch' ? undefined : campaign);
+  }
 });
 
 test('without analytics consent no correlation record is stored and the redirect carries no token', async () => {
@@ -269,7 +285,9 @@ for (const kind of ['simple-signup-form', 'contact-form', 'ai-readiness-form', '
       const expected = result === 'success' ? 1 : 0;
       assert.equal(page.events('form_submit').length, expected);
       assert.equal(page.events('generate_lead').length, expected);
-      assert.equal(page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'form_submit').length, expected);
+      assert.equal(page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'form_submit').length, 0,
+        'GTM already consumes the confirmed form_submit object');
+      assert.equal(page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'generate_lead').length, expected);
       if (expected) {
         assert.equal(page.events('generate_lead')[0].confirmation_method, 'provider_response');
         if (kind !== 'ai-readiness-form') {
@@ -481,6 +499,9 @@ for (const kind of ['contact-form', 'contact-page']) {
       };
       const submitted = page.f.fire('submit');
       await settleTasks();
+      assert.equal(page.events('form_submit').length, 1, 'one confirmed object for the native Ads tag');
+      assert.equal(received.filter(event => event.name === 'form_submit').length, 0);
+      assert.equal(received.filter(event => event.name === 'form_submit_attempt').length, 1);
       const leads = received.filter(event => event.destination === 'G-8JW0S3PJKM' && event.name === 'generate_lead');
       assert.equal(leads.length, 1, 'confirmed lead cannot depend on a default gtag group or GTM forwarding');
       assert.ok(received.every(event => event.destination === 'G-8JW0S3PJKM'), 'no event goes to another brand');
@@ -717,6 +738,176 @@ for (const marketing of [false, true]) {
     assert.equal(new URL(f.querySelector('[name="current_page"]').value).searchParams.has('gclid'), marketing);
   });
 }
+
+for (const [query, marketing, source, medium] of [
+  ['', true, 'unassigned', 'unassigned'],
+  ['utm_campaign=guides', true, 'unassigned', 'unassigned'],
+  ['utm_source=google', true, 'google', 'unassigned'],
+  ['utm_medium=cpc', true, 'unassigned', 'cpc'],
+  ['gclid=click', true, 'google', 'cpc'],
+  ['gbraid=click&utm_source=Google', true, 'Google', 'cpc'],
+  ['wbraid=click&utm_medium=CPC', true, 'google', 'CPC'],
+  ['gclid=click&utm_source=linkedin', true, 'linkedin', 'unassigned'],
+  ['gbraid=click&utm_medium=organic', true, 'unassigned', 'organic'],
+  ['wbraid=click&utm_source=partner&utm_medium=referral', true, 'partner', 'referral'],
+  ['gclid=click&utm_source=google', false, 'google', 'unassigned'],
+  ['gclid=click&utm_source=google&utm_medium=cpc', false, 'google', 'cpc'],
+  ['wbraid=click', false, 'unassigned', 'unassigned'],
+  ['gclid=%20', true, 'unassigned', 'unassigned'],
+  ['gclid=%7Bgclid%7D', true, 'unassigned', 'unassigned'],
+]) {
+  test(`confirmed attribution with marketing ${marketing} and ${query || 'no tags'}`, async () => {
+    const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing })]]);
+    const page = contactPage('contact-page', { local, path: '/contatti.html?' + query });
+    await page.f.fire('submit');
+    const ads = page.events('form_submit');
+    const ga = page.ctx.dataLayer.filter(item => item[0] === 'event' && item[1] === 'generate_lead');
+    assert.equal(ads.length, 1);
+    assert.equal(ga.length, 1);
+    assert.equal(ads[0].submission_id, ga[0][2].submission_id);
+    for (const props of [ads[0], ga[0][2]]) {
+      assert.equal(props.lead_source, source);
+      assert.equal(props.lead_medium, medium);
+      for (const key of ['gclid', 'gbraid', 'wbraid']) assert.equal(key in props, false);
+    }
+  });
+}
+
+for (const tagged of [false, true]) {
+  test(`form start, attempt, confirmed lead and CTA separate the site label from ${tagged ? 'a real UTM' : 'an untagged visit'}`, async () => {
+    const cta = element();
+    cta.matches = () => true;
+    cta.href = '/contatti.html';
+    const query = tagged ? '?utm_campaign=serviziia&utm_source=google&utm_medium=cpc' : '';
+    const page = contactPage('contact-page', { path: '/contatti.html' + query, ctas: [cta] });
+    await cta.fire('click');
+    await page.f.querySelector('[name="firstName"]').fire('focus');
+    await page.f.fire('submit');
+    const body = page.calls[0][1].body;
+    assert.equal(body.get('campaign'), tagged ? 'serviziia' : 'niuexa_website_conversion', 'legacy CRM field');
+    assert.equal(body.get('utm_campaign'), tagged ? 'serviziia' : '');
+    for (const event of ['cta_click', 'form_start', 'form_submit_attempt', 'form_submit', 'generate_lead']) {
+      const payloads = [...page.events(event), ...page.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === event).map(x => x[2])];
+      assert.equal(payloads.length, event === 'form_submit' ? 1 : 2, event);
+      for (const payload of payloads) {
+        assert.equal(payload.site_label, 'niuexa_website_conversion', event);
+        assert.equal('campaign' in payload, tagged, event);
+        if (tagged) assert.equal(payload.campaign, 'serviziia', event);
+      }
+    }
+  });
+  test(`AEO and native redirects keep the original ${tagged ? 'campaign' : 'untagged context'}`, async () => {
+    const query = tagged ? '?utm_campaign=launch&utm_source=newsletter&utm_medium=email' : '';
+    const aeo = aeoPage({ path: '/consulenza-aeo-geo.html' + query });
+    await aeo.f.fire('submit');
+    const f = form('simple-signup-form');
+    const session = new Map(), local = analyticsConsent();
+    browser({ forms: [f], session, local, path: '/newsletter.html' + query });
+    await f.fire('submit');
+    const redirected = browser({ path: f.querySelector('[name="redirect"]').value + '&utm_campaign=unrelated', session, local });
+    for (const [payload, label] of [[aeo.leadCalls()[0][2], 'aeo_analyzer_2026'], [redirected.events('generate_lead')[0], 'newsletter_growth_2026']]) {
+      assert.equal(payload.site_label, label);
+      assert.equal('campaign' in payload, tagged);
+      if (tagged) assert.equal(payload.campaign, 'launch');
+    }
+  });
+}
+
+test('consented ad click survives internal navigation but never becomes an explicit lead parameter', async () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/training.html?wbraid=origin-click' });
+  const page = contactPage('contact-form', { local, path: '/?service=formazione#contact' });
+  await page.f.fire('submit');
+  const [lead] = page.events('generate_lead');
+  assert.equal(lead.lead_source, 'google');
+  assert.equal(lead.lead_medium, 'cpc');
+  assert.ok(!JSON.stringify(lead).includes('origin-click'));
+});
+
+test('AEO retains its single GA4 confirmation path for a consented click without manual UTMs', async () => {
+  const page = aeoPage({
+    consent: JSON.stringify({ analytics: true, marketing: true }),
+    path: '/consulenza-aeo-geo.html?gbraid=aeo-click#contact',
+  });
+  await page.f.fire('submit');
+  assert.equal(page.events('form_submit').length, 0);
+  assert.equal(page.leadCalls().length, 1);
+  const props = page.leadCalls()[0][2];
+  assert.equal(props.lead_source, 'google');
+  assert.equal(props.lead_medium, 'cpc');
+  assert.equal(props.page_location, 'https://niuexa.ai/consulenza-aeo-geo.html?gbraid=aeo-click#contact');
+  assert.equal('gbraid' in props, false);
+});
+
+test('a tagged landing replaces the entire prior visit before untagged navigation to a form', async () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/consulting.html?utm_campaign=old&utm_term=old&gclid=old&gbraid=old&wbraid=old' });
+  const path = '/training.html?utm_source=google&utm_medium=cpc&utm_campaign=training';
+  browser({ local, path });
+  const saved = local.get('niuexa_attribution_v1');
+  const f = form('contact-form');
+  const page = browser({ local, forms: [f], path: '/?service=formazione#contact' });
+  assert.equal(local.get('niuexa_attribution_v1'), saved, 'an internal link must not refresh or replace the visit');
+  for (const key of ['gclid', 'gbraid', 'wbraid', 'utm_term']) {
+    assert.equal(JSON.parse(saved)[key], undefined, key);
+    assert.equal(f.querySelector('[name="' + key + '"]').value, '', key);
+  }
+  assert.equal(f.querySelector('[name="landing_page"]').value, 'https://niuexa.ai' + path);
+  await f.fire('submit');
+  await page.ctx.NiuexaTracking.confirmSubmission(f);
+  const [lead] = page.events('generate_lead');
+  assert.equal(lead.campaign, 'training');
+  assert.equal(lead.lead_source, 'google');
+  assert.equal(lead.lead_medium, 'cpc');
+});
+
+test('a new click ID alone drops the earlier campaign and reaches an untagged enquiry', () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/training.html?utm_campaign=training&gclid=old' });
+  browser({ local, path: '/consulting.html?wbraid=current' });
+  const f = form('contact-form');
+  const page = browser({ local, forms: [f], path: '/contatti.html?intent=ai-readiness#form-column' });
+  assert.equal(page.ctx.NiuexaTracking.attribution().utm_campaign, undefined);
+  assert.equal(f.querySelector('[name="gclid"]').value, '');
+  assert.equal(f.querySelector('[name="wbraid"]').value, 'current');
+});
+
+test('a form already open on an untagged page clears obsolete fields at submission', async () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/training.html?utm_campaign=training&gclid=old&utm_term=old' });
+  const f = form('contact-form');
+  browser({ local, forms: [f] });
+  assert.equal(f.querySelector('[name="gclid"]').value, 'old');
+  browser({ local, path: '/consulting.html?utm_campaign=consulting' });
+  await f.fire('submit');
+  assert.equal(f.querySelector('[name="campaign"]').value, 'consulting');
+  assert.equal(f.querySelector('[name="gclid"]').value, '');
+  assert.equal(f.querySelector('[name="utm_term"]').value, '');
+});
+
+test('a tagged visit without a marketing choice stays on the current page until consent', () => {
+  const local = new Map();
+  const path = '/training.html?utm_campaign=training&gclid=current';
+  const page = browser({ local, path });
+  assert.equal(local.size, 0);
+  assert.equal(page.ctx.NiuexaTracking.attribution().gclid, undefined);
+  assert.equal(browser({ local, path: '/?service=formazione#contact' }).ctx.NiuexaTracking.attribution().utm_campaign, undefined);
+  assert.equal(local.size, 0);
+  local.set('niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true }));
+  page.consentChanged();
+  assert.equal(JSON.parse(local.get('niuexa_attribution_v1')).gclid, 'current');
+});
+
+test('failed replacement cannot mix a previous click with the current form or the next page', () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/consulting.html?gclid=old' });
+  local.set = () => { throw Error('Quota exceeded'); };
+  const f = form('contact-form');
+  browser({ local, forms: [f], path: '/contatti.html?utm_campaign=training' });
+  assert.equal(f.querySelector('[name="campaign"]').value, 'training');
+  assert.equal(f.querySelector('[name="gclid"]').value, '');
+  assert.equal(browser({ local }).ctx.NiuexaTracking.attribution().gclid, undefined);
+});
 
 test('stored attribution older than 90 days is dropped', () => {
   const old = new Date(Date.now() - 91 * 24 * 60 * 60 * 1000).toISOString();

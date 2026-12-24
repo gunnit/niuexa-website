@@ -1,7 +1,7 @@
 // Build a public static artifact without mutating the checkout.
 // --review is local QA ONLY, never the uploaded _site directory.
 import { readdir, mkdir, copyFile, rm, writeFile, readFile } from 'node:fs/promises';
-import { resolve, join, extname, relative } from 'node:path';
+import { resolve, join, extname, relative, posix } from 'node:path';
 
 import { EVENTS, MOVED } from './event-content.mjs';
 import { RENAMED } from './package-cloudflare.mjs';
@@ -18,13 +18,16 @@ const rootExtensions=new Set(['.html','.css','.js','.mjs']);
 const rootFiles=new Set(['CNAME','sitemap.xml','robots.txt','llms.txt','llm.txt','site.webmanifest','BingSiteAuth.xml','59d901b42caac9fceecf85148888c406.txt']);
 const publicDirs=new Set(['img','assets','includes','en','books','downloads','ai-consulting','eventi-ai-aziende']);
 const publicExceptions=new Set(['en/llms.txt','en/sitemap.xml','en/robots.txt','img/ufficibebitmilano.2jpg']);
+// Only these public practice sheets are safe to ship. Keep all other CSVs private.
+for (const topic of ['agenti','automazione','chatgpt']) publicExceptions.add(`downloads/webinar-${topic}.csv`);
 const assetExtensions=new Set([...rootExtensions,'.png','.jpg','.jpeg','.webp','.gif','.svg','.ico','.avif','.ttf','.woff','.woff2','.pdf','.epub','.json','.mp4','.webm','.mp3','.ogg','.vtt','.webmanifest']);
 let count=0;
 async function copyTree(dir='') {
  for(const entry of await readdir(join(root,dir),{withFileTypes:true})) {
   const name=entry.name;
   if(name.startsWith('.') || entry.isSymbolicLink()) continue;
-  const path=join(dir,name);
+  // Match the public allowlist using URL separators on every platform.
+  const path=posix.join(dir,name);
   if(entry.isDirectory()) {if(dir || publicDirs.has(name)) await copyTree(path);continue;}
   if(!entry.isFile() || name==='event-registration.html') continue;
   // Event content is static HTML only: never recursively publish drafts or QA data.
