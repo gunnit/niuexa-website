@@ -1,6 +1,6 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
-export const catalogUpdated = '2026-12-18';
+export const catalogUpdated = '2026-12-21';
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',
@@ -36,6 +36,20 @@ export const products = [
       '«Quali campagne Amazon superano il 30% di ACOS questo mese?» L’agente AI interroga Amazon Ads tramite Keel. L’ACOS è il rapporto tra spesa pubblicitaria e vendite attribuite agli annunci.',
       'Nei dati dimostrativi due campagne superano la soglia. Per le borracce termiche, 420 euro di spesa su 1.200 euro di vendite corrispondono al 35%. Per gli zaini da viaggio il rapporto è del 32%.',
       'Il responsabile chiede di esportare solo queste campagne. I dati finiscono in un foglio Google Sheets che il team può consultare.'
+    ]
+  },
+  {
+    id: 'inthezon', name: 'Inthezon', category: 'Assistente AI per Amazon',
+    description: 'Conviene abbassare il prezzo o cambiare gli orari degli annunci? Con Inthezon confronti vendite, spesa pubblicitaria e prezzi dei concorrenti. La demo con dati simulati mostra anche come verificare due variazioni di prezzo in un unico file CSV.',
+    links: [['Richiedi una demo', '/contatti.html#form-column'], ['Rassegna stampa', '/rassegna-stampa.html#inthezon']],
+    published: '2026-12-21', clip: 'inthezon', seconds: 94, captions: true,
+    title: 'Serve davvero uno sconto su Amazon? La demo di Inthezon',
+    summary: 'Inthezon confronta vendite su Amazon, spesa pubblicitaria per ora e prezzi dei concorrenti. Segui il caso Nuvella con dati simulati.',
+    storyTitle: 'Quando conviene mostrare gli annunci?',
+    story: [
+      'Nuvella è un marchio di fantasia. Nei dati simulati di novembre, tre modelli di biberon generano oltre metà delle vendite. La spesa pubblicitaria raggiunge il massimo a mezzogiorno, ma i clienti acquistano più biberon alle 21.',
+      'Il team carica un file CSV con due variazioni di prezzo. Per il biberon da 260 ml propone di passare da 14,90 a 13,90 euro. L’approvazione è simulata e il prezzo su Amazon resta invariato.',
+      'Il biberon è già terzo per unità vendute tra i sei prodotti del campione e costa 52 centesimi in meno rispetto alla media degli altri cinque. Prima di fare uno sconto, il team propone di spostare parte del budget tra le 19 e le 22. A parità di spesa, verificherà se aumentano le vendite attribuite a ogni euro investito.'
     ]
   },
   {
@@ -114,11 +128,34 @@ export const products = [
       'DVR automatico riunisce in una bozza i dati aziendali e le informazioni delle schede di sicurezza dei due prodotti.',
       'Il professionista controlla i dati, tra cui il numero degli addetti, e completa il documento.'
     ]
+  },
+  {
+    id: 'compliance', name: 'Niuexa Compliance', short: 'Compliance', category: 'AI Act e gestione dei documenti',
+    description: 'I consulenti Niuexa registrano i sistemi di AI della tua azienda, ne valutano i rischi e preparano i documenti per l’AI Act. Per ogni documento tengono traccia della versione approvata, del destinatario e della data di invio.',
+    links: [['Richiedi una demo', '/contatti.html#form-column'], ['Accedi · Team Niuexa', 'https://compliance.niuexa.ai/login']],
+    published: '2026-12-18', clip: 'compliance', seconds: 60, captions: true,
+    title: 'Niuexa Compliance per l’AI Act',
+    summary: 'Quale versione dell’avviso è stata inviata al cliente? Segui la revisione, l’approvazione e la registrazione dell’invio in Niuexa Compliance. Dati di esempio.',
+    storyTitle: 'Quale versione abbiamo inviato?',
+    story: [
+      'Alba Studio è un’azienda di fantasia. Il suo chatbot risponde ai clienti e si presenta con un breve avviso. Prima di approvarlo, il consulente deve completare la traduzione inglese, specificare quando compare il messaggio e indicare come renderlo accessibile.',
+      'Niuexa Compliance segnala i campi mancanti e blocca l’approvazione finché la bozza è incompleta. Il consulente rilegge il testo, approva la versione 1 e scarica il documento Word.',
+      'Il consulente invia il file dalla propria casella di posta e annota l’invio nel registro. Quando il cliente chiede quale versione ha ricevuto, il consulente può verificare che il 18 dicembre ha inviato a Elena la versione 1.'
+    ],
+    companion: {
+      clip: 'compliance-chatbot', seconds: 40, title: 'Come nasce l’avviso del chatbot',
+      summary: 'Dal questionario AI Act al messaggio che legge chi apre la chat. Il consulente verifica la classificazione, approva il testo e lo esporta in Word.',
+      story: [
+        'Il consulente seleziona il chatbot nel registro dei sistemi AI e documenta come ha verificato che interagisce con le persone. Nell’esempio di Alba Studio, il questionario segnala il tema della trasparenza.',
+        'Il consulente controlla la classificazione e prepara il messaggio per la chat. «Sono l’assistente AI di Alba Studio. Come posso aiutarti?» Dopo la revisione, approva il testo e lo esporta in Word.'
+      ]
+    }
   }
 ];
 
 export const questions = [
-  ['Quale prodotto AI fa per me?', 'Per capire se gli assistenti AI citano la tua azienda, scegli AEO Analyzer. Per rispondere ai clienti usando i tuoi documenti, scegli ChatAziendale. Keel serve a interrogare i dati Amazon e Liberabot a gestire gli inviti. Gli agenti coprono marketing, vendite e telefonate. Retail Intelligence ti aiuta a promuovere gli articoli che si vendono più lentamente. DVR automatico prepara una bozza da verificare.'],
+  ['Quali sono i prodotti Niuexa?', 'Niuexa offre AEO Analyzer per monitorare le citazioni nelle risposte AI, ChatAziendale per l’assistenza clienti, Keel per consultare i dati Amazon e Liberabot per gestire gli inviti. Con Inthezon abbiamo sviluppato una piattaforma per confrontare vendite, pubblicità e prezzi su Amazon. Sviluppiamo anche agenti AI per marketing, vendite e telefonate. Con N2O abbiamo realizzato DVR automatico, che prepara una bozza del documento di valutazione dei rischi da sottoporre a un professionista. Retail Intelligence è un progetto pilota per la moda. Niuexa Compliance è uno strumento interno dei nostri consulenti.'],
+  ['Quale prodotto AI fa per me?', 'Parti dal compito che vuoi semplificare. Se il cliente chiede informazioni sui resi, ChatAziendale può rispondere citando la tua documentazione. Se chiede un preventivo, l’Agente Vendite AI può individuare i dati mancanti e preparare una domanda per il cliente. Per un processo diverso possiamo progettare un agente su misura.'],
   ['Quanto costa un agente AI?', 'La prima chiamata di 30 minuti è gratuita. Dopo aver verificato il volume di lavoro, i sistemi da collegare e le regole di approvazione, Niuexa prepara un preventivo scritto con i costi di avvio, utilizzo e assistenza.'],
   ['Si integra con il mio CRM?', 'Sì, se il CRM offre le API o i connettori necessari. Prima di iniziare verifichiamo quali dati l’agente può leggere, quali può modificare e quali azioni richiedono l’approvazione di una persona.'],
   ['Come si gestiscono i dati?', 'Prima di attivare l’agente definiamo con te quali fonti può usare, chi può accedere ai dati, dove vengono trattati e per quanto tempo si conservano. Per la prova possiamo usare dati di esempio o anonimizzati.'],

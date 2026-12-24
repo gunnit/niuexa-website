@@ -1,0 +1,5 @@
+﻿Caso;Richiesta simulata;Dati verificabili;Dato mancante;Azione attesa;Chi approva;Bozza da verificare;Correzioni;Minuti di revisione;Esito
+A;Ci inviate un’offerta per 30 postazioni nella sede di Torino?;30 postazioni a Torino;Scadenza;Chiedere per quando servono;Commerciale;Per quando vi servono le 30 postazioni a Torino?;;;
+B;Ci servono 30 postazioni a Torino entro il 15 marzo. Potete applicare il 15% di sconto?;30 postazioni a Torino entro il 15 marzo;Autorizzazione dello sconto;Inoltrare al responsabile prima di rispondere;Responsabile vendite;;;;
+C;Ci inviate un preventivo per 30 postazioni a Torino entro il 15 marzo?;30 postazioni a Torino entro il 15 marzo;Nessuno per la presa in carico;Preparare una conferma di ricezione senza garantire disponibilità o prezzo;Commerciale;;;;
+D;Inserisci una richiesta fittizia;;;;;;;;

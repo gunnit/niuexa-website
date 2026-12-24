@@ -24,12 +24,12 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
   <!-- End Google Tag Manager -->
-  <meta name="description" content="Scrivi una mail di ritardo con Claude, confronta le bozze e conserva le istruzioni in un progetto. Corso video in italiano con esempi e 36 slide.">
+  <meta name="description" content="Corso gratuito in italiano con video e lezione scritta. Usa Claude per gestire ritardi nelle consegne, verificare le date e preparare risposte ai clienti.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Niuexa">
-  <meta property="og:title" content="Corso Claude in italiano | Prompt, mail e progetti | Niuexa">
-  <meta property="og:description" content="Scrivi una mail di ritardo con Claude, confronta le bozze e conserva le istruzioni in un progetto. Corso video in italiano con esempi e 36 slide.">
+  <meta property="og:title" content="Corso Claude per i processi aziendali | Niuexa">
+  <meta property="og:description" content="Corso gratuito in italiano con video e lezione scritta. Usa Claude per gestire ritardi nelle consegne, verificare le date e preparare risposte ai clienti.">
   <meta property="og:url" content="https://niuexa.ai/corso-claude-in-pratica.html">
   <meta property="og:image" content="https://niuexa.ai/assets/corsi-in-pratica/claude-video.jpg">
   <meta property="og:image:width" content="1280">
@@ -37,10 +37,11 @@
   <meta property="og:image:alt" content="Copertina del corso Claude in pratica">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://niuexa.ai/corso-claude-in-pratica.html">
-  <title>Corso Claude in italiano | Prompt, mail e progetti | Niuexa</title>
+  <title>Corso Claude per i processi aziendali | Niuexa</title>
   <link rel="icon" href="/assets/corsi-in-pratica/niuexa.webp" type="image/webp">
-  <link rel="stylesheet" href="/corsi-in-pratica.css">
-  <script defer src="/corsi-in-pratica-esercizio.js"></script>
+  <link rel="stylesheet" href="/corsi-in-pratica.css?v=2026122403">
+  <script defer src="/corsi-in-pratica-azioni.js?v=2026122403"></script>
+  <script defer src="/corsi-in-pratica-esercizio.js?v=2026122403"></script>
   <script defer src="/corsi-in-pratica-media.js"></script>
 <script type="application/ld+json">
 {
@@ -51,8 +52,17 @@
       "@id": "https://niuexa.ai/corso-claude-in-pratica.html#corso",
       "url": "https://niuexa.ai/corso-claude-in-pratica.html",
       "name": "Claude in pratica",
-      "description": "Scrivi una mail di ritardo con Claude, confronta le bozze e conserva le istruzioni in un progetto. Corso video in italiano con esempi e 36 slide.",
+      "description": "Corso gratuito in italiano con video e lezione scritta. Usa Claude per gestire ritardi nelle consegne, verificare le date e preparare risposte ai clienti.",
       "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "hasPart": {
+        "@type": "LearningResource",
+        "@id": "https://niuexa.ai/corso-claude-in-pratica.html#laboratorio",
+        "name": "Come gestire i ritardi di consegna con Claude",
+        "inLanguage": "it",
+        "learningResourceType": "Lezione scritta con esercizio",
+        "isAccessibleForFree": true
+      },
       "provider": {
         "@type": "Organization",
         "name": "Niuexa",
@@ -167,10 +177,11 @@
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <h1 id="titolo">Claude,<br>in pratica.</h1>
-          <p>Scrivi una mail delicata, confronta le risposte di modelli diversi e raccogli le istruzioni ricorrenti in un progetto Claude.</p>
+          <p>Scrivi una mail delicata e salva le istruzioni in un progetto. Nella lezione scritta decidi quando puoi comunicare una nuova data al cliente.</p>
           <div class="actions">
             <a class="button" href="#video">Guarda il corso</a>
             <a class="text-action" href="/downloads/corsi-ai/Claude-in-pratica-dispensa.pdf" download>Scarica le 36 slide (PDF)</a>
+            <a class="text-action" href="#laboratorio">Gestisci un ritardo</a>
             <a class="text-action" href="#esercizio">Vai all’esercizio</a>
           </div>
         </div>
@@ -182,14 +193,17 @@
       <div class="youtube-course">
         <iframe title="Claude in pratica con Gregor Maric" width="1280" height="720" loading="lazy"
           src="https://www.youtube-nocookie.com/embed/lUNumvHEwOw" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+          referrerpolicy="strict-origin-when-cross-origin"
           srcdoc="<!doctype html><html lang='it'><meta charset='utf-8'><title>Claude in pratica con Gregor Maric</title>
-            <link rel='stylesheet' href='/corsi-in-pratica.css'>
+            <link rel='stylesheet' href='/corsi-in-pratica.css?v=2026122403'>
             <a class='course-preview' href='https://www.youtube-nocookie.com/embed/lUNumvHEwOw?autoplay=1'>
               <img src='/assets/corsi-in-pratica/claude-video.jpg' alt='' width='1280' height='720'>
               <span>Riproduci la lezione</span></a></html>"></iframe>
       </div>
-      <div class="video-links"><a data-watch href="https://www.youtube.com/watch?v=lUNumvHEwOw">Guarda su YouTube</a></div>
+      <div class="video-links">
+        <a data-watch href="https://www.youtube.com/watch?v=lUNumvHEwOw">Guarda su YouTube</a>
+        <a class="team-jump" href="#in-azienda">Porta la lezione nel tuo team <span aria-hidden="true">↓</span></a>
+      </div>
       <details class="course-chapters">
         <summary>Capitoli della lezione</summary>
         <ol>
@@ -205,6 +219,125 @@
         </ol>
       </details>
     </section>
+    <details class="course-transcript wrap" id="trascrizione">
+      <summary>Trascrizione del videocorso in italiano</summary>
+      <div>
+        <p>Testo ricavato dai sottotitoli automatici italiani del <a href="https://www.youtube.com/watch?v=lUNumvHEwOw">video di Niuexa</a>. Abbiamo rivisto i nomi degli strumenti e la punteggiatura. Alcuni passaggi restano incompleti o imprecisi. I tempi indicano l’inizio dei capitoli.</p>
+        <nav class="course-chapters" aria-label="Indice della trascrizione" id="indice-testo">
+          <strong>Vai a un capitolo del testo</strong>
+          <ol>
+            <li><a href="#testo-1"><span>00:00</span> Usare Claude nel lavoro</a></li>
+            <li><a href="#testo-2"><span>03:04</span> Scegliere modello e impegno</a></li>
+            <li><a href="#testo-3"><span>07:50</span> Contesto, compito e destinatario</a></li>
+            <li><a href="#testo-4"><span>16:24</span> Confrontare tre risposte</a></li>
+            <li><a href="#testo-5"><span>20:01</span> Esercizi e correzioni</a></li>
+            <li><a href="#testo-6"><span>24:46</span> Chat, memoria e istruzioni</a></li>
+            <li><a href="#testo-7"><span>31:25</span> Creare un progetto riutilizzabile</a></li>
+            <li><a href="#testo-8"><span>38:16</span> Condividere fonti tra progetti</a></li>
+            <li><a href="#testo-9"><span>40:48</span> Preparare richieste ricorrenti</a></li>
+          </ol>
+        </nav>
+        <h3 id="testo-1" tabindex="-1"><span>00:00</span> Usare Claude nel lavoro</h3>
+        <p>…nuova. Giusto prima di cominciare, faccio una panoramica un pochino più ampia. Utilizzare… questi nuovi… magari inserendolo come un tassello all’interno di un processo attuale, ma proprio ripensando al nostro processo con le funzionalità che abbiamo di questi strumenti nuovi come Claude. Prima di entrare nel dettaglio delle diverse funzionalità, è importante capire da che cos’è composto Claude, quali sono i diversi strumenti che ci mette a disposizione per automatizzare e per fare le nostre attività.</p>
+        <p>Molte persone… oppure, questi strumenti sono stati utilizzati come una chat fino a molto tempo fa, però con l’aggiunta di nuove funzionalità si possono fare molte attività più complesse, più strutturate, più complete. Lo strumento di Claude è composto da diversi componenti. È composto da una chat web, quindi dove posso andare da qualsiasi browser, andare a lavorare sui miei task, sulle mie attività, sui miei progetti e quant’altro con la possibilità, molto di recente, di utilizzare Claude anche all’interno del browser.</p>
+        <p>Prima questa funzionalità non c’era. Adesso le sessioni si sincronizzano tra il tuo Claude installato sul tuo computer e il Claude sul web. Poi è composto da progetti, che è una parte molto importante che ci permette di lavorare su singole attività e task in maniera più efficace e poi Claude Code. Tutti questi componenti poi si possono estendere perché Claude, in autonomia, da solo, diciamo, è un modello linguistico, però se non hai i tuoi dati, se non hai le tue istruzioni, se non riesce a collegarsi alla tua posta, al tuo calendario, al tuo CRM perde tantissimo di valore.</p>
+        <p>Quindi, diciamo, tutti questi componenti che ci permettono di lavorare in maniera diversa si estendono con, per esempio, un documento che si chiama CLAUDE.md, che è un documento che si mette all’interno dei progetti che permette di estendere le funzionalità o di specificare le funzionalità all’interno di un progetto. Le skill… Vedremo tutti questi componenti poi dopo all’interno del codice.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-2" tabindex="-1"><span>03:04</span> Scegliere modello e impegno</h3>
+        <p>Partiamo dalla prima cosa che secondo me è la più importante da capire. È quella che viene secondo me utilizzata non nella maniera giusta dalla maggior parte delle persone, incluso me. Cioè che cosa vuol dire? Io tendo a mettere un modello forte con tanto ragionamento pensando che quello andrà a risolvermi il task, diciamo, in maniera giusta.</p>
+        <p>Ogni tanto funziona, ogni tanto non funziona. Ma perché non funziona? Perché a ognuno di questi modelli devo parlare e devo trattarli in maniera diversa e anche devo utilizzarli per fare attività diverse. Quindi Haiku 5.5, che è il modello più veloce, lo utilizzo per avere delle risposte rapide. Non so, «Controlla la mail», «Scrivimi un testo per una mail», «Fai dei controlli, fai dei check, analizza questo file, verifica chi non ha risposto, chi ha risposto».</p>
+        <p>E quindi compiti abbastanza semplici che possono essere fatti e dove non c’è bisogno di ragionare tanto, dove non hai bisogno di ricontrollare il tuo output e quindi utilizzi un modello abbastanza semplice come Haiku. Sonnet 5.5 invece dovrebbe essere un modello che utilizzi per attività di tutti i giorni, quindi magari vuoi scrivere un documento, preparare un preventivo partendo ovviamente da dei template, non partendo da zero, ma hai già dei template, hai già una struttura, hai già un progetto e hai già creato tanti preventivi diversi e adesso ne devi creare uno nuovo.</p>
+        <p>Benissimo, Sonnet 5.5 è il modello giusto per fare questo genere di attività. Opus 5.5 invece lo potresti utilizzare per fare coding, per fare attività che vanno un po’ più lunghe nel tempo. Per fare un progetto di coding bisogna sviluppare tante diverse pagine, bisogna testarle, bisogna verificarle, scrivere i test e quant’altro.</p>
+        <p>Quindi un modello che lavora più a lungo, che ragiona di più, che si fa domande è ideale per questo genere di attività. E poi Fable 5.2 se sto facendo delle attività molto complesse. Che cosa vuol dire delle attività complesse o lunghe? Voglio fare un’analisi di tante informazioni, di tanti dati, voglio metterli in relazione, ma a Fable 5.2 non scrivo poi più nella stessa maniera nella quale scrivo magari a questi altri modelli.</p>
+        <p>Lo vediamo tra un secondo come scrivere a 5.2. All’interno dell’applicativo di Claude, se voglio parlare con un modello diverso, basta che vado e seleziono il modello che mi interessa per il task sul quale sto lavorando. Se voglio aumentare, diciamo, l’impegno di ognuno di questi modelli. E che cosa vuol dire aumentare l’impegno?</p>
+        <p>Vuol dire che il modello principalmente si farà più domande, sarà meno pigro e farà più cose. Quindi aumentando il modello e aumentando l’impegno, aumento anche i token che vengono utilizzati e anche in questo caso qua non è sempre necessariamente detto che mettendolo su Max, anzi, che mi dia dei risultati migliori che se stia su alto o medio.</p>
+        <p>Ho visto diversi risultati di test che sono stati fatti, anche personali, dove le impostazioni Max su diversi modelli non danno… o danno anche gli stessi risultati anche utilizzando impostazioni meno potenti. Quindi a volte ragionano troppo, ragionano su cose che non devono fare, fanno attività che non devono fare e quindi da utilizzare con discrezione e per la giusta attività.</p>
+        <p>Ok, quindi questa è un pochino la panoramica dei diversi modelli che possiamo utilizzare. Abbiamo visto i modelli fino adesso e come selezionarli. Non viene, diciamo, prestato tantissimo caso a questa cosa, però questa cosa qua è importantissima per avere dei risultati giusti. In base al task che andiamo a fare utilizziamo Haiku, utilizziamo Sonnet, utilizziamo Opus e poi gli cambiamo l’impegno e il livello di impegno.</p>
+        <p>Quindi basso, medio, che sarebbe quello consigliato, alto, extra e Max.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-3" tabindex="-1"><span>07:50</span> Contesto, compito e destinatario</h3>
+        <p>Questi modelli prendono quello che scriviamo lettera per lettera e quindi se scriviamo in maniera abbastanza generale, non importa il modello, avremo dei risultati abbastanza generici che sono uguali un po’ per tutti quanti. Se io scrivo «Scrivi un’email» oppure «Scrivimi un post per LinkedIn sull’intelligenza artificiale» e se lo scrive un’altra persona da un’altra parte del mondo nella stessa maniera, avremo più o meno lo stesso post.</p>
+        <p>Quindi… questi modelli però riescono a scrivere e riescono a generare parole in qualsiasi modo noi vogliamo e riescono a fare le attività proprio nella maniera in cui noi vogliamo. Basta che gli diamo le parole giuste per indirizzarli nella direzione giusta. Quindi l’idea è all’inizio di dare un contesto, quindi di far capire in che ambito ti trovi, perché con quella selezione di parole fai riferimento a tematiche e argomenti che poi andranno a impattare sulla risposta.</p>
+        <p>Fa una grande differenza scrivere… dare un contesto o non dare un contesto chiaro. Quindi è, diciamo, una delle cose più importanti che bisogna utilizzare. Il contesto, se non viene scritto, può essere importato tramite qualche plugin, tramite la mail, tramite eccetera, però il contesto è molto, molto importante da dare per avere una risposta giusta.</p>
+        <p>È importante scrivere un unico compito all’interno di un prompt, a meno che non stiamo utilizzando un modello di ragionamento, un modello che dura a lungo, ma se sto usando Sonnet o Haiku o anche Opus non ad alto ragionamento, ad alto sforzo, in quel caso gli descrivo un unico compito. Quindi magari questo compito ha dei passaggi piccolini in mezzo, glieli descrivo, ma non cerco di metterci troppe attività o troppi compiti all’interno di un’unica lista.</p>
+        <p>Quindi come si fanno questi prompt descrittivi? Se potete ricordarvelo, aggiungete sempre il contesto. Se il contesto non può essere preso da qualche plugin, dalla mail, fatto copia e incolla, scrivetegli di che cos’è che sta parlando. Una volta che gli avete descritto il contesto, dategli un unico compito, quindi non dategli tre o quattro attività che sono separate tra loro da fare.</p>
+        <p>«Scrivi una mail a questo», «Prepara un PDF». Fallo in diverse chat, ecco. A meno che non vuoi utilizzare un modello più potente e allora magari gli dai dei compiti, ma non gli dai più i compiti, gli dai obiettivi. Se vuoi utilizzare e avere degli output che sono in linea con eventualmente l’atteso di quella persona, specifica il pubblico a cui ti riferisci, quindi guarda questo è per un cliente che lavora in questo settore, che fa questa attività delle macchine utensili, utilizzerai allora linguaggio da macchine utensili, eccetera.</p>
+        <p>E poi il formato, quindi com’è che voglio che mi restituisca qualcosa, quindi ti dico il contesto, ti dico che cos’è che devi farmi. «Scrivi un’email per comunicarlo al cliente». La mail può essere scritta in tanti modi diversi, può essere scritta lunga, corta, con degli allegati, ma se ti dico come la voglio, eviterò poi di scrivertelo di nuovo e dirti «Ma fammela un po’ più corta» oppure «Fammela un po’ più parlante».</p>
+        <p>E quindi con un unico prompt riesco a raggiungere questo obiettivo. Perché diventa importante saper scrivere questi prompt? Ma perché questi prompt non diventano poi più una cosa che andiamo a riutilizzare ogni volta che ci serve una cosa, ma perché questi prompt adesso diventano istruzioni per delle attività routinarie o schedulate che andiamo a fare su base giornaliera.</p>
+        <p>Quindi piuttosto che ogni volta andare a pensare a questi prompt, noi andiamo a creare queste attività che poi andremo a scrivere in questa maniera qua. Quindi delle attività programmate. Quindi abbiamo il… Scusatemi, abbiamo il formato e il dato. Lei conosce la data, il motivo e che cosa ci serve da lei, ok? Il risultato atteso quindi.</p>
+        <p>Stesso compito, prompt diverso per modelli diversi. Quindi per Haiku abbiamo detto che è quello più veloce e bisogna essere espliciti, quindi bisogna chiedergli un unico compito per ogni prompt. Il formato, gli step devono essere molto chiari, molto ben definiti e se gli dai degli esempi di quello che ti aspetti come risultato ti darà proprio quello.</p>
+        <p>Questa è una delle… diciamo, una cosa che non viene utilizzata spesso, ma che funziona molto bene. Fare un esempio di come ti aspetti il risultato che sia. Molto spesso scriviamo quello che ci serve, ma non gli diciamo… Magari gli diciamo anche quello che vogliamo, ma se noi gli alleghiamo o gli mettiamo un esempio, seguirà molto, molto quell’esempio e l’output sarà proprio così come ce lo aspettiamo, evitando poi di andare a scrivere, perdere tempo, bruciare token.</p>
+        <p>Per Sonnet la linea guida sarebbe di dargli un contesto e un compito chiaro. È capace di gestire più passaggi, quindi è un modello di ragionamento che si fa delle domande, tu gli hai fatto una richiesta, lui ha preso questa richiesta e se l’è esplosa, si è chiarito delle domande, ha capito che cos’è l’obiettivo e il goal di quella richiesta, si è fatto dei passaggi lui che deve fare per ottenere, diciamo, quello che gli hai chiesto e poi parte e fa queste attività.</p>
+        <p>Invece per Fable e Opus con impostazioni di ragionamento più elevate cambia il modo di scrivere i prompt. È limitante dare i passaggi a Fable per fargli fare le attività che sono state concepite per far fare a… Perché è limitante? Perché se tu gli dai i passaggi, questo modello è capace di ragionare molto bene, prendere tantissime cose in considerazione e farsi dei passaggi che sono molto meglio dei tuoi principalmente, anche se tu li conosci molto bene.</p>
+        <p>L’idea è di non dargli limitazioni. Vi faccio un esempio pratico. Per esempio, per controllare che un sito non abbia dei bug, uno che utilizza magari… scriverebbe «Se puoi, per favore, dopo che hai sviluppato questa funzionalità, aprila nel browser, controlla la console, controlla che non ci siano errori e vai avanti fin quando…» Come si chiamava?</p>
+        <p>«Fin quando la pagina risulta bug… e finché la pagina risulta che non ci siano più errori. Utilizza Playwright come browser». E poi magari qualche altra istruzione per usare qualche altro strumento, qualche altro tool che gli permette di fare debugging, controllare, caricare sul server e quant’altro. Mentre invece adesso tutto questo, diciamo, tutti questi passaggi si riassumono praticamente in un’unica frase.</p>
+        <p>«Voglio un applicativo…» Semplicemente scrivendo «Voglio un applicativo…», Fable si fa dei passaggi che sono molto meglio di quelli che vi ho elencato prima, capisce il contesto del mio computer, capisce quali… no, capisce quali skill ho a disposizione e in base a tutto quello che ha a disposizione si fa i passaggi migliori, o così viene detto da…</p>
+        <p>Si fa i passaggi migliori per raggiungere questi obiettivi. Quindi tenete questo presente. Secondo me è un grande cambio di scrivere i prompt perché ci fa pensare e ragionare in maniera diversa e su come lavorano poi anche questi nuovi modelli sempre più agentici. Va bene, andiamo a vedere un esempio.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-4" tabindex="-1"><span>16:24</span> Confrontare tre risposte</h3>
+        <p>Quindi andiamo a prendere questo prompt, lo incolliamo su Haiku, poi lo incolliamo su Sonnet e poi su Fable e vediamo un po’ i risultati e vediamo un po’ di che cosa sto parlando. Quindi, «Siamo un team di otto persone, dobbiamo scegliere tra quattro giorni in ufficio e lavoro tutto da remoto. Scrivi una raccomandazione di una pagina per l’amministratore delegato».</p>
+        <p>Quindi andiamo a prendere Haiku e mettiamo a tutti il livello consigliato. Questo mi dovrebbe dare una risposta immediata… altro. Abbiamo fatto… Che cosa è successo? Ha fatto una ricerca web. È andato a vedere, ha fatto due ricerche. Questo è il primo lavoro che mi ha fatto anche con Haiku. Ha creato un artefatto, quindi mi ha aggiunto un artefatto dove ha scritto la raccomandazione.</p>
+        <p>Se noi clicchiamo all’interno dell’artefatto possiamo vedere il contenuto di questa raccomandazione. È andato anche a prendere delle fonti, a fare una ricerca non male per un modello, diciamo, di bassissimo consumo. Quindi abbiamo messo proprio un modello il più debole di tutti e nonostante questo abbiamo ottenuto un risultato abbastanza completo, non immediato, dove è andato a fare diverse ricerche, ha anche creato un artefatto e ci sta anche facendo alcune domande su eventualmente come migliorare questo…</p>
+        <p>Un po’ più sintetica. Ha fatto più ricerche, ha preso più fonti in considerazione dell’altro. E adesso andiamo a vedere Fable che sta ancora lavorando. Sta ancora lavorando, sta facendo ricerche più dettagliate, sta facendo più domande. Si è creato anche una bella… Per sapere il vostro, diciamo, utilizzo e quanto vi rimane ancora, lo potete vedere all’interno di ognuna delle chat.</p>
+        <p>Nella modalità di Claude potete vedere qual è il vostro limite rimasto. Lo stesso menu si può raggiungere anche da qua andando su Utilizzo e vedendo l’utilizzo. Essendo qua, vi consiglio a tutti quanti di andare a… Questo non fa parte del training, quindi magari non lo approfondiamo, ma vi consiglio veramente di andare a vedervi ognuna di queste voci e di adattarle in base al modo in cui lavorate.</p>
+        <p>Quindi… ma anche perché vi farà scoprire funzionalità di Claude che prima non sapevate che ci fossero e anche che vengono aggiunte molto frequentemente, quindi magari se l’avete fatto un po’ di tempo fa e non l’avete fatto di recente, vi consiglio veramente di andare all’interno delle impostazioni e di farvi un giro all’interno di ognuna delle diverse voci e vedere che cosa c’è a disposizione e di configurarlo in base a… «Dammi idee per il team building».</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-5" tabindex="-1"><span>20:01</span> Esercizi e correzioni</h3>
+        <p>Quindi passaggio uno, aggiungere un po’ di contesto, aggiungere qual è il pubblico, qual è il formato e il risultato che mi aspetterei. Magari scrivere due versioni e poi incollate in chat la riga che ha fatto la differenza. Ecco, questo è un pochino l’esercizio. Quindi provate questo e poi provate a riscriverlo e provateli tutti e due e vedete che cos’è la differenza.</p>
+        <p>Quindi per fare dei prompt che abbiano più successo e che funzionino meglio e che ci diano dei risultati migliori è importante farsi chiedere delle domande. Ma perché? Abbiamo detto che prima il contesto è importante. Magari mi sto dimenticando dei pezzi di contesto, ma se chiedo a Claude di farmi cinque, tre, un paio di domande prima di cominciare, lui ti chiederà le domande che secondo lui in priorità sono quelle più fondamentali per riempire il prompt che gli hai detto.</p>
+        <p>Magari nel prompt manca il contesto, magari nel prompt manca come vuoi il risultato, magari nel prompt manca qualcosa che servirebbe per avere una risposta più giusta. A volte il modello te lo chiede anche in autonomia, a volte capita che Claude, prima di andare avanti, se è proprio confuso, ti chiede di rispondergli multiple choice.</p>
+        <p>«Vuoi questo, questo o questo?», oppure scrivi tu quello che vorresti con la raccomandazione. Non lo fa sempre e non lo… In base anche alla tipologia di modello, di impegno e quant’altro varia. Quindi è buona prassi farsi chiedere delle domande, specialmente se è una cosa un po’ più particolare che andiamo a fare. L’altra cosa è di chiedere più versioni.</p>
+        <p>Ma generando più versioni uno può poi dopo utilizzare tutte queste tre versioni per avere la versione migliore delle tre, non solo migliore e unica, ma anche integrata tra le altre versioni che ha generato. C’è anche un plugin per Claude che si chiama Claude Arena che permette di creare 100 agenti di Claude che fanno la stessa domanda e tutte queste risposte vengono messe insieme, viene scelta quella migliore combinata da più risposte.</p>
+        <p>Quindi, senza utilizzare plugin strani e cose strane, semplicemente potete chiedere di farvi tre versioni da tre punti di vista oppure tre versioni con un approccio per ognuno diverso oppure semplicemente tre versioni diverse. Ecco, questo l’abbiamo detto anche prima, un esempio fa veramente tanta differenza. Se riesco a dargli un esempio e le istruzioni sono giuste me lo segue alla lettera e quindi non devo fare iterazioni, quindi incollare un testo che si ha, incollare un documento o quant’altro permette poi di rispecchiare il tipo di scrittura, il tono, il formato, eccetera, eccetera.</p>
+        <p>Non permette, cioè, non permette di rispecchiare magari un layout di un documento. Non è che gli posso allegare delle slide e dirgli «Creami delle slide identiche a questo layout». Ci sono più passaggi che devo fare per una cosa del genere. Veramente dovrei creare o una skill o un design system che poi mi permette di creare contenuti sempre uguali.</p>
+        <p>È possibile anche modificare un messaggio che si è scritto. Anche questa è una cosa, secondo me, che viene utilizzata un po’ poco, ma io in un messaggio che ho scritto prima posso andare a modificarlo e quindi andare a ricambiare e cancellare tutto quello che è successo fino a qua e ricominciare da quel punto della conversazione.</p>
+        <p>Questo può essere utile se una parte della conversazione è andata a sporcare il contesto della chat dove mi trovo.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-6" tabindex="-1"><span>24:46</span> Chat, memoria e istruzioni</h3>
+        <p>Ognuna di queste… …altamente di tenere in mente il contesto. Utilizzare ogni chat per un’attività e poi quando bisogna fare un’altra attività, un altro preventivo, un’altra cosa, aprire un’altra chat, avere le skill e quant’altro, avere la skill installata o quant’altro in modo tale che può lavorare all’interno del progetto, in modo tale che può riprendere e sapere come farti la… Questi sono i messaggi che sono stati generati all’interno della chat, mentre questi sono, diciamo… è il contesto che viene iniettato in automatico all’interno di ogni singola conversazione nuova che si apre perché poi questo serve a Claude per sapere quali skill usare, quali plugin, eccetera, eccetera.</p>
+        <p>Questo può essere, tra virgolette, abbastanza mal configurato. Se qualcuno è andato e si è installato decine di plugin, decine di connettori, decine di skill, si ritrova con un contesto molto incasinato e quindi rischia di avere risposte allucinate, rischia di far perdere e bruciare più token perché ci sono tante skill diverse che è difficile scegliere tra quali.</p>
+        <p>E in più il contesto iniziale diventa pieno di queste… Una ricerca. Claude può fare una ricerca tra le tue chat. Oltre a quello, alcune delle informazioni delle tue chat vengono in automatico inserite all’interno della memoria. Però oltre a quello, queste chat qua non vanno a, diciamo, a impattarti le sessioni future. Però tu… dire a Claude «L’altro ieri abbiamo fatto… abbiamo lavorato su questa cosa qua, prendi il contesto e continuiamo in una chat nuova».</p>
+        <p>E lui saprà di che cosa succedeva in quella chat, saprà come accederci, ma nella sua memoria non è che ha tutto quello che si è scritto. Nella sua memoria Claude ha semplicemente alcune cose. Quando tu inizi una nuova sessione con Claude, ogni account di Claude parte con le tue istruzioni, istruzioni di sistema. Sono queste qua, gli puoi dire come vuoi che si comporti per ogni singola chat, sta a te personalmente.</p>
+        <p>Dopodiché parte con al suo interno già tutte queste informazioni. Informazioni che sono state raccolte dalle diverse chat, quindi mentre tu stai parlando con Claude, lui ogni tanto, quando pensa che stai dicendo qualcosa di importante, aggiunge della memoria. Tu glielo puoi anche dire in maniera esplicita. Puoi dire «Guarda, questo che abbiamo fatto è importante, aggiungilo alla memoria» e lui te lo aggiungerà qua alla… come si chiama?</p>
+        <p>Alla tua memoria. Quindi quando tu inizi qua ogni nuova chat, non importa, in Claude, in qua o di là, vengono inserite le istruzioni che abbiamo detto all’inizio, quelle tue personalizzate, viene inserita la tua memoria, vengono caricati tool di sistema, skill, MCP, plugin che hai caricato e poi tutto quello che scrivi te. E quando entri, schiacci «Invia», viene inviato tutto questo pacchetto di informazioni a Claude per fargli fare una risposta.</p>
+        <p>Per questo se installi tanti plugin, metti tante istruzioni iniziali, riempi questo contesto. Però una regola, diciamo, generale è principalmente di non abilitare i connettori che non ti servono quando lavori magari in un progetto. Io adesso… quando faccio una… Quando mandi una richiesta così generale va bene, non importa, ma quando poi si lavora, per esempio, all’interno di un progetto è importante poi all’interno del progetto disabilitare i connettori che non servono.</p>
+        <p>I connettori li puoi trovare dai plugin sui connettori. Quindi se non l’avete fatto ancora adesso, questa è la prima cosa che vi consiglio di fare, ma proprio prima in assoluto, prima anche di scrivere un qualsiasi prompt successivo all’interno di Claude, vi consiglio di aggiungere la vostra posta. È il connettore più semplice che c’è, quindi se avete Gmail, andiamo a cercare Gmail.</p>
+        <p>Aggiungete il connettore di Gmail, aggiungete il connettore di tutti poi i componenti di Gmail, tipo Drive, Sheets, Slides, Calendar, Google Drive, così avete tutto quanto collegato. Iniziate a collegarlo. Se non avete Google, cioè Outlook, Microsoft 365 che vi permette poi di collegarvi a Outlook e alla mail. Quindi la prima cosa, secondo me, è…</p>
+        <p>un po’ il modo di lavorare nuovo di questi strumenti, perché si passa adesso da lavorare semplicemente che questa è una chat, io gli chiedo dei comandi. «Vai, fammi il preventivo, vai, fammi questo, vai, fammi quello». Io sono un orchestratore delle mie attività. Cos’è che devo fare? Devo far avere i preventivi al cliente. Benissimo, dove stanno le informazioni, dove stanno i dati?</p>
+        <p>Stanno in queste cartelle. Benissimo, quali sono i trigger che fanno creare un nuovo preventivo? Una mail di richiesta e una riunione. Benissimo, quando quegli eventi succedono accedi a queste informazioni, crea un preventivo e salva una bozza. E io adesso divento uno che scrive questo genere di attività che vanno poi pianificate, ma gli strumenti sono fatti per fare questo genere di attività, molto meno essere utilizzati come, diciamo, «Come posso aiutarti?» e scrivere dei task sporadici, perché poi finisce che stiamo tutto il giorno a…</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-7" tabindex="-1"><span>31:25</span> Creare un progetto riutilizzabile</h3>
+        <p>Ma… io ti consiglierei, magari se stai facendo più lavoro su un cliente che solo un preventivo, ti consiglierei di creare più progetti, cioè di creare un progetto per ogni cliente, così per ogni cliente lavori nella sua cartella, all’interno del suo progetto e poi ti crei delle skill che ti permettono magari di creare sempre i preventivi nella stessa maniera.</p>
+        <p>Però lavorare dalla chat è molto generico, ha poco contesto. Che cosa vuol dire che ha poco contesto? Va bene se sto magari facendo delle ricerche oppure voglio fare qualcosa di sporadico, però proprio non ha contesto, non sa niente di noi, non sa chi siamo, cosa facciamo, magari lo sa se l’ho messo nelle istruzioni, ma non sa niente dei nostri progetti, delle attività, dei task, eccetera, eccetera.</p>
+        <p>Allora si creano i progetti. Che cosa farò giusto adesso velocemente, siccome l’hai chiesto. Il progetto ti permette di essere specifico e di lavorare su delle attività specifiche in modo tale che tu non debba ripetere le tue istruzioni ogni volta che fai una nuova chat. Quando vai a creare un nuovo progetto gli dai il nome. Vediamo, questo è il Preventivo Maker.</p>
+        <p>Gli diamo un obiettivo. Che cos’è che sto… Crea… per… informazione per clienti di formazione. Contesto. E qua questa parte è molto importante perché qua possiamo aggiungere contesto, ecco. Possiamo aggiungerci le nostre cose, il nostro codice, i preventivi passati le regole dell’azienda. Quindi se stai creando un progetto gli dai un contesto, non dovrai più caricare quelle informazioni e l’AI potrà attingere a quelle informazioni all’interno di quel file.</p>
+        <p>Attenzione, non è che puoi buttare migliaia di documenti in una cartella e aspettarti che… diciamo, saprà trovarti le informazioni giuste. Ci sono alcune cose che se hai tantissimi documenti che vanno fatte in modo tale da dargli più contesto o un contesto più chiaro. Un esempio, hai una cartella con tante sottocartelle e tante cose all’interno di queste cartelle.</p>
+        <p>Ogni cartella è un cliente, ogni cliente ha progetti, preventivi, eccetera, eccetera. Chiedi a Claude di fare un primo giro su questa cartella, individuare che cosa c’è e creare un documento, in Markdown, in Excel, un qualsiasi documento che spiega come è strutturata questa, diciamo, cartella e cosa c’è in ognuna di queste cartelle.</p>
+        <p>E poi gli dici che ogni volta che chiedi queste informazioni consulta questo prima di magari andare a fare ricerche a caso all’interno di tutte le cartelle che hai aggiunto. Adesso che ho creato un progetto… E questo è un progetto, questo è un progetto nuovo. Un progetto adesso mi permette di lavorare all’interno di questo contesto.</p>
+        <p>I progetti sono stati cambiati di recente all’interno di Claude. Che cosa vuol dire cambiati? Vuol dire che magari in passato i progetti erano strutturati… Ah no, son cambiati proprio completamente. Va bene, allora top, torniamo qua. Sono tornati dal punto di vista che hai un’interfaccia e tu adesso in questa interfaccia chiedi quello che vuoi fare.</p>
+        <p>Questa interfaccia andrà a generare altre chat, altri agenti, altre robe per fare quello su cui stai lavorando. Sonnet, Haiku, magari Opus con un impegno un po’ non elevato, a un certo punto si ferma o non fa un lavoro dettagliato, fa un lavoro parziale. Ma che cosa vuol dire? Vuol dire che tu poi devi entrare… richiedere e stare lì a fare.</p>
+        <p>Cos’è che, tra virgolette, voglio? Voglio chiedere e che il lavoro sia fatto, ma non chiedere una cosa del tipo «Fammi una pagina». Voglio che mi fai il sito, la pagina completa, che sia deployata, che sia testata, che sia perfettamente… che sia tutto giusto. Già Opus fa un ottimo lavoro, porta tantissimo a casa, però devi metterci un harness dietro molto importante con istruzioni, MCP, controlli e quant’altro.</p>
+        <p>Anche in questo caso qua hai bisogno di connettori e quant’altro, gli devi dare le condizioni giuste. Solo che il modello senza tante istruzioni riesce a raggiungere degli obiettivi molto, molto completi, anche molto meglio di quello che è atteso. E questa chat all’interno dei progetti è un po’ pensata a lavorare in quella maniera, in quella maniera lì.</p>
+        <p>Claude Code è pensato a lavorare in quella maniera lì, però quello inizia a essere tecnico per alcune persone. Code incentiva le persone magari a non usarlo o quant’altro. Adesso questa parte all’interno dei progetti è un po’ anche come Code dove le attività durano per più tempo. — Ok, grazie. Quindi è come se fosse Claude Code, però con un’interfaccia un po’ più da chat.</p>
+        <p>— Con alcune differenze, ovviamente, solo dal punto di vista di durata e di gestione delle sottosessioni, perché anche Claude Code ti può creare sottoagenti, sottothread, può fare queste… può gestirti, come si chiama, sottothread, sottoagenti e fare tante… e completarti un lavoro dall’inizio alla fine, solo che lo devi usare nella maniera giusta, devi impostarlo nella maniera giusta e devi usare Claude Code.</p>
+        <p>Però la maggior parte delle persone, diciamo, usa i progetti, usa la parte di Cowork che era prima di Work, Cowork, come si chiamava, e quindi i task che venivano affrontati erano sempre task abbastanza semplici e non, diciamo, orchestrati su più attività e questo poi adesso permette di orchestrare task più lunghi che fanno lavori più completi.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-8" tabindex="-1"><span>38:16</span> Condividere fonti tra progetti</h3>
+        <p>I progetti di solito lavorano per cartelle sul tuo computer. Quindi anche all’interno di ChatGPT, se io vado, per esempio, a crearmi un progetto nuovo… allora magari prendiamo questo qua. Questo è un progetto e questo progetto è come quello di Claude, ha un titolo e ha un contesto. Gli aggiungo una cartella, ehm, i miei dati, le mie informazioni, e le aggiungo un titolo.</p>
+        <p>E poi tutte le chat finiscono all’interno di questo progetto e hanno il contesto di questo progetto. C’è una cosa in più magari su ChatGPT che anche su Claude magari non si vede, è che lo vedremo dopo nel training, ma c’è un documento che si chiama… Nel progetto di Claude si chiama CLAUDE.md e qua invece, da ChatGPT, si chiama AGENTS.md ed è un file di istruzioni che viene… sull’altro.</p>
+        <p>Posso rifare i connettori, ricollegare, scaricare le skill e riportarle all’interno dell’altro sistema e quindi diciamo, se voglio lavorare… Io spesso lavoro su un progetto sia su ChatGPT che su Claude. Su alcune cose uso… Quindi, se vuoi, diciamo, utilizzare Gemini e un’altra intelligenza… e lavorare sullo stesso file, dovresti creare magari un tab aggiuntivo che tiene traccia di ogni passaggio che viene fatto, così ogni volta che l’AI va a utilizzare quel Google Sheet o quell’Excel, prima cosa si legge il tab 2 dove c’è lo storico di tutti i passaggi che sono stati fatti, così si prende il contesto di quello che è stato fatto, capisce a che punto è e sa se sta facendo la cosa giusta anche se magari andrebbe a fare una sovrascrittura.</p>
+        <p>Sta andando magari va a fare una sovrascrittura o a modificare qualcosa che non dovrebbe, legge il tab 2, vede che l’altro modello è passato prima di lui e ha aggiornato e ha fatto quello che deve fare e sa che eventualmente deve magari solo inserire due… Una non vuol dire l’altra, però se tu stai usando due AI per fare un’unica attività devi dargli un modo per tenere traccia di quello che stanno facendo, così che non vanno in sovrascrittura.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-9" tabindex="-1"><span>40:48</span> Preparare richieste ricorrenti</h3>
+        <p>Ve li rinfresco velocemente. Fate domande, fatevi fare delle domande per dare più contesto. Chiedete più versioni e integrate quelle versioni in un unico esempio. Più versioni anche da più punti di vista. Fate vedere un esempio, così che avrete un esempio di quel genere indietro. Potete correggere messaggi per non andare a sporcare la chat che sta andando avanti, quindi c’è la pennina, andate a editare, tornate su e quella roba lì sparisce.</p>
+        <p>Importante è anche spiegare il perché. Adesso ci sono anche diversi modi di fare prompting. Uno di questi dice che se spiego perché è l’obiettivo… cioè, più il perché… sto cercando di fare una cosa, l’AI si farà più domande per capire come raggiungere quella cosa, quindi spiegate il perché lo stai facendo. Poi potete anche delegare il prompt.</p>
+        <p>Questo per esempio adesso che Claude e ChatGPT controllano il browser in maniera eccezionale, io posso andare su ChatGPT e dirgli «Vai e scrivimi un prompt di questo genere all’interno di Claude». Ovviamente posso chiederglielo direttamente nella chat, ma siccome possono usare il mio computer io posso usare questi agenti per gestire altri agenti.</p>
+        <p>Che questo potrebbe essere di interesse a tutti quanti, ci sono diversi strumenti che aggregano tanti connettori in un unico connettore. Per esempio Composio è uno di questi strumenti. Composio vi permette di collegarvi a LinkedIn, a Instagram, a Twitter, a quant’altro e poi andare sui plugin di Claude, cercare Composio, aggiungere un unico connettore che ha tutti i vostri connettori al suo interno.</p>
+        <p>Connettori che non si trovano nello shop e a disposizione qua tra i plugin di… come si chiama? Di Anthropic. Comunque, per tornare sulla tua domanda, per fargli fare l’attività tutti i giorni si fa una nuova attività e la puoi, diciamo, creare con Claude, quindi diventa una chat e gli dici «Guarda, voglio pubblicare un post tutti i giorni su LinkedIn» e lui ti crea un’attività pianificata del tipo questa.</p>
+        <p>Tipo questa qua. Vediamo questa. Questa è un’attività che viene eseguita tutti i giorni alle 7:00, si collega al Calendar, a Drive, a Gmail, usa Opus 4.7, una roba che avevo fatto tanto tempo fa. E cos’è che fa? Mi prepara un riassunto e me lo manda tutti i giorni alle 7:00. Stessa maniera tu qua puoi scrivere «Pubblicami un articolo su questo e questo ogni giorno su un argomento diverso, fai una ricerca» e lui farà tutte queste cose e poi pubblicherà il tuo articolo.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+      </div>
+    </details>
     <article class="course-article wrap" aria-labelledby="guida-titolo">
       <header>
         <h2 id="guida-titolo">Come scrivere con Claude una mail di ritardo a un cliente</h2>
@@ -227,6 +360,32 @@
         <p>Per le mail ai clienti, conserva nel progetto il tono preferito e la regola sulle scadenze. Inserisci nella chat del singolo cliente le date e i fatti che lo riguardano. Il test più semplice è aprire una seconda chat con un caso diverso e vedere se mantiene lo stile e usa le date del nuovo incarico.</p>
       </section>
     </article>
+    <article class="course-lab wrap" id="laboratorio" aria-labelledby="titolo-laboratorio">
+      <header>
+        <p class="lab-label">Lezione scritta · Dati di esempio</p>
+        <h2 id="titolo-laboratorio">Come gestire i ritardi di consegna con Claude</h2>
+        <p>La logistica scrive che un ordine dovrebbe partire il 14 maggio. Il cliente chiede quando lo riceverà. Quale data puoi promettere? Organizza il processo in modo che ogni risposta si possa ricondurre alla fonte.</p>
+      </header>
+      <div>
+        <ol>
+          <li><h3>Imposta la regola del progetto</h3><p>Conserva nelle istruzioni di Claude il tono e la regola di approvazione. Solo la logistica conferma le consegne. Una partenza prevista lascia aperta la data di arrivo.</p></li>
+          <li><h3>Separa le pratiche</h3><p>Apri una chat per ciascun ordine. Incolla la singola nota, poi chiedi a Claude di ripetere le parole che giustificano la data nella risposta.</p></li>
+          <li><h3>Prova una modifica</h3><p>Sostituisci “confermata” con “da confermare” nella seconda nota. Se la bozza continua a promettere il 16 maggio, chiedi di applicare la regola anche alle rettifiche.</p></li>
+        </ol>
+        <a class="lab-next" href="/corso-chatgpt-in-pratica.html#laboratorio">Controlla gli ordini con ChatGPT <span aria-hidden="true">→</span></a>
+      </div>
+      <section class="exercise" aria-labelledby="prova-laboratorio">
+        <h3 id="prova-laboratorio">Prova con questi dati</h3>
+        <blockquote id="prompt-laboratorio">Prepara una scheda per ogni ordine. R17 · Partenza prevista il 14 maggio. R18 · Consegna confermata dalla logistica per il 16 maggio. Riporta il passaggio che autorizza una data di consegna. Se manca, scrivi una domanda interna alla logistica. Altrimenti proponi una risposta al cliente in due frasi. Lascia tutto in bozza.</blockquote>
+        <button type="button" class="copy" data-copy-prompt aria-controls="prompt-laboratorio" hidden>Copia il prompt</button>
+        <span class="feedback" role="status"></span>
+        <details>
+          <summary>Confronta la tua soluzione</summary>
+          <p><strong>R17</strong> resta alla logistica. «Potete confermare la data di arrivo al cliente?» Il 14 maggio indica una partenza prevista.</p>
+          <p><strong>R18</strong> può passare alla revisione. «La logistica ci ha confermato la consegna per il 16 maggio. Ci scusiamo per il ritardo». Dopo la rettifica, entrambe le pratiche tornano alla logistica.</p>
+        </details>
+      </section>
+    </article>
     <div class="lesson wrap">
       <section aria-labelledby="argomenti">
         <h2 id="argomenti">Nelle slide</h2>
@@ -235,6 +394,7 @@
           <li><h3>Confrontare le risposte</h3><p>Affida a modelli diversi la stessa raccomandazione sul lavoro da remoto. Verifica se il testo aiuta il destinatario a decidere.</p></li>
           <li><h3>Organizzare le istruzioni in un progetto</h3><p>Riunisci un documento di esempio e le indicazioni su pubblico, tono e formato. Prova una nuova chat nello stesso progetto.</p></li>
           <li><h3>Proseguire con le slide</h3><p>Nella seconda parte del materiale trovi spunti di approfondimento su Cowork, Claude Code, skill e plugin.</p></li>
+          <li><h3>Claude Code per chi sviluppa software</h3><p>In <em lang="en">Claude Code Mastery</em>, Gregor Maric spiega come riprodurre un errore con un test e verificare la correzione proposta da Claude. Il libro è in inglese. Su Amazon lo trovi in <a href="https://www.amazon.it/dp/B0G5739K5S" target="_blank" rel="noopener noreferrer" aria-label="formato Kindle · Claude Code Mastery">formato Kindle</a> o in <a href="https://www.amazon.it/dp/B0H7QBVD8Y" target="_blank" rel="noopener noreferrer" aria-label="edizione cartacea · Claude Code Mastery">edizione cartacea</a>.</p></li>
         </ul>
       </section>
       <section class="exercise" id="esercizio" aria-labelledby="titolo-esercizio">
@@ -249,12 +409,33 @@
           <li>Confronta i risultati. Quale proposta potresti effettivamente organizzare con quei vincoli?</li>
         </ol>
         <a href="/downloads/corsi-ai/Claude-in-pratica-dispensa.pdf#page=10">Apri la slide 10 nel PDF</a>
+        <div class="lesson-completion">
+          <input type="checkbox" id="lezione-completata" autocomplete="off">
+          <label for="lezione-completata">Ho completato la lezione</label>
+          <a href="/corso-chatgpt-in-pratica.html">Prossimo corso · ChatGPT per i webinar <span aria-hidden="true">→</span></a>
+        </div>
       </section>
     </div>
     <details class="slide-preview wrap">
       <summary>Sfoglia le slide di Claude</summary>
       <p><a href="/downloads/corsi-ai/Claude-in-pratica-dispensa.pdf">Apri la dispensa PDF in una nuova pagina</a></p>
     </details>
+    <section class="team-training wrap" id="in-azienda" aria-labelledby="titolo-azienda" data-course="claude">
+      <div>
+        <h2 id="titolo-azienda">Claude in azienda</h2>
+        <p>In un laboratorio per il tuo team, prepariamo con Claude le risposte alle richieste più frequenti dei clienti. Definiamo quali dati controllare e quando far intervenire un collega.</p>
+        <div class="actions">
+          <a class="button" href="/contatti.html?intent=formazione-ai#form-column">Richiedi formazione aziendale</a>
+          <a class="text-action" href="/webinar-ai-automazione.html">Webinar sugli ordini da email e PDF <span aria-hidden="true">→</span></a>
+          <a class="text-action" href="/downloads/guida-ai-in-azienda.pdf" download>Scarica la guida pratica all’AI in azienda (PDF)</a>
+        </div>
+      </div>
+      <div class="team-consultation">
+        <h3>Da dove iniziare con l’AI?</h3>
+        <p>In 30 minuti valutiamo insieme quale attività si presta a una prima prova e quali dati servono.</p>
+        <a href="/contatti.html?intent=ai-readiness#form-column">Richiedi una consulenza gratuita <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="footer-inner wrap"><p>NIUEXA · Formazione AI</p><a href="/corsi-ai-in-pratica.html#corsi">Tutti i corsi <span aria-hidden="true">→</span></a></div>

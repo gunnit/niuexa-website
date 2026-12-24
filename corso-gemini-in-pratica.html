@@ -24,12 +24,12 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
   <!-- End Google Tag Manager -->
-  <meta name="description" content="Impara a preparare un preventivo con un Gem, verificare le fonti in un notebook e scrivere un prompt in quattro parti. Video in italiano e 37 slide.">
+  <meta name="description" content="Prepara un preventivo con Google Gemini. Applica uno sconto solo alle voci ammesse e verifica la lettera di offerta. Video, esercizio e soluzione gratuiti.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Niuexa">
-  <meta property="og:title" content="Corso Google Gemini in italiano | Gem, prompt e fonti | Niuexa">
-  <meta property="og:description" content="Impara a preparare un preventivo con un Gem, verificare le fonti in un notebook e scrivere un prompt in quattro parti. Video in italiano e 37 slide.">
+  <meta property="og:title" content="Corso Gemini per preventivi e documenti commerciali | Niuexa">
+  <meta property="og:description" content="Prepara un preventivo con Google Gemini. Applica uno sconto solo alle voci ammesse e verifica la lettera di offerta. Video, esercizio e soluzione gratuiti.">
   <meta property="og:url" content="https://niuexa.ai/corso-gemini-in-pratica.html">
   <meta property="og:image" content="https://niuexa.ai/assets/corsi-in-pratica/gemini-video.jpg">
   <meta property="og:image:width" content="1280">
@@ -37,10 +37,11 @@
   <meta property="og:image:alt" content="Copertina del corso Google Gemini in pratica">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://niuexa.ai/corso-gemini-in-pratica.html">
-  <title>Corso Google Gemini in italiano | Gem, prompt e fonti | Niuexa</title>
+  <title>Corso Gemini per preventivi e documenti commerciali | Niuexa</title>
   <link rel="icon" href="/assets/corsi-in-pratica/niuexa.webp" type="image/webp">
-  <link rel="stylesheet" href="/corsi-in-pratica.css">
-  <script defer src="/corsi-in-pratica-esercizio.js"></script>
+  <link rel="stylesheet" href="/corsi-in-pratica.css?v=2026122403">
+  <script defer src="/corsi-in-pratica-azioni.js?v=2026122403"></script>
+  <script defer src="/corsi-in-pratica-esercizio.js?v=2026122403"></script>
   <script defer src="/corsi-in-pratica-media.js"></script>
 <script type="application/ld+json">
 {
@@ -51,8 +52,17 @@
       "@id": "https://niuexa.ai/corso-gemini-in-pratica.html#corso",
       "url": "https://niuexa.ai/corso-gemini-in-pratica.html",
       "name": "Google Gemini in pratica",
-      "description": "Impara a preparare un preventivo con un Gem, verificare le fonti in un notebook e scrivere un prompt in quattro parti. Video in italiano e 37 slide.",
+      "description": "Prepara un preventivo con Google Gemini. Applica uno sconto solo alle voci ammesse e verifica la lettera di offerta. Video, esercizio e soluzione gratuiti.",
       "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "hasPart": {
+        "@type": "LearningResource",
+        "@id": "https://niuexa.ai/corso-gemini-in-pratica.html#laboratorio",
+        "name": "Dal listino alla lettera di offerta con Google Gemini",
+        "inLanguage": "it",
+        "learningResourceType": "Lezione scritta con esercizio",
+        "isAccessibleForFree": true
+      },
       "provider": {
         "@type": "Organization",
         "name": "Niuexa",
@@ -188,10 +198,11 @@
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <h1 id="titolo">Gemini,<br>in pratica.</h1>
-          <p>Prepara una presentazione per un pubblico preciso, poi sperimenta con le fonti di un notebook e con gli strumenti di Google Workspace.</p>
+          <p>Crea un Gem per i preventivi e verifica le fonti. Nella lezione scritta controlli sconti e importi prima di riprenderli nei documenti commerciali.</p>
           <div class="actions">
             <a class="button" href="#video">Guarda il corso</a>
             <a class="text-action" href="/downloads/corsi-ai/Gemini-in-pratica-dispensa.pdf" download>Scarica le 37 slide (PDF)</a>
+            <a class="text-action" href="#laboratorio">Calcola un preventivo</a>
             <a class="text-action" href="#esercizio">Vai all’esercizio</a>
           </div>
         </div>
@@ -203,14 +214,17 @@
       <div class="youtube-course">
         <iframe title="Google Gemini in pratica con Gregor Maric" width="1280" height="720" loading="lazy"
           src="https://www.youtube-nocookie.com/embed/8iURM74cl-0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+          referrerpolicy="strict-origin-when-cross-origin"
           srcdoc="<!doctype html><html lang='it'><meta charset='utf-8'><title>Google Gemini in pratica con Gregor Maric</title>
-            <link rel='stylesheet' href='/corsi-in-pratica.css'>
+            <link rel='stylesheet' href='/corsi-in-pratica.css?v=2026122403'>
             <a class='course-preview' href='https://www.youtube-nocookie.com/embed/8iURM74cl-0?autoplay=1'>
               <img src='/assets/corsi-in-pratica/gemini-video.jpg' alt='' width='1280' height='720'>
               <span>Riproduci la lezione</span></a></html>"></iframe>
       </div>
-      <div class="video-links"><a data-watch href="https://www.youtube.com/watch?v=8iURM74cl-0">Guarda su YouTube</a></div>
+      <div class="video-links">
+        <a data-watch href="https://www.youtube.com/watch?v=8iURM74cl-0">Guarda su YouTube</a>
+        <a class="team-jump" href="#in-azienda">Porta la lezione nel tuo team <span aria-hidden="true">↓</span></a>
+      </div>
       <details class="course-chapters">
         <summary>Capitoli della lezione</summary>
         <ol>
@@ -229,6 +243,117 @@
         </ol>
       </details>
     </section>
+    <details class="course-transcript wrap" id="trascrizione">
+      <summary>Trascrizione del videocorso in italiano</summary>
+      <div>
+        <p>Testo ricavato dai sottotitoli automatici italiani del <a href="https://www.youtube.com/watch?v=8iURM74cl-0">video di Niuexa</a>. Abbiamo rivisto i nomi degli strumenti e la punteggiatura. Alcuni passaggi restano incompleti o imprecisi. I tempi indicano l’inizio dei capitoli.</p>
+        <nav class="course-chapters" aria-label="Indice della trascrizione" id="indice-testo">
+          <strong>Vai a un capitolo del testo</strong>
+          <ol>
+            <li><a href="#testo-1"><span>00:00</span> Ripensare il processo</a></li>
+            <li><a href="#testo-2"><span>01:26</span> Gemini dentro Google Workspace</a></li>
+            <li><a href="#testo-3"><span>06:03</span> Gem e assistenti per i preventivi</a></li>
+            <li><a href="#testo-4"><span>09:19</span> Automatizzare le ricevute di posta</a></li>
+            <li><a href="#testo-5"><span>11:35</span> Lavorare con le fonti in Notebook</a></li>
+            <li><a href="#testo-6"><span>15:16</span> Dall’idea al prototipo con AI Studio</a></li>
+            <li><a href="#testo-7"><span>17:42</span> Immagini e video con Flow e Stitch</a></li>
+            <li><a href="#testo-8"><span>21:04</span> Agenti e collegamenti con Antigravity</a></li>
+            <li><a href="#testo-9"><span>23:57</span> Il prompt in quattro parti</a></li>
+            <li><a href="#testo-10"><span>28:03</span> Modificare un documento in Canvas</a></li>
+            <li><a href="#testo-11"><span>29:23</span> Modificare il piano di Deep Research</a></li>
+            <li><a href="#testo-12"><span>29:59</span> Riutilizzare le istruzioni di lavoro</a></li>
+          </ol>
+        </nav>
+        <h3 id="testo-1" tabindex="-1"><span>00:00</span> Ripensare il processo</h3>
+        <p>Se voi prendete queste tecnologie, Gemini, ChatGPT, Claude o quant’altro, e le vedete semplicemente come dei cerotti per i vostri attuali processi, ne fate un utilizzo molto limitato. Se uscite da questo vincolo di vedere il vostro processo in passaggi che facevate prima con gli strumenti che avevate prima per raggiungere un certo obiettivo e se fate un passo indietro e dite «Guarda, questo è l’obiettivo che devo raggiungere, questi sono gli strumenti che ho a disposizione, Gemini, Notebook, Antigravity, AI Studio.</p>
+        <p>Come posso arrivare a questo obiettivo?» E vi garantisco che i passaggi per raggiungere quell’obiettivo del processo che facevate prima saranno completamente diversi. Quindi diciamo, quando si tende a lavorare, a integrare, ad adottare queste tecnologie, si parte guardando quello che faccio attualmente e cerco di buttarcelo dentro come un po’ di sale un po’ dove serve.</p>
+        <p>Ed è l’approccio magari un po’ sbagliato. Bisogna non aver paura di sbagliare, bisogna proprio sbagliare il più possibile in modo tale da rendersi conto delle… diciamo, di quello che fanno questi strumenti. Ah, nel… diciamo, in questa presentazione di oggi andremo a vedere diverse cose su Gemini, focalizzate principalmente su Gemini.</p>
+        <p>Quindi andremo a capire che cos’è Gemini e tutta la mappa di diversi strumenti che lo compongono.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-2" tabindex="-1"><span>01:26</span> Gemini dentro Google Workspace</h3>
+        <p>È importante capire che Gemini non è un unico strumento, è composto da diversi strumenti. C’è l’app di Gemini, c’è Notebook, che si chiamava NotebookLM prima. Ci sono i Workspace, quindi hai Gemini dentro Gmail, dentro i documenti, dentro i Fogli, dentro Meet, che ti registra le riunioni, eccetera. Hai Antigravity e poi hai AI Studio.</p>
+        <p>Ve li faccio… ve li faccio vedere così, diciamo, sappiamo di che cosa stiamo parlando. Allora, l’app di Gemini. Questa è l’app, l’app di Gemini che probabilmente tutti quanti utilizzate. Questa si può anche scaricare per il proprio device. Io su questo non lo utilizzo, utilizzo… eventualmente utilizzerei Antigravity, che è più potente.</p>
+        <p>Scaricando l’app ho la possibilità di averlo anche sul mio computer e quindi può interagire con i file che ci sono sul mio computer e funziona meglio. Mi dà il collegamento tra l’app che sta qua e quella che sta sul mio computer, così che posso eventualmente lanciare anche richieste sul mio computer. Una cosa eventualmente che vi consiglio subito, da…</p>
+        <p>dall’inizio, è di, nella vostra app di Gemini, se non l’avete già fatto, andare sui connettori e di collegare le app del vostro Workspace di Google. È importante collegarsi ad applicativi in modo tale che può interagire con quegli applicativi. «Leggimi le mie mail, creami le bozze, organizza un evento a calendario, controlla nel CRM quanti dati ci sono, aggiorna questo Excel, allega a una mail», eccetera.</p>
+        <p>È importante che il vostro agente sia collegato ai diversi strumenti. Utilizzare in questo momento Gemini senza avere la suite di Google rimane un po’ limitante. Quindi questa è l’app di Gemini che si può anche scaricare e avere in una versione per il proprio Mac o per il proprio computer che lavora in locale e che si collega anche alla versione cloud.</p>
+        <p>Questa versione, che poi ci permette di fare delle Gem, di… poi andiamo magari a vederlo, a personalizzarle eventualmente con delle attività o con altro. Tutte queste Gem e queste, diciamo, funzionalità poi vengono ritrovate all’interno della nostra suite di Google. Che cosa vuol dire? Se io vado su Gmail,</p>
+        <p>io qua ho la possibilità di chattare con la mia mail senza dover passare eventualmente da Gemini. Quindi io qua, siccome ho fatto il collegamento, mi sono fatto il collegamento con i miei strumenti di Google, posso chiedere qua, oppure posso chiedere anche la stessa cosa, che è anche un pochino più veloce, direttamente da questa chat qua.</p>
+        <p>E questa è un’integrazione di Gemini all’interno degli strumenti di Google. Google ha un’ottima funzionalità che su tutte le riunioni, come per esempio questa qua che stiamo facendo, ti dà la possibilità di prendere informazioni, ma non solo. Ti permette anche di chiedere informazioni dal vivo.</p>
+        <p>Perché poi, cioè, ovviamente può essere utile in tanti contesti. La parte delle riunioni è fondamentale perché se io voglio ricordarmi il contesto delle mie riunioni, sapere che cosa viene detto, sapere quali sono i task, eccetera, eccetera, e poi andare a salvarmi questo nel contesto della mia azienda che poi mi permetterà di scrivere le bozze in maniera giusta, fare preventivi o quant’altro, è importantissimo farsi le, diciamo, le registrazioni o le trascrizioni delle riunioni che vengono fatte.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-3" tabindex="-1"><span>06:03</span> Gem e assistenti per i preventivi</h3>
+        <p>E questa è una… abbastanza di base, abbastanza importante. È importante capire che cosa sono le Gem e poi capire che cosa sono le skill. Prima, anche, come si chiama, su ChatGPT, Claude e quant’altro era necessario, per fare certi lavori, che sono magari sempre gli stessi lavori che andiamo a fare o magari stiamo lavorando su un progetto, abbiamo bisogno del contesto dei documenti di questo progetto, era abbastanza standard, nel caso di Gemini, creare delle Gem dove dai, tipo, «Creatore preventivi», dove gli dai delle istruzioni del tipo «Guarderai sempre nella cartella Preventivi per un esempio», eccetera, eccetera, eccetera.</p>
+        <p>Qua metto i diversi passaggi per creare un preventivo. «Lo voglio così, lo voglio cosà, guarda in questa cartella, fai così», eccetera, eccetera. Dopodiché gli aggiungo la conoscenza. Che cosa vuol dire la conoscenza? Gli aggiungo magari… gli carico dei file del mio computer, gli aggiungo dei… gli aggiungo dei documenti da Drive, quindi gli do il contesto.</p>
+        <p>Perché gli sto dando questo contesto? Perché poi questa Gem, come si chiama, lavorerà solo su quel contesto lì e non andrà a prendere tutto il contesto del mondo, come di solito lo fa l’IA, ma si concentrerà semplicemente sul contesto che gli abbiamo messo qua. E questo poi io lo salvo e mi creo una Gem che poi posso utilizzare all’interno della posta, all’interno dei documenti con ruoli specifici, funzionalità diverse, contesti diversi e quant’altro.</p>
+        <p>E quindi si tendeva a creare delle Gem per diverse verticalizzazioni di attività. Vi faccio qualche esempio. Le Gem più, diciamo, magari usate e create all’interno, diciamo, dei corsi che faccio, sono principalmente per magari assistenti del tipo… C’è una persona alla quale le persone tendono a scrivere spesso a chiedere informazioni, a chiedere dettagli su una procedura, su un file, su quant’altro.</p>
+        <p>Ma sai che ti dico? Io ci metto le istruzioni che spiegano quello che le persone mi stanno chiedendo o quant’altro. Ci metto le mie normative, le mie procedure, i miei documenti o quant’altro. Testo la Gem un pochino, la salvo, mi viene un link e poi condivido questa Gem con chiunque vuole disturbarmi. E così disturbano la mia Gem piuttosto che disturbare… Torniamo sulle Gem, andiamo a parlare con questa Gem di nuovo e gli chiediamo «Ciao».</p>
+        <p>Dovrebbe rispondermi con sei emoji, mi aspetto. Uno, due, tre, quattro, cinque, sei. Fantastico. L’obiettivo delle Gem è fare il vostro lavoro, così io ogni volta non devo andare a chiedere [parola non chiara] e a scriverlo.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-4" tabindex="-1"><span>09:19</span> Automatizzare le ricevute di posta</h3>
+        <p>Se usate Gmail, vi faccio vedere uno strumento fantastico, secondo me, di Google per automatizzare la vostra mail. Si chiama Studio e anche questo è disponibile con Gemini, con l’account di Gemini. E che cos’è che permette di fare? Permette di… Come faccio ad arrivare… ad andare allo Studio? Permette di creare delle piccole automazioni.</p>
+        <p>Vediamo se posso andare in modalità Workspace. Eccolo qua. Si chiama Workspace Studio. E che cos’è che permette di fare? Permette di fare delle attività schedulate o con degli eventi che capitano. Per esempio, mi arriva la mail di fattura, di fatturazione di uno strumento. Io la devo girare al team di… Va bene, ci impiego un secondo, però capita anche che me le perdo, queste mail, ogni tanto, che mi sollecitino, che mi chiedano di inviarle, eccetera, eccetera.</p>
+        <p>Allora che cos’è che faccio? Allora creo un piccolo flusso dove vado a elencarlo per passaggi. Ho un esempio che usavo prima. Quando ricevo una mail, e quindi in questo caso qua controlla tutte le mail, posso dire magari una email specifica da una persona con delle parole chiave. No, io invece voglio controllare tutte le mail. Poi «Decidi».</p>
+        <p>Che cos’è «Decidi»? Questa è un’azione e questa è tipo l’AI. Quindi qua gli dico… Quindi io ho questo processo che analizza ogni singola mail e l’AI gli chiede… Dopodiché c’è una decisione. Quindi, se è vera la risposta di questo, gira questa mail. È super semplice da creare, super semplice, non ci vuole coding, non ci vuole, come si chiama?</p>
+        <p>Nessuna competenza oltre che a sapere fare errori e non aver paura di sbagliare.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-5" tabindex="-1"><span>11:35</span> Lavorare con le fonti in Notebook</h3>
+        <p>Benissimo, mi creo un notebook, ci carico tutti questi documenti Excel, Google Sheets, YouTube, video. E perché è anche fantastico? Perché mi permette anche di integrarmi con i dati del mio ambiente, quindi posso mettere robe dal web o quant’altro, ma posso anche mettere le mie cose, posso aggiungere le mie cartelle Drive. Dove stanno le mie cartelle Drive?</p>
+        <p>Eccole qua. E dargli subito il contesto di preventivi, normative, quello che serve. Una volta che gli ho dato il contesto, eh, vediamo qualcuno dove ho un po’ di… Una volta che gli ho dato il contesto, ovviamente posso andare poi a configurarmelo un pochino. Come voglio la risposta, eccetera, eccetera, configurarlo con istruzioni custom, come voglio la risposta, la lunghezza, la lingua, eccetera, eccetera, eccetera.</p>
+        <p>Quindi, di nuovo, vi consiglio sempre di andare a dare un’occhiata all’interno delle impostazioni e di scoprirle in modo tale da riuscire a configurare gli strumenti il più possibile per il proprio utilizzo. L’altra cosa fantastica che permette di fare questo, diciamo, NotebookLM… Di nuovo, tutti quelli che hanno l’account di Google e pagano hanno accesso a questo.</p>
+        <p>Anche quelli che non pagano hanno accesso a questo, ma in maniera molto limitata. Dopodiché ti permette di creare un’overview audio, che sarebbe come un podcast, una presentazione, un’overview video, una mappa mentale, dei report, che non è novità. Questo mi sa che c’è già da un bel po’, non so perché «novità». Magari ci hanno aggiornato qualcosa, delle flashcard, quiz, infografica e tabelle dati.</p>
+        <p>E ognuno di questi tu lo puoi customizzare come vuoi. Che cosa vuol dire? Benissimo, andiamo a creare un video personalizzato. Come lo voglio? Lo voglio breve, lo voglio come una spiegazione, in italiano. In che lingua? Quali sono le fonti, quindi gli Excel, i documenti, i fogli che io ho aggiunto, che voglio che questo video, questa presentazione o questo asset che vado a creare utilizzi?</p>
+        <p>E gli output finali, secondo me, sono di ottima qualità. Ve ne faccio vedere qualcuno. Questa è, per esempio, una presentazione, una presentazione fatta, diciamo, dall’AI, molto grafica, molto visual. Molto visual. Segue perfettamente le istruzioni che gli ho dato ed è tra l’altro anche un ottimo modo per me per imparare. Questo è fantastico.</p>
+        <p>Mi fa slide, mi fa overview video, fa… come si chiama? Queste… fa queste… ha queste… crea delle overview audio generate dai tuoi contenuti. Quindi è veramente, veramente, veramente uno strumento utilissimo che, se integrato nel proprio lavoro, permette veramente di accelerare tante attività di studio, di comprensione, di generazione di contenuti, di integrazione.</p>
+        <p>E il bello di Notebook è che poi all’interno di Gemini… Ta-dà! Dov’è? Eccolo qua. Io posso caricarmi i dati dai miei notebook.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-6" tabindex="-1"><span>15:16</span> Dall’idea al prototipo con AI Studio</h3>
+        <p>Questo ti permette di creare delle app, dei siti, delle app con dei database e con tutto quanto e di metterle online, renderle accessibili a chiunque. Ma non devi sapere niente eccetto scrivere qua dentro. Qual è l’app che vuoi creare? Benissimo. La scrivi qua dentro e lo strumento andrà a crearti l’app, a fartela vedere, a farti giocare con questa app.</p>
+        <p>Effettivamente ti permette, se non sei uno sviluppatore, di farti il deploy del tuo applicativo sugli strumenti di Google. In più, siccome Google ha tutta una serie di loro strumenti tipo Google Maps, API diverse per fare diverse cose, generare immagini, parlare, e funzionalità AI già tutte integrate, tu puoi farti dei veri e propri…</p>
+        <p>tu puoi farti dei veri e propri applicativi con AI già integrati con le chiavi API, tutto funzionante, senza essere uno sviluppatore. Ecco, quindi questo è AI Studio. Anche questo, uno direbbe «Ah, io non userò mai AI Studio perché io non sviluppo o non faccio». Ma di nuovo, questa è la prima cosa che vi avevo detto oggi, è che il modo di lavorare sta cambiando e noi diventiamo responsabili, noi diventiamo gli autori e i creatori di… come si chiama?</p>
+        <p>Dei nostri nuovi processi. E se il mio nuovo processo prevede che io crei un form online, un funnel per i miei clienti dove loro possono andare su questo applicativo, compilare un form, scaricare un PDF e fare qualcos’altro, ma lo faccio. Non devo andare da uno sviluppatore, non devo dire che non riesco a farlo o quant’altro. E quindi vado su AI Studio, «Creami una dashboard o creami una landing page, usa questo logo, fallo così», eccetera.</p>
+        <p>E scrivo e quindi le scrivo. Quindi non pensate che, siccome serve a costruire app, non è di interesse di tutti quanti.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-7" tabindex="-1"><span>17:42</span> Immagini e video con Flow e Stitch</h3>
+        <p>Per esempio questo serve per creare e generare video e immagini, molto meglio che tramite la… di Gemini. Anche qua tu puoi andare a scrivere «Generami un video», però il video che ti verrà generato magari sarà un bel video e tutto quanto, però se utilizzi lo strumento di Google che si chiama Flow [indirizzo non chiaro], avrai molto più controllo sull’utilizzo di…</p>
+        <p>Flow di Google permette di lavorare in maniera molto più precisa e creativa con immagini e video, permettendoti di creare personaggi, mantenere… come si chiama? Mantenere l’aspect del personaggio sugli altri video e altro. E in più immagino che adesso ormai i limiti saranno anche molto scesi e che si può generare molto di più con gli stessi limiti che magari prima erano un pochino più costosi.</p>
+        <p>E di nuovo, se pensate che non andrete mai a creare dei video, ma perché no? Se prima non creavate dei video perché ci volevano delle competenze specifiche, ci voleva qualcuno che facesse il video, ci voleva qualcuno che lo editasse, che lo mettesse insieme, un storyboard. Era una roba complessa. Adesso è stato democratizzato a chiunque, che vuol dire che, a ripensare sui vostri processi, cos’è che vieta a non aggiungerci dei video?</p>
+        <p>Per quando magari mandate una presentazione a un cliente, ci aggiungo un custom video generato per ognuno di questi clienti che gli spiega un po’ quello che siamo andati a fare, che è quello che facciamo noi quando dobbiamo comunicare a un cliente quello che abbiamo fatto. Non solo, ovviamente, se è una comunicazione magari un po’ più complessiva, non solo gli scriviamo la mail e glielo presentiamo e glielo facciamo vedere, ma gli condividiamo anche un mini video che spiega come l’applicativo funziona.</p>
+        <p>Non ci costa niente e al cliente o all’utente serve per condividerlo con altri, per capire meglio che cos’è che funziona e anche per aggiungere un po’ di professionalità a quello che stiamo facendo. L’altro strumento che volevo fare vedere invece si chiama Stitch, Stitch di Google. Questo serve invece per creare design come su Figma, design fantastici, fatti molto, molto bene, completamente inter… come si chiama?</p>
+        <p>Interscambiabili, interscambiabili con strumenti tipo Figma o quant’altro e quindi e anche, diciamo, uno può andare qua su Google Stitch, svilupparsi il suo layout come lo vuole, la sua presentazione, il suo design system della sua pagina e poi andare su AI Studio, dargli il riferimento a Stitch e farsi, diciamo, farsi installare…</p>
+        <p>farsi creare l’app con il layout che si è andato a creare qua dentro lavorando in maniera più integrata con i diversi strumenti che ci sono.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-8" tabindex="-1"><span>21:04</span> Agenti e collegamenti con Antigravity</h3>
+        <p>Questa è la piattaforma agentica di Gemini di Google. Che cosa vuol dire la piattaforma agentica? La piattaforma che ti installi sul tuo computer e dove orchestri i processi che devono essere fatti e questa va avanti, li completa, li fa, eccetera, eccetera. Allora, giusto per… come si chiama? Giusto per farvela vedere, è così. Permette di… Sembra molto semplice, ma permette di fare tante, tante cose.</p>
+        <p>La prima cosa da fare quando si installa Antigravity è aggiungergli il proprio contesto. Vedete che qua ci sono molti più applicativi rispetto a quelli che ci sono nella versione qua. Quindi se io nel mio Gemini vado e cerco di collegarmi magari a qualcos’altro, tipo a Firebase, che non penso che nessuno utilizza, magari Figma, Canva, Dropbox per i miei documenti, Notion per gli appunti, eccetera, eccetera, vado qua e vedo se c’è un connettore che fa al caso mio.</p>
+        <p>Anche qua i connettori, a mio avviso, sono… Sì, ce ne sono un pochino di connettori. Probabilmente si può trovare lo strumento, lo strumento che serve. Context7, per esempio, è un super strumento che permette al tuo agente di AI di avere sempre i dati aggiornati dell’API che sta utilizzando.</p>
+        <p>Per aggiungere ognuno di questi connettori, tipo questo qua di Context7, di nuovo, non bisogna fare niente di particolare, eccetto fare clic, clic, clic e collegarlo in questa maniera. Io, se vado a fare una conversazione e a chiedere «Mi dai gli ultimi update di OpenAI Voice Model di due?», dovrebbe andare a utilizzare Context7 per vedersi la documentazione più recente dell’OpenAI Voice Model due.</p>
+        <p>In alternativa, se non aveva questo collegamento, avrebbe o preso la propria memoria oppure sarebbe andato su Internet a farsi questa ricerca. È importante scrivere i prompt bene.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-9" tabindex="-1"><span>23:57</span> Il prompt in quattro parti</h3>
+        <p>Non sempre serve scrivere dei prompt complessi, lunghi o quant’altro, però è da prendere in considerazione, è da prendere in considerazione ed avere sempre sulla punta della nostra testa di sapere che se modifico il prompt avrò dei risultati diversi. I modelli prendono parola per parola quello che noi scriviamo. Il modello poi dipende dal suo livello di ragionamento, dipende se ha dei componenti, tipo delle skill o dei collegamenti.</p>
+        <p>Sono tante le cose che vengono prese in considerazione. Quindi mi semplifico la vita e mi assicuro che i risultati saranno giusti se metto un po’ più di effort nella scrittura di questi prompt. Di nuovo, non serve farlo sempre, ma è importante esserne consapevoli. Uno, diciamo, dei metodi per scrivere prompt efficaci, trasversali, diciamo, al modello, più o meno, perché su questo magari lo precisiamo un pochino dopo, sarebbe quello di magari suddividerlo in quattro passaggi, persona, compito, contesto e formato.</p>
+        <p>Quindi la persona è quello che sei. Ma perché, diciamo, stiamo suddividendo il prompt in questa maniera qua? Questi sono modelli linguistici allenati su milioni e miliardi di parole che tengono in questo vettore tridimensionale con tutte le parole. Noi, quando scriviamo delle parole, l’AI cerca le relazioni più vicine a quelle parole.</p>
+        <p>Quindi se noi, diciamo, che sono un responsabile marketing di una software house di Bologna, già gli sto dando un pochino di contesto in più a utilizzare quel tipo di vocabolario, di parole, di riferimenti al marketing, eccetera. Quindi già dandogli contesto gli sto anche dicendo che deve parlare in una certa maniera, deve comportarsi in una certa maniera e deve prendere alcune cose più importanti rispetto ad altre.</p>
+        <p>È importante poi dirgli chiaramente che cos’è che deve fare, cioè senza ambiguità. Quindi «Scrivi un post LinkedIn che annuncia il webinar del 10 agosto». Perché lo faccia bene e perché non faccia e non si inventi le cose, non le faccia più o meno a casaccio, gli devo dare un po’ di contesto. Quindi gli devo dire per chi è, di cosa si tratta, eccetera.</p>
+        <p>Quindi gli devo dare un tema su come scriverlo. E poi l’output, quindi com’è che mi aspetto il risultato? Me lo aspetto come un’immagine o un PDF, una mail, una cosa di 120 parole con elenchi, senza dash. Com’è che lo voglio? E quindi se io incorporo tutti questi, diciamo, componenti in maniera sintetica nel mio prompt iniziale, eviterò poi di andare a scrivergli ulteriormente per fare delle correzioni o delle modifiche.</p>
+        <p>Prima di avviare un’attività o con un prompt per spiegare meglio questo prompt, elaborarlo, chiarirlo, eccetera, è opportuno dire «Fammi delle domande». Facendoti delle domande, l’AI si sta costruendo il contesto in autonomia. Prima dicevamo che all’interno di un prompt dobbiamo metterci un po’ di contesto, ma se gli chiediamo di farci le domande, lui si farà le domande idealmente giuste e ci…</p>
+        <p>e ci… Scusatemi. E si costruirà un suo contesto meglio rispetto a semplicemente se gli chiedo. A volte i modelli di ragionamento lo fanno anche in automatico. Dipende poi se attivo la modalità piano o quant’altro. Che cos’è il Canvas?</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-10" tabindex="-1"><span>28:03</span> Modificare un documento in Canvas</h3>
+        <p>Il Canvas permette di aprire una pagina e interagire con quella pagina senza dover scrollare all’infinito. Vediamo un esempio. Qui io adesso magari sto chiedendo di creare un documento Word, ma magari può essere anche un documento Excel, può essere una pagina web o quant’altro. L’idea è che lui me lo fa in una finestra dove io poi posso andare a modificare le diverse cose.</p>
+        <p>Quindi, per esempio, posso andare a evidenziare questa parte qua e dire «Rendila più lunga». E così via. Che cos’è che mi permette di fare il Canvas? Quindi il Canvas mi permette di non dover andare all’interno della chat sempre a integrare, a iterare sul documento che viene prodotto. Quindi questo è il Canvas. Quindi quando volete creare un documento, una presentazione, una cosa, avrebbe senso utilizzare il Canvas, così potete modificarla lì dal vivo.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-11" tabindex="-1"><span>29:23</span> Modificare il piano di Deep Research</h3>
+        <p>Com’è che andrà a fare questa ricerca? «Definire i parametri tecnici e le metriche», bla bla bla. Tutti questi passaggi io posso dirgli se voglio modificarli oppure no. Dopodiché parte e prenderà centinaia e centinaia di siti in considerazione e mi farà un’analisi. Adesso se io faccio la Deep Research e aggiungo il mio notebook dove ho messo tutti i miei documenti e inizio a fare la Deep Research solo su quel contesto lì, i dati iniziano a avere molto più senso e inizio a fare robe specifiche per il mio lavoro.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+        <h3 id="testo-12" tabindex="-1"><span>29:59</span> Riutilizzare le istruzioni di lavoro</h3>
+        <p>Allora, non abbiamo parlato un pochino delle skill. Abbiamo visto che ci sono queste skill, ma che cosa sono le skill? Se ci sono delle attività ripetitive che vado a fare sempre, magari vado su Gemini e ogni volta gli carico magari le minute della riunione e chiedo di fare le minute. Però a me le minute mi piacciono fatte così, con prima i punti salienti, poi una mini tabella, poi fatta così.</p>
+        <p>Quindi, piuttosto che andare a fare questa attività ogni volta nella chat e spiegargli che cos’è che vado a fare, gli dico «Creiamo una skill per questa roba qua», così si salva quei passaggi. E com’è che funziona la skill? La skill si… eh, salva una descrizione di che cos’è quella skill, che poi spiega a lei quando dovrà utilizzarla.</p>
+        <p>Per utilizzarla al meglio esistono queste cose… questo documento che si chiama GEMINI.md, che viene messo all’interno della cartella dove stai lavorando con Antigravity. Stesso discorso su Claude e su OpenAI, dove si chiamano in maniera diversa, ma il concetto è sempre uguale. In quella cartella dove starai a lavorare avrai questo documento che si chiama GEMINI.md, che sono un po’ le linee guida su come comportarsi all’interno di quella…</p>
+        <p>all’interno di quella cartella. Un po’ come le skill, ma applicate solamente a quella cartella. Infatti questo è uno delle… dei nuovi modi di utilizzare gli assistenti AI, è quello con la voce, dove le istruzioni diventano molto più complesse e molto più elaborate perché stai usando la voce per spiegare quello che devi fare. Bene, carissimi, grazie mille di aver partecipato.</p>
+        <p><a href="#indice-testo">Torna all’indice del testo</a></p>
+      </div>
+    </details>
     <article class="course-article wrap" aria-labelledby="guida-titolo">
       <header>
         <h2 id="guida-titolo">Come preparare un preventivo con Google Gemini</h2>
@@ -249,6 +374,32 @@
         <p>Indica il ruolo di chi scrive, il compito, il contesto e il formato del risultato. A <time datetime="PT23M57S">23:57</time> il corso affronta questo metodo. Per applicarlo a un preventivo, puoi provare questa richiesta in una chat con un listino di esempio allegato.</p>
         <blockquote><p>Sei la responsabile commerciale. Prepara una bozza di preventivo per un cliente che chiede tre giornate di formazione. Usa il listino allegato. Restituisci una tabella con servizio, quantità, prezzo unitario e totale. Elenca sotto la tabella i dati che devo ancora confermare.</p></blockquote>
         <p>Se il lettore deve presentare la proposta alla direzione, chiedi anche una frase che spieghi che cosa comprende il totale. Se deve invece registrare l’ordine, chiedi il riferimento di listino accanto a ogni voce.</p>
+      </section>
+    </article>
+    <article class="course-lab wrap" id="laboratorio" aria-labelledby="titolo-laboratorio">
+      <header>
+        <p class="lab-label">Lezione scritta · Dati di esempio</p>
+        <h2 id="titolo-laboratorio">Dal listino alla lettera di offerta con Google Gemini</h2>
+        <p>Il cliente chiede un prezzo per una fornitura con installazione. Il listino ammette lo sconto sulla merce. Se il testo commerciale parla di uno sconto sull’intera offerta, anche un preventivo corretto rischia di creare un equivoco.</p>
+      </header>
+      <div>
+        <ol>
+          <li><h3>Costruisci il prospetto</h3><p>Fai riportare a Gemini quantità, prezzo unitario e sconto su ogni riga. Usa una riga separata per il servizio di installazione.</p></li>
+          <li><h3>Controlla il calcolo</h3><p>Rifai i conti in un foglio di calcolo. Moltiplica la quantità per il prezzo e sottrai lo sconto dalla sola merce. Aggiungi l’installazione una volta.</p></li>
+          <li><h3>Verifica la lettera</h3><p>Confronta l’importo scritto nella mail con il totale del preventivo. Se il cliente chiede una data di consegna che il listino non contiene, assegna la verifica al commerciale.</p></li>
+        </ol>
+        <a class="lab-next" href="/corso-agenti-ai-vendite.html#laboratorio">Gestisci le richieste di sconto con un agente AI <span aria-hidden="true">→</span></a>
+      </div>
+      <section class="exercise" aria-labelledby="prova-laboratorio">
+        <h3 id="prova-laboratorio">Prova con questi dati</h3>
+        <blockquote id="prompt-laboratorio">Prepara un preventivo di prova per 8 unità da 150 € ciascuna e un’installazione da 150 € a forfait. Applica il 10% di sconto solo alle unità. Indica importi prima delle imposte, sconto in euro, subtotali e totale. Scrivi due righe per la lettera di offerta. Lascia la data di consegna da concordare.</blockquote>
+        <button type="button" class="copy" data-copy-prompt aria-controls="prompt-laboratorio" hidden>Copia il prompt</button>
+        <span class="feedback" role="status"></span>
+        <details>
+          <summary>Confronta la tua soluzione</summary>
+          <p>Merce per 1.200 € meno 120 € di sconto, quindi <strong>1.080 €</strong>. Con l’installazione il totale è <strong>1.230 €</strong> prima delle imposte.</p>
+          <p>La lettera può dire «Per le otto unità abbiamo applicato il 10% di sconto. L’offerta comprende l’installazione e ammonta a 1.230 € prima delle imposte». Un totale di 1.215 € segnala uno sconto aggiuntivo di 15 € sul servizio.</p>
+        </details>
       </section>
     </article>
     <div class="lesson wrap">
@@ -273,12 +424,33 @@
           <li>Confronta le due scalette e individua la frase del prompt che ha cambiato di più il risultato.</li>
         </ol>
         <a href="/downloads/corsi-ai/Gemini-in-pratica-dispensa.pdf#page=10">Apri la slide 10 nel PDF</a>
+        <div class="lesson-completion">
+          <input type="checkbox" id="lezione-completata" autocomplete="off">
+          <label for="lezione-completata">Ho completato la lezione</label>
+          <a href="/corso-claude-in-pratica.html">Prossimo corso · Claude per le email ai clienti <span aria-hidden="true">→</span></a>
+        </div>
       </section>
     </div>
     <details class="slide-preview wrap">
       <summary>Sfoglia le slide di Google Gemini</summary>
       <p><a href="/downloads/corsi-ai/Gemini-in-pratica-dispensa.pdf">Apri la dispensa PDF in una nuova pagina</a></p>
     </details>
+    <section class="team-training wrap" id="in-azienda" aria-labelledby="titolo-azienda" data-course="gemini">
+      <div>
+        <h2 id="titolo-azienda">Google Gemini in azienda</h2>
+        <p>Lavoriamo con il tuo team su un preventivo di esempio. Creiamo un Gem che segua il vostro listino e segnali i dati da verificare prima dell’invio.</p>
+        <div class="actions">
+          <a class="button" href="/contatti.html?intent=formazione-ai#form-column">Richiedi formazione aziendale</a>
+          <a class="text-action" href="/webinar-ai-agenti.html">Webinar sugli agenti AI per le vendite <span aria-hidden="true">→</span></a>
+          <a class="text-action" href="/downloads/guida-ai-in-azienda.pdf" download>Scarica la guida pratica all’AI in azienda (PDF)</a>
+        </div>
+      </div>
+      <div class="team-consultation">
+        <h3>Da dove iniziare con l’AI?</h3>
+        <p>In 30 minuti valutiamo insieme quale attività si presta a una prima prova e quali dati servono.</p>
+        <a href="/contatti.html?intent=ai-readiness#form-column">Richiedi una consulenza gratuita <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="footer-inner wrap"><p>NIUEXA · Formazione AI</p><a href="/corsi-ai-in-pratica.html#corsi">Tutti i corsi <span aria-hidden="true">→</span></a></div>

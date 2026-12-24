@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://niuexa.ai/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -12,17 +12,17 @@
   </url>
   <url>
     <loc>https://niuexa.ai/ai-consulting/strategia-ai-aziendale.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-10-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/ai-readiness-assessment.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/consulenza-aeo-geo.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-ai-pmi-italia.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-inventario-ai-pmi.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-automazione-processi-manuali.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-10-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-visibilita-chatgpt-perplexity-claude.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -162,27 +162,27 @@
   </url>
   <url>
     <loc>https://niuexa.ai/chi-siamo.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/rassegna-stampa.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/riconoscimenti.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/consulting.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/contatti.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -197,22 +197,22 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/recognition.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/en/ai-readiness-tool.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/en/article-ai-consulting-milan.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/en/article-ai-email-pdf-crm-automation.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-10-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -227,17 +227,17 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/article-why-ai-doesnt-mention-your-company.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/en/consulting.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/en/contact.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -247,12 +247,12 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/events.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/en/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -267,7 +267,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/products.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/training.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -307,12 +307,12 @@
   </url>
   <url>
     <loc>https://niuexa.ai/products.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/retail-intelligence.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.7</priority>
   </url>
   <!-- Product videos -->
@@ -350,6 +350,18 @@
       <video:content_loc>https://niuexa.ai/assets/products/keel.mp4</video:content_loc>
       <video:duration>32</video:duration>
       <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/video-inthezon.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/inthezon.webp</video:thumbnail_loc>
+      <video:title>Serve davvero uno sconto su Amazon? La demo di Inthezon</video:title>
+      <video:description>Inthezon confronta vendite su Amazon, spesa pubblicitaria per ora e prezzi dei concorrenti. Segui il caso Nuvella con dati simulati.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/inthezon.mp4</video:content_loc>
+      <video:duration>94</video:duration>
+      <video:publication_date>2026-12-21</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -424,10 +436,30 @@
       <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://niuexa.ai/video-compliance.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/compliance.webp</video:thumbnail_loc>
+      <video:title>Niuexa Compliance per l’AI Act</video:title>
+      <video:description>Quale versione dell’avviso è stata inviata al cliente? Segui la revisione, l’approvazione e la registrazione dell’invio in Niuexa Compliance. Dati di esempio.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/compliance.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-18</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://niuexa.ai/assets/products/compliance-chatbot.webp</video:thumbnail_loc>
+      <video:title>Come nasce l’avviso del chatbot</video:title>
+      <video:description>Dal questionario AI Act al messaggio che legge chi apre la chat. Il consulente verifica la classificazione, approva il testo e lo esporta in Word.</video:description>
+      <video:content_loc>https://niuexa.ai/assets/products/compliance-chatbot.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-12-18</video:publication_date>
+    </video:video>
+  </url>
   <!-- End Product videos -->
   <url>
     <loc>https://niuexa.ai/research.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -442,7 +474,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/training.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -476,8 +508,21 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://niuexa.ai/video-gregor-maric-storytime.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/4A86-Zhf1CQ/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>AI nelle PMI. Da dove iniziare? Gregor Maric a Storytime</video:title>
+      <video:description>Gregor Maric, CEO e cofondatore di Niuexa, spiega come scegliere un processo da automatizzare e formare il team. Video e trascrizione con un esempio sui report social.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/4A86-Zhf1CQ</video:player_loc>
+      <video:duration>701</video:duration>
+      <video:publication_date>2026-12-18T08:58:40Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://niuexa.ai/gregor-maric.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -487,18 +532,18 @@
   </url>
   <url>
     <loc>https://niuexa.ai/eventi-ai-aziende/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/seo-in-pensione-aeo-geo/</loc></url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/ai-agent-processi-aziendali/</loc></url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/ai-marketing-agent/</loc></url>
   <url>
     <loc>https://niuexa.ai/code-week-ai-2026.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/articolo-ordini-email-pdf-erp.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -563,19 +608,19 @@
   </url>
   <url>
     <loc>https://niuexa.ai/ufficio-milano.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/sede-torino.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/corsi-ai-in-pratica.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/corso-ai-marketing-agent.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/ai-marketing-agent.jpg</video:thumbnail_loc>
       <video:title>AI Marketing Agent in pratica | Dal brief al piano editoriale con Claude</video:title>
@@ -586,7 +631,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-claude-in-pratica.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/claude-video.jpg</video:thumbnail_loc>
       <video:title>Claude al lavoro | Scrivi una mail difficile e crea il tuo primo progetto</video:title>
@@ -597,7 +642,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-gemini-in-pratica.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/gemini-video.jpg</video:thumbnail_loc>
       <video:title>Google Gemini al lavoro | Crea un Gem per i preventivi e verifica le fonti</video:title>
@@ -608,7 +653,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-copilot-in-pratica.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/copilot-video.jpg</video:thumbnail_loc>
       <video:title>Microsoft Copilot al lavoro | Dal report del lunedì all’automazione</video:title>
@@ -619,7 +664,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-chatgpt-in-pratica.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/chatgpt-video.jpg</video:thumbnail_loc>
       <video:title>ChatGPT in pratica | Dal prompt per un webinar ai Progetti, Work e Codex</video:title>
@@ -627,5 +672,36 @@
       <video:player_loc>https://www.youtube-nocookie.com/embed/ZPL596gsOxM</video:player_loc>
       <video:publication_date>2026-12-03T08:41:31-08:00</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-agenti.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-automazione.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-aziende.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-chatgpt.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/corso-agenti-ai-vendite.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/articolo-tempo-risparmiato-ai.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/articolo-preventivo-ai-dati-mancanti.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

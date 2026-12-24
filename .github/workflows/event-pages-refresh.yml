@@ -38,7 +38,7 @@ jobs:
         id: diff
         run: |
           # Only the files the renderer writes, which are also the files the job commits.
-          if [ -z "$(git status --porcelain -- eventi-ai-aziende sitemap.xml llms.txt llm.txt)" ]; then
+          if [ -z "$(git status --porcelain -- eventi-ai-aziende sitemap.xml llms.txt llm.txt en/index.html riconoscimenti.html en/recognition.html)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No event date has rolled over; nothing to publish."
           else
@@ -60,7 +60,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             check
-            git add eventi-ai-aziende sitemap.xml llms.txt llm.txt
+            git add eventi-ai-aziende sitemap.xml llms.txt llm.txt en/index.html riconoscimenti.html en/recognition.html
             git commit -q -m "Refresh SIGNALS event pages for $(TZ=Europe/Rome date +%F)"
             git push origin HEAD:master && exit 0
             [ "$attempt" = 3 ] && break
@@ -68,7 +68,7 @@ jobs:
             git fetch -q origin master
             git reset -q --hard origin/master
             node build/render-events.mjs
-            if [ -z "$(git status --porcelain -- eventi-ai-aziende sitemap.xml llms.txt llm.txt)" ]; then
+            if [ -z "$(git status --porcelain -- eventi-ai-aziende sitemap.xml llms.txt llm.txt en/index.html riconoscimenti.html en/recognition.html)" ]; then
               echo "master already has these pages; nothing to publish."
               exit 0
             fi

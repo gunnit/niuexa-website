@@ -8,29 +8,29 @@
     <script data-consent-guard>(function (w) {var held = [];var granted = false;var hosts = /(^|\.)(hs-scripts\.com|hs-analytics\.net|hs-banner\.com|hscollectedforms\.net|hsforms\.(com|net)|hubspot\.com|apollo\.io|aplo-evnt\.com)$/i;var proto = w.Node && w.Node.prototype;if (!proto) return;var append = proto.appendChild;var insert = proto.insertBefore;try {var saved = JSON.parse(w.localStorage.getItem('niuexa_cookie_consent'));granted = !!(saved && saved.marketing === true);} catch (e) { /* no saved choice */ }function hold(node) {if (granted || !node || node.nodeName !== 'SCRIPT' || !node.src) return false;try { return hosts.test(new URL(node.src, w.location.href).hostname); } catch (e) { return false; }}proto.appendChild = function (node) {if (hold(node)) { held.push([this, node, null]); return node; }return append.call(this, node);};proto.insertBefore = function (node, ref) {if (hold(node)) { held.push([this, node, ref]); return node; }return insert.call(this, node, ref);};w.addEventListener('niuexa:consent', function (event) {if (!event.detail || event.detail.marketing !== true) return;granted = true;held.splice(0).forEach(function (item) {if (item[2] && item[2].parentNode === item[0]) insert.call(item[0], item[1], item[2]);else append.call(item[0], item[1]);});});})(window);</script>
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
 
-    <title>Inventario AI per PMI: dal Shadow AI al Controllo | Niuexa</title>
-    <meta name="description" content="Guida pratica per creare un inventario degli usi AI in azienda: scoprire il shadow AI, assegnare owner, classificare rischi e governare i workflow.">
+    <title>Inventario AI per PMI e preparazione all’AI Act | Niuexa</title>
+    <meta name="description" content="Prepara la verifica sull’AI Act nella tua PMI. Censisci gli usi dell’AI, annota chi controlla le decisioni e porta un esempio concreto al team compliance.">
     <meta name="keywords" content="inventario AI PMI, shadow AI, registro sistemi AI, governance AI, catalogo use case AI, AI Act PMI">
     <meta name="author" content="Gregor Maric">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://niuexa.ai/articolo-inventario-ai-pmi.html">
-    <meta property="og:title" content="Inventario AI per PMI: dal shadow AI a un catalogo governato">
-    <meta property="og:description" content="Un metodo leggero per censire strumenti e workflow AI, assegnare responsabilità e decidere che cosa approvare, correggere o fermare.">
+    <meta property="og:title" content="Inventario AI per PMI e preparazione all’AI Act | Niuexa">
+    <meta property="og:description" content="Prepara la verifica sull’AI Act nella tua PMI. Censisci gli usi dell’AI, annota chi controlla le decisioni e porta un esempio concreto al team compliance.">
     <meta property="og:image" content="https://niuexa.ai/img/articles/inventario-ai-pmi/inventario-ai-pmi-og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Framework Niuexa per trasformare usi AI dispersi in un inventario governato">
     <meta property="og:locale" content="it_IT">
     <meta property="article:published_time" content="2026-09-01">
-    <meta property="article:modified_time" content="2026-10-05">
+    <meta property="article:modified_time" content="2026-12-24">
     <meta property="article:author" content="Gregor Maric">
     <meta property="article:section" content="AI Governance e Adozione">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inventario AI per PMI: dal shadow AI al controllo">
-    <meta name="twitter:description" content="Come censire gli usi AI reali e costruire un catalogo operativo con owner, dati, rischio e decisione.">
+    <meta name="twitter:title" content="Inventario AI per PMI e preparazione all’AI Act | Niuexa">
+    <meta name="twitter:description" content="Prepara la verifica sull’AI Act nella tua PMI. Censisci gli usi dell’AI, annota chi controlla le decisioni e porta un esempio concreto al team compliance.">
     <meta name="twitter:image" content="https://niuexa.ai/img/articles/inventario-ai-pmi/inventario-ai-pmi-og.png">
     <meta name="twitter:image:alt" content="Framework Niuexa per trasformare usi AI dispersi in un inventario governato">
 
@@ -45,19 +45,19 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
     <link rel="stylesheet" href="article-visuals.css?v=20260812">
 
     <script type="application/ld+json">
     {
       "@context":"https://schema.org",
       "@type":"Article",
-      "headline":"Inventario AI per PMI: dal shadow AI a un catalogo governato",
-      "description":"Guida pratica per creare un inventario degli usi AI in azienda: scoprire il shadow AI, assegnare owner, classificare rischi e governare i workflow.",
+      "headline":"Come preparare un inventario AI per la verifica di compliance in azienda",
+      "description":"Prepara la verifica sull’AI Act nella tua PMI. Censisci gli usi dell’AI, annota chi controlla le decisioni e porta un esempio concreto al team compliance.",
       "author":{"@type":"Person","name":"Gregor Maric","url":"https://niuexa.ai/chi-siamo.html#gregor-maric","jobTitle":"CEO & Co-Fondatore di Niuexa","sameAs":["https://www.linkedin.com/in/maricgregor/"]},
       "publisher":{"@type":"Organization","name":"Niuexa","url":"https://niuexa.ai","logo":{"@type":"ImageObject","url":"https://niuexa.ai/img/niuexalogo.png"}},
       "datePublished":"2026-09-01",
-      "dateModified":"2026-10-05",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage":{"@type":"WebPage","@id":"https://niuexa.ai/articolo-inventario-ai-pmi.html"},
       "image":["https://niuexa.ai/img/articles/inventario-ai-pmi/inventario-ai-pmi-og.png"],
       "articleSection":"AI Governance e Adozione",
@@ -128,28 +128,36 @@
     <main id="main-content">
         <section class="tutorial-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="research.html">Ricerca</a> / <span>Inventario AI per PMI</span></nav><div class="tutorial-intro">
             <div class="tutorial-badge">AI Governance e Adozione</div>
-            <h1>Inventario AI per PMI: dal shadow AI a un catalogo governato</h1>
-            <p class="tutorial-description">Non si può governare un uso dell’AI che non si sa di avere. Un inventario leggero rende visibili strumenti, workflow, dati e responsabilità senza trasformare l’adozione in burocrazia.</p>
-            <div class="tutorial-stats"><span class="stat">10 minuti di lettura</span><span class="stat">Per direzione, IT, HR e process owner</span><span class="stat">Metodo in 5 passaggi</span><span class="stat">Aggiornato il <time datetime="2026-10-05">5 ottobre 2026</time></span></div>
+            <h1>Come preparare un inventario AI per la verifica di compliance in azienda</h1>
+            <p class="tutorial-description">Quali funzioni AI sono già attive nei reparti? Con una scheda per ogni uso puoi raccogliere le prove, trovare gli strumenti usati senza approvazione e preparare un confronto con chi segue la compliance e l’AI Act.</p>
+            <p class="article-meta">A cura di <a href="/chi-siamo.html#gregor-maric">Gregor Maric</a></p>
+            <div class="tutorial-stats"><span class="stat">10 minuti di lettura</span><span class="stat">Per direzione, IT, HR e process owner</span><span class="stat">Metodo in 5 passaggi</span><span class="stat">Aggiornato il <time datetime="2026-12-24">24 dicembre 2026</time></span></div>
         </div></div></section>
 
         <article class="tutorial-content"><div class="container"><div class="content-wrapper">
-            <figure class="article-visual article-visual-hero"><img src="img/articles/inventario-ai-pmi/inventario-ai-pmi-og.png" alt="Framework Niuexa per trasformare usi AI dispersi in un inventario governato" width="1200" height="630" loading="eager" decoding="async"><figcaption>Il registro non è un elenco di software: collega ogni uso AI a un processo, un owner, dati, controlli e una decisione.</figcaption></figure>
 
-            <nav class="article-toc" aria-labelledby="article-toc-heading"><h2 id="article-toc-heading">Indice</h2><ul>
-                <li><a href="#risposta-rapida">Risposta rapida</a></li>
-                <li><a href="#perche-inventario">Perché serve un inventario</a></li>
-                <li><a href="#scheda-minima">La scheda minima</a></li>
-                <li><a href="#metodo-cinque-passaggi">Metodo in cinque passaggi</a></li>
-                <li><a href="#decisioni">Quattro decisioni possibili</a></li>
-                <li><a href="#checklist">Checklist operativa</a></li>
-                <li><a href="#faq">FAQ</a></li>
-            </ul></nav>
+            <nav class="article-toc" aria-labelledby="article-toc-heading">
+                <details>
+                    <summary id="article-toc-heading">In questa guida</summary>
+                    <ul>
+                        <li><a href="#risposta-rapida">Risposta rapida</a></li>
+                        <li><a href="#perche-inventario">Perché serve un inventario</a></li>
+                        <li><a href="#scheda-minima">La scheda minima</a></li>
+                        <li><a href="#preparazione-ai-act">Prepararsi alla verifica sull’AI Act</a></li>
+                        <li><a href="#metodo-cinque-passaggi">Metodo in cinque passaggi</a></li>
+                        <li><a href="#decisioni">Quattro decisioni possibili</a></li>
+                        <li><a href="#checklist">Checklist operativa</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </details>
+            </nav>
 
             <section class="content-section quick-answer">
                 <h2 id="risposta-rapida">Risposta rapida: che cos’è un inventario AI aziendale?</h2>
                 <p>Un <strong>inventario AI</strong> è un registro operativo degli strumenti, sistemi e workflow AI effettivamente usati in azienda. Per ogni uso collega scopo, processo, owner, utenti, dati, output, livello di autonomia, controlli e stato decisionale. Serve a distinguere una sperimentazione innocua da un’attività che può influire su clienti, dipendenti, denaro o continuità operativa.</p>
             </section>
+
+            <figure class="article-visual article-visual-hero"><img src="img/articles/inventario-ai-pmi/inventario-ai-pmi-og.png" alt="Framework Niuexa per trasformare usi AI dispersi in un inventario governato" width="1200" height="630" loading="eager" decoding="async"><figcaption>Il registro non è un elenco di software: collega ogni uso AI a un processo, un owner, dati, controlli e una decisione.</figcaption></figure>
 
             <section class="content-section">
                 <h2 id="perche-inventario">Perché la sola lista degli strumenti non basta</h2>
@@ -171,6 +179,20 @@
                 </tbody></table>
                 <p>Aggiungi fornitore, integrazioni, versione o configurazione, data di revisione e criterio di uscita quando sono rilevanti. Evita invece campi che nessuno usa per decidere. Se una riga non permette di capire chi deve intervenire in caso di errore, il registro è ancora troppo descrittivo.</p>
                 <p>L’inventario non sostituisce privacy, sicurezza, procurement o valutazione legale. Funziona come indice comune: permette a queste funzioni di trovare i casi che richiedono un controllo più profondo e di evitare revisioni identiche per usi con impatti molto diversi.</p>
+            </section>
+
+            <section class="content-section">
+                <h2 id="preparazione-ai-act">Cosa preparare per una verifica di compliance sull’AI Act?</h2>
+                <p>Parti da una decisione reale. Un assistente propone la categoria di un reclamo e l’operatore la conferma. Il fornitore offre anche l’invio automatico della risposta. Registra le due modalità separatamente, indicando quale è attiva e chi può abilitare l’altra.</p>
+                <h3>Una prova da fare con il responsabile dell’assistenza</h3>
+                <p>Usa un reclamo fittizio che contenga sia una richiesta di rimborso sia una segnalazione di prodotto difettoso. Se il sistema propone solo il rimborso, verifica che l’operatore possa correggere la categoria e inoltrare la segnalazione al reparto qualità prima di rispondere.</p>
+                <ul>
+                    <li><strong>Il reparto operativo</strong> annota l’esito atteso e quello osservato, chi ha corretto l’errore e quale procedura seguire se la correzione è impossibile.</li>
+                    <li><strong>L’IT</strong> allega la versione dello strumento, le impostazioni effettive, i permessi di invio e un esempio privo di dati personali.</li>
+                    <li><strong>Chi segue la formazione</strong> raccoglie l’<a href="/training.html#esercizio-corso-aziendale">esercizio svolto dal team</a> e indica quali ruoli hanno ancora bisogno di affiancamento.</li>
+                </ul>
+                <p>Porta il materiale a chi segue gli aspetti legali e la privacy. Chiedi quali responsabilità, verifiche e documenti si applicano a ciascuna modalità prima di abilitare l’invio. La scheda serve a preparare il confronto e da sola non dimostra la conformità all’AI Act.</p>
+                <p>Compila la <a href="#scheda-minima">scheda di inventario</a> e usa il <a href="/articolo-rischi-ai-azienda.html#risk-canvas">Risk Canvas per valutare gli errori possibili</a>. Per impostare la prima prova, <a href="/contatti.html?intent=ai-readiness#form-column">richiedi 30 minuti gratuiti sul tuo processo AI</a>. Descrivi il reparto e la decisione senza inviare dati dei clienti.</p>
             </section>
 
             <section class="content-section">
@@ -239,7 +261,7 @@
             </div></section>
         </div></div></article>
 
-        <section class="cta-section"><div class="container"><h2 id="cta">Sai già dove l’AI entra nei processi della tua azienda?</h2><p>Raccontaci la tua esigenza: nella prima chiamata di 30 minuti, gratuita, guardiamo quali strumenti AI toccano già i tuoi processi, con quali dati e chi ne risponde. Prima misuriamo, poi automatizziamo.</p><a href="/#contact" class="btn btn-primary">Raccontaci la tua esigenza</a><a href="consulting.html" class="btn btn-secondary" style="margin-left:15px;">Come lavoriamo</a></div></section>
+        <section class="cta-section"><div class="container"><h2 id="cta">Sai già dove l’AI entra nei processi della tua azienda?</h2><p>Raccontaci la tua esigenza: nella prima chiamata di 30 minuti, gratuita, guardiamo quali strumenti AI toccano già i tuoi processi, con quali dati e chi ne risponde. Prima misuriamo, poi automatizziamo.</p><a href="/contatti.html?intent=ai-readiness#form-column" class="btn btn-primary">Raccontaci la tua esigenza</a><a href="consulting.html" class="btn btn-secondary" style="margin-left:15px;">Come lavoriamo</a></div></section>
     </main>
     <div id="footer-placeholder"></div>
     <script src="includes/includes.js?v=2026102902"></script>

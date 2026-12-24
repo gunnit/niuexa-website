@@ -14,15 +14,18 @@
 - "Prima misuriamo, poi automatizziamo": map and measure one process as it is (volumes, times, errors, exceptions), automate it on the existing systems, measure again, then decide with the client whether to extend, correct or stop
 - "L'agente propone, la persona decide": exceptions and sensitive decisions go to a person, never straight into the ERP or CRM
 - Niuexa says so when AI is not needed
-- No published prices: a project's cost is set in a written quote after the analysis. The first 30-minute call is free
+- Niuexa quotes custom projects in writing after the initial analysis. The first 30-minute call is free. [ChatAziendale plans](https://niuexa.ai/chat-aziendale.html) have published prices.
 - No guarantees of savings, ROI or rankings; results are measured against a baseline agreed in writing
 - Free worksheets usable without hiring Niuexa: [AI Metric Contract](https://niuexa.ai/ai-metric-contract.html), [AI Outcome Budget](https://niuexa.ai/ai-outcome-budget.html), [12 domande prima di firmare con un fornitore AI](https://niuexa.ai/articolo-due-diligence-fornitori-ai-pmi.html)
 
 ## Sedi e contatti
-- [Ufficio di Milano](https://niuexa.ai/ufficio-milano.html): Via Rutilia 10, 20141 Milano; formazione e incontri NIUEXA.
+- [Consulenza in intelligenza artificiale per aziende a Milano](https://niuexa.ai/ufficio-milano.html) e formazione su appuntamento in Via Rutilia 10, 20141 Milano.
 - [Sede legale di Torino](https://niuexa.ai/sede-torino.html): Via Vittorio Andreis 18, 10152 Torino.
 - Telefono +39 351 643 6038; email ai@niuexa.ai. Orari lunedì–venerdì 09:00–18:00. Concordare prima giorno, orario e modalità degli incontri.
-- [Prima chiamata gratuita di 30 minuti](https://niuexa.ai/contatti.html#form-column): risposta entro 24 ore lavorative per concordare l'appuntamento.
+- [Come contattare Niuexa](https://niuexa.ai/contatti.html) per fissare la prima chiamata gratuita di 30 minuti. Risposta entro 24 ore lavorative.
+
+## Webinar AI
+- [Webinar AI per aziende](https://niuexa.ai/webinar-ai-aziende.html) da gennaio 2027, con date da confermare. [Agenti per le vendite](https://niuexa.ai/webinar-ai-agenti.html), [ordini da email e PDF](https://niuexa.ai/webinar-ai-automazione.html) e [visibilità su ChatGPT](https://niuexa.ai/webinar-ai-chatgpt.html).
 
 ## Eventi AI per aziende
 - [Decifrare il futuro: incontri NIUEXA, autunno 2026](https://niuexa.ai/eventi-ai-aziende/): ciclo concluso, richieste di partecipazione chiuse. Tutte le date alle 17:30 (Europe/Rome), Ufficio Libera, Via Rutilia 10/8, 20141 Milano.
@@ -39,8 +42,9 @@
 - Project length depends on scope, data quality, integrations and testing; it is set after the analysis, together with the work plan
 
 ### AI Products & Agents
-- [Prodotti AI per le aziende](https://niuexa.ai/products.html): nove soluzioni Niuexa, con un video e una descrizione in italiano per ciascun caso d’uso. I video sono esempi illustrativi.
-- [AI Products (English)](https://niuexa.ai/en/products.html): Products page in English
+- [Prodotti Niuexa per aziende](https://niuexa.ai/products.html) con dieci demo in italiano. Il catalogo distingue i prodotti disponibili, il progetto pilota Retail Intelligence e lo strumento interno Niuexa Compliance.
+- [Niuexa Compliance](https://niuexa.ai/products.html#compliance) helps Niuexa consultants inventory AI systems, assess risks, review documents and record which version they sent. [Two Italian demos](https://niuexa.ai/video-compliance.html) use fictional data. [Sign-in](https://compliance.niuexa.ai/login) is restricted to the Niuexa team.
+- [Niuexa AI products (English)](https://niuexa.ai/en/products.html) include AEO Analyzer, ChatAziendale, Keel, Liberabot and agents for marketing, sales and phone support. Custom development is also available.
 - [AEO Analyzer](https://aeo.niuexa.ai/?lang=it): checks site readiness for AI search and tracks brand mentions in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. [Video example](https://niuexa.ai/video-aeo-analyzer.html) with simulated data.
 - [Agente Vendite AI](https://niuexa.ai/landing-sales-agent.html): lead prioritization in the CRM and suggested replies for a salesperson to review.
 - [Agente Marketing AI](https://niuexa.ai/landing-marketing-agent.html): drafting content for several channels with human approval before publication.
@@ -55,14 +59,15 @@
 - [AI Training](https://niuexa.ai/training.html): Practical AI training for teams and managers, in person or online
 - [AI Training (English)](https://niuexa.ai/en/training.html): Training page in English
 - Hands-on workshops with examples from the participants' own work
-- [Videocorsi AI in italiano](https://niuexa.ai/corsi-ai-in-pratica.html) di Gregor Maric. Ogni lezione include capitoli, slide in PDF e un esercizio.
+- [Videocorsi AI in italiano](https://niuexa.ai/corsi-ai-in-pratica.html) di Gregor Maric. I cinque video includono esercizi e trascrizioni integrali o parziali.
+- [Agenti AI per le vendite](https://niuexa.ai/corso-agenti-ai-vendite.html) è una lezione scritta con un caso da risolvere.
 - [Microsoft Copilot in pratica](https://niuexa.ai/corso-copilot-in-pratica.html) spiega come preparare un report settimanale e verificare i numeri con i dati di partenza.
 - [Google Gemini in pratica](https://niuexa.ai/corso-gemini-in-pratica.html) mostra come preparare un preventivo con un Gem e verificare le fonti in un notebook.
 - [ChatGPT in pratica](https://niuexa.ai/corso-chatgpt-in-pratica.html) mostra come scrivere il brief di un webinar e confrontare le risposte di ChatGPT.
 - [Claude in pratica](https://niuexa.ai/corso-claude-in-pratica.html) mostra come comunicare un ritardo a un cliente, confrontare le bozze e salvare le istruzioni in un progetto.
 
 ### AI visibility (AEO/GEO)
-- [AEO/GEO consulting and free homepage audit](https://niuexa.ai/consulenza-aeo-geo.html): Free audit of the homepage's technical and editorial readiness for AI assistants, with fixes in order of impact. Whether ChatGPT, Claude or Perplexity actually cite the company is a separate check of their answers, with documented questions, platforms and dates; it is not part of the free audit
+- [Consulenza AEO e GEO per PMI (free homepage audit)](https://niuexa.ai/consulenza-aeo-geo.html): Free audit of the homepage's technical and editorial readiness for AI assistants, with fixes in order of impact. Whether ChatGPT, Claude or Perplexity actually cite the company is a separate check of their answers, with documented questions, platforms and dates; it is not part of the free audit
 - [AEO/GEO consulting (English)](https://niuexa.ai/en/ai-readiness-tool.html): English version of the audit page
 - [AEO Analyzer Platform](https://aeo.niuexa.ai): Niuexa's tool for the AEO/GEO site audit (six analysis dimensions, corrections by priority); further page coverage and implementation are defined in the written service quote
 - [AI Readiness Assessment](https://niuexa.ai/ai-readiness-assessment.html): Assessment of processes, data, skills and governance that ranks the AI use cases worth starting from
@@ -73,6 +78,7 @@
 - [Rassegna stampa](https://niuexa.ai/rassegna-stampa.html) collects Italian coverage, interviews and signed contributions about Niuexa, AEO Analyzer and the study of 100 homepages.
 - [About Us (English)](https://niuexa.ai/en/about-us.html): English version
 - [Gregor Maric](https://niuexa.ai/gregor-maric.html) / [English](https://niuexa.ai/en/gregor-maric.html): CEO and co-founder, in business process automation since 2012; author of The AI Operator Series
+- [Gregor Maric on Storytime – Evoluzione Radio](https://niuexa.ai/video-gregor-maric-storytime.html) includes the Italian interview, chapters and transcript on AI workshops for SMEs and automating social media reports.
 - [Contact](https://niuexa.ai/contatti.html): Book the free 30-minute first call ("Raccontaci la tua esigenza") or write to Niuexa
 - [Contact (English)](https://niuexa.ai/en/contact.html): English contact page
 - [Events (English)](https://niuexa.ai/en/events.html): The Milan meeting series described in English (talks are in Italian) and the archive of past events
@@ -81,6 +87,8 @@
 - [Research hub](https://niuexa.ai/research.html): All Italian guides, frameworks and the tutorial, free and without registration
 
 ## Articles: AI Consulting & Business Strategy (Italian)
+- [Come preparare un preventivo con l’AI se il cliente non ha dato tutti i dati](https://niuexa.ai/articolo-preventivo-ai-dati-mancanti.html)
+- [Quanto tempo fa risparmiare l’AI in ufficio? Fai la prova su 40 ordini](https://niuexa.ai/articolo-tempo-risparmiato-ai.html)
 - [Consulenza AI in Italia: Come Scegliere il Partner Giusto](https://niuexa.ai/articolo-consulenza-ai-italia.html): Guide to choosing an AI consulting partner in Italy, comparing Big 4 firms, system integrators and boutique specialists
 - [AI per le PMI italiane: da dove partire e come misurare i risultati](https://niuexa.ai/articolo-ai-pmi-italia.html): Practical guide for Italian SMBs: five applications to start from, what to measure, what drives cost, incentives to check
 - [Il Management Chiede 'Mettiamo GenAI?': Framework Niuexa](https://niuexa.ai/articolo-management-genai-framework.html): Framework for responding to management requests for GenAI: value estimate, governance, triage

@@ -1,7 +1,7 @@
 /* Italian catalog and individual video pages. The EN page still uses products.css. */
 .catalog-page {
-  --ink: #0c1930;
-  --accent: #006c61;
+  --ink: #0f2638;
+  --accent: #0b6b69;
   --rule: #bac6cf;
   --gutter: clamp(20px, 5.3vw, 82px);
   --space: clamp(30px, 3.6vw, 56px);
@@ -10,51 +10,22 @@
   background: white;
 }
 .catalog-page main { padding-top: 70px; font-size: clamp(18px, 1.47vw, 21px); line-height: 1.46; }
-.catalog-page main :is(h1, h2) { line-height: 1.07; letter-spacing: -.035em; text-wrap: balance; }
+.catalog-page main :is(h1, h2) { font-weight: 500; line-height: 1.07; letter-spacing: -.035em; text-wrap: balance; }
 .catalog-page main h2 { font-size: clamp(36px, 3.76vw, 55px); }
-.catalog-page .nav-container, .catalog-wrap {
-  max-width: 1330px;
+.catalog-wrap {
+  max-width: 1192px;
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: 0;
 }
-.catalog-page .navbar { background: white; border-bottom-color: var(--rule); }
-.catalog-page .nav-link { color: var(--ink); font-weight: 600; }
-.catalog-page .nav-logo .logo-title {
-  color: var(--ink);
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  font-weight: 700;
-}
-.catalog-page .logo-tagline { display: none; }
-.catalog-page .nav-menu { align-items: center; }
-.catalog-page .nav-link.platform-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 17px;
-  color: #fff;
-  background: var(--ink);
-  border-radius: 12px;
-}
-.catalog-page .nav-link.platform-link:hover { background: #1b3853; }
-.catalog-page .platform-link::after { display: none; }
-@media (min-width: 769px) and (max-width: 945px) {
-  .catalog-page .nav-menu { gap: 12px; font-size: 15px; }
-  .catalog-page .nav-link.platform-link { padding-inline: 10px; }
-  .catalog-page .nav-logo .logo-title { font-size: 22px; }
-  .catalog-page .logo-container { gap: 5px; }
-}
-@media (max-width: 768px) {
-  .catalog-page .nav-menu { gap: 0; align-items: stretch; max-height: calc(100dvh - 70px); overflow: auto; }
-  .catalog-page .nav-menu .nav-item { padding-block: 4px; }
-}
 .catalog-page main :focus-visible { outline: 3px solid #08786d; outline-offset: 4px; }
 .catalog-intro { padding: clamp(36px, 3.25vw, 50px) 0 26px; }
-.catalog-intro h1 { font-size: clamp(48px, 5.45vw, 80px); }
+.catalog-intro h1 { font-size: clamp(38px, 5vw, 64px); }
 .catalog-intro h1 span, .solution-category { color: var(--accent); }
 .catalog-intro p { margin-top: 12px; font-size: clamp(19px, 1.7vw, 25px); text-wrap: pretty; }
 .catalog-index {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-evenly;
   border-block: 1px solid var(--rule);
@@ -63,7 +34,7 @@
   z-index: 3;
   background: #fff;
   font-weight: 600;
-  font-size: clamp(16px, 1.42vw, 21px);
+  font-size: clamp(16px, 1.36vw, 19px);
 }
 .catalog-index a {
   display: flex;
@@ -79,14 +50,16 @@
   text-underline-offset: .48em;
   text-decoration-thickness: 3px;
 }
-.catalog-index a + a::before {
-  content: "";
-  position: absolute;
-  transform: translateX(calc(-1 * clamp(10px, 1.55vw, 22px)));
-  width: 3px;
-  height: 3px;
-  background: var(--ink);
-  border-radius: 50%;
+@media (min-width: 1141px) {
+  .catalog-index a + a { flex-grow: 1; }
+  .catalog-index a + a::before {
+    content: "";
+    margin-inline: auto;
+    width: 3px;
+    height: 3px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
 }
 .solution {
   display: grid;
@@ -177,11 +150,16 @@
 .watch-story { max-width: 70ch; margin-top: 36px; }
 .watch .watch-story h2 { font-size: clamp(26px, 2.4vw, 34px); }
 .watch-story p { margin-top: 14px; }
+.watch-intro { margin-top: -10px; }
+.watch .companion-link { margin: 6px 0 14px; color: var(--accent); }
+.watch .companion-link svg { height: 16px; transform: rotate(90deg); flex: none; }
+.watch .companion { max-width: none; border-top: 1px solid var(--rule); padding-top: 32px; }
+.companion .product-film { margin-block: 22px; }
+.companion p { max-width: 70ch; }
 
 @media (max-width: 1140px) {
   .catalog-page { --gutter: 3.5vw; }
-  .catalog-page .nav-container { width: min(100% - 36px, 1280px); }
-  .catalog-index a + a::before { display: none; }
+  .catalog-index { column-gap: 8px; }
   .solution { grid-template-columns: 1fr 1fr; }
   .solution-description { padding-bottom: 0; }
   .catalog-actions { gap: 8px 18px; margin-top: 16px; }
@@ -216,5 +194,9 @@
 }
 @media (max-width: 365px) {
   .catalog-actions:has(.guide-action) .catalog-action { width: 100%; justify-content: center; }
-  .product-film:has(video[poster$="/retail-intelligence.webp"]) .film-start:not([hidden]) { padding-bottom: 5px; }
+  .product-film:has(video[poster$="/retail-intelligence.webp"], video[poster$="/compliance.webp"]) .film-start:not([hidden]) { padding-bottom: 5px; }
 }
+
+.catalog-page .catalog-action { border-radius: 999px; padding: 12px 22px; background-color: #14324a; }
+.catalog-page .catalog-action:hover { background-color: #21496a; }
+.catalog-page .catalog-intro p { max-width: 65ch; color: #405b6c; font-size: clamp(17px, 1.55vw, 20px); }

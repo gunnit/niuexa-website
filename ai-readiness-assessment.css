@@ -27,6 +27,30 @@
   background: var(--white);
 }
 
+/* The printable checklist uses continuous numbering across its four topics. */
+.ara-checklist-questions ol {
+  margin: 0 0 1rem;
+  padding-left: 1.6rem;
+  list-style: decimal;
+}
+
+.ara-checklist-questions li {
+  padding-left: 0.25rem;
+}
+
+.ara-checklist-questions li::before {
+  content: none;
+}
+
+.ara-checklist-questions li::marker {
+  color: var(--blue-text);
+  font-weight: 700;
+}
+
+.ara-checklist-questions .ara-faq-item:last-child {
+  border-bottom: 0;
+}
+
 /* ---------- Five dimensions ---------- */
 .ara-dims {
   display: grid;

@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
     <link rel="stylesheet" href="styles.css?v=20261029">
-    <link rel="stylesheet" href="tutorial.css?v=20260812">
+    <link rel="stylesheet" href="tutorial.css?v=2026122101">
     <link rel="stylesheet" href="article-visuals.css?v=20260812">
 
     <script type="application/ld+json">
@@ -131,26 +131,33 @@
             <div class="tutorial-badge">AI Operations e Qualità</div>
             <h1>Workflow AI affidabili: come definire un contratto di qualità per input e output</h1>
             <p class="tutorial-description">“La risposta sembra buona” non è un criterio operativo. Un contratto di qualità rende espliciti i dati ammessi, l’output richiesto, i controlli e la decisione da prendere quando qualcosa non torna.</p>
+            <p class="article-meta">A cura di <a href="/chi-siamo.html">Niuexa</a></p>
             <div class="tutorial-stats"><span class="stat">10 minuti di lettura</span><span class="stat">Per COO, IT e process owner</span><span class="stat">Metodo in 6 passaggi</span><span class="stat">Aggiornato il <time datetime="2026-10-05">5 ottobre 2026</time></span></div>
         </div></div></section>
 
         <article class="tutorial-content"><div class="container"><div class="content-wrapper">
-            <figure class="article-visual article-visual-hero"><img src="img/articles/contratto-qualita-workflow-ai/contratto-qualita-workflow-ai-og.png" alt="Framework Niuexa del contratto di qualità per workflow AI" width="1200" height="630" loading="eager" decoding="async"><figcaption>Il modello propone; il contratto stabilisce che cosa può entrare, che cosa deve uscire e quale evidenza autorizza il passaggio successivo.</figcaption></figure>
 
-            <nav class="article-toc" aria-labelledby="article-toc-heading"><h2 id="article-toc-heading">Indice</h2><ul>
-                <li><a href="#risposta-rapida">Risposta rapida</a></li>
-                <li><a href="#perche-serve">Perché serve</a></li>
-                <li><a href="#sei-parti">Le sei parti del contratto</a></li>
-                <li><a href="#esempio">Esempio operativo</a></li>
-                <li><a href="#metriche">Metriche e test</a></li>
-                <li><a href="#checklist">Checklist per il pilota</a></li>
-                <li><a href="#faq">FAQ</a></li>
-            </ul></nav>
+            <nav class="article-toc" aria-labelledby="article-toc-heading">
+                <details>
+                    <summary id="article-toc-heading">In questa guida</summary>
+                    <ul>
+                        <li><a href="#risposta-rapida">Risposta rapida</a></li>
+                        <li><a href="#perche-serve">Perché serve</a></li>
+                        <li><a href="#sei-parti">Le sei parti del contratto</a></li>
+                        <li><a href="#esempio">Esempio operativo</a></li>
+                        <li><a href="#metriche">Metriche e test</a></li>
+                        <li><a href="#checklist">Checklist per il pilota</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </details>
+            </nav>
 
             <section class="content-section quick-answer">
                 <h2 id="risposta-rapida">Risposta rapida: che cos’è un contratto di qualità per un workflow AI?</h2>
                 <p>È una specifica operativa condivisa tra processo, dati e tecnologia. Definisce quali input sono ammessi, quale output deve produrre il sistema, quali regole possono essere controllate automaticamente, quando serve una persona e quale prova consente di dichiarare il lavoro completato. Non è un contratto legale e non coincide con il prompt: è il criterio con cui l’azienda decide se un risultato AI può entrare nel processo reale.</p>
             </section>
+
+            <figure class="article-visual article-visual-hero"><img src="img/articles/contratto-qualita-workflow-ai/contratto-qualita-workflow-ai-og.png" alt="Framework Niuexa del contratto di qualità per workflow AI" width="1200" height="630" loading="eager" decoding="async"><figcaption>Il modello propone; il contratto stabilisce che cosa può entrare, che cosa deve uscire e quale evidenza autorizza il passaggio successivo.</figcaption></figure>
 
             <section class="content-section">
                 <h2 id="perche-serve">Perché la qualità non può restare una sensazione</h2>

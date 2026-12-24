@@ -102,9 +102,17 @@ test('confirmed event reporting stays separate from commercial enquiries without
   assert.equal(payload.site_scope,'niuexa');
   assert.equal(payload.enquiry_type,'event_registration');
   assert.equal(payload.page_location,'https://niuexa.ai/eventi-ai-aziende/');
+  assert.equal(payload.site_label,'eventi_ai_aziende_2026');
+  assert.equal('campaign' in payload,false);
   assert.ok(!JSON.stringify(payload).includes('private@example.com'));
   for(const key of ['email','firstName','lastName','company','mobile','ga_client_id','ga_session_id','consent_at']) assert.ok(!(key in payload));
  }
  assert.equal(google[0][1],'event_registration');
  assert.equal(google[0][2].send_to,'G-8JW0S3PJKM');
+ context.params.set('utm_campaign','events_october');
+ vm.runInContext('trackRequest({date:"2026-11-09"},function(){});',context);
+ for(const payload of [layer[1],google[1][2]]) {
+  assert.equal(payload.site_label,'eventi_ai_aziende_2026');
+  assert.equal(payload.campaign,'events_october');
+ }
 });
