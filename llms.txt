@@ -43,7 +43,7 @@
 
 ### AI Products & Agents
 - [Prodotti Niuexa per aziende](https://niuexa.ai/products.html) con dieci demo in italiano. Il catalogo distingue i prodotti disponibili, il progetto pilota Retail Intelligence e lo strumento interno Niuexa Compliance.
-- [Niuexa Compliance](https://niuexa.ai/products.html#compliance) helps Niuexa consultants inventory AI systems, assess risks, review documents and record which version they sent. [Two Italian demos](https://niuexa.ai/video-compliance.html) use fictional data. [Sign-in](https://compliance.niuexa.ai/login) is restricted to the Niuexa team.
+- [Niuexa Compliance](https://niuexa.ai/products.html#compliance) helps Niuexa consultants inventory AI systems, assess risks, review documents and record which version they sent. [Two Italian demos](https://niuexa.ai/video-compliance.html) use fictional data. [The Italian AI Act service page](https://compliance.niuexa.ai/) covers the key dates, a quick check and the documents. [Sign-in](https://compliance.niuexa.ai/login) is restricted to the Niuexa team.
 - [Niuexa AI products (English)](https://niuexa.ai/en/products.html) include AEO Analyzer, ChatAziendale, Keel, Liberabot and agents for marketing, sales and phone support. Custom development is also available.
 - [AEO Analyzer](https://aeo.niuexa.ai/?lang=it): checks site readiness for AI search and tracks brand mentions in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. [Video example](https://niuexa.ai/video-aeo-analyzer.html) with simulated data.
 - [Agente Vendite AI](https://niuexa.ai/landing-sales-agent.html): lead prioritization in the CRM and suggested replies for a salesperson to review.
