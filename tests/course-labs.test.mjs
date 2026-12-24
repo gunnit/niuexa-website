@@ -78,19 +78,30 @@ test('copy buttons use their own prompt and feedback, including the existing vid
   assert.deepEqual(copied, ['caso', 'video']);
 });
 
-test('full course captions and short extracts are distinguished and present in static HTML', () => {
+test('all five video courses have readable transcripts with matching chapter links and source attribution', () => {
   const sources = [
     ['chatgpt-in-pratica', 13, 'Diventa più importante che mai', 'miei processi.'],
     ['ai-marketing-agent', 6, 'Non andremo a vedere', 'alle prime automazioni.'],
-    ['copilot-in-pratica', 1, 'Io tutti i lunedì', 'quegli stessi passaggi.'],
-    ['claude-in-pratica', 1, 'Scrivi un’email', 'raggiungere questo obiettivo.'],
-    ['gemini-in-pratica', 1, 'Se voi prendete', 'arrivare a questo obiettivo?»']
+    ['copilot-in-pratica', 12, 'Copilot non è solo', 'a scrivere tanto.', 'xoIk1w_VtcY'],
+    ['claude-in-pratica', 9, 'Giusto prima di cominciare', 'pubblicherà il tuo articolo.', 'lUNumvHEwOw'],
+    ['gemini-in-pratica', 12, 'Se voi prendete', 'grazie mille di aver partecipato.', '8iURM74cl-0']
   ];
-  for (const [slug, chapters, start, end] of sources) {
+  for (const [slug, chapters, start, end, autoVideo] of sources) {
     const html = page('corso-' + slug + '.html');
     const text = html.split('id="trascrizione">')[1].split('</details>')[0];
-    assert.equal((text.match(/<h3>/g) ?? []).length, chapters);
-    assert.ok(text.includes(chapters > 1 ? 'Trascrizione del videocorso' : 'Trascrizione di un estratto breve'));
+    const links = [...text.matchAll(/href="#(testo-\d+)">(.+?)<\/a>/g)].map(m => [m[1], m[2]]);
+    const headings = [...text.matchAll(/<h3 id="(testo-\d+)" tabindex="-1">(.+?)<\/h3>\s*<p>[^<]+<\/p>/g)].map(m => [m[1], m[2]]);
+    assert.equal(links.length, chapters, slug);
+    assert.deepEqual(links, headings, slug);
+    assert.equal(new Set(links.map(([id]) => id)).size, chapters);
+    assert.equal((text.match(/href="#indice-testo"/g) ?? []).length, chapters);
+    assert.ok(text.includes('id="indice-testo"'));
+    assert.match(text, /Trascrizione del videocorso/);
+    if (autoVideo) {
+      assert.ok(text.includes('sottotitoli automatici italiani'));
+      assert.ok(text.includes('https://www.youtube.com/watch?v=' + autoVideo));
+      assert.ok(text.length > 20000, slug);
+    }
     assert.ok(text.includes(start) && text.includes(end), slug);
     assert.doesNotMatch(text, /[^\s]+@[^\s]+|[A-Z]:\\|\.srt|<script/);
   }
