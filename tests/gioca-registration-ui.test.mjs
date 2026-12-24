@@ -53,7 +53,7 @@ test('an accepted registration shows the code for the hostess, clears personal d
   assert.equal(f.get('email').value, '');
   assert.equal(f.get('mobile').value, '');
   assert.equal(f.get('submit').disabled, true);
-  assert.deepEqual(dataLayer, [{ event: 'gioca_registration', form_name: 'Gioca e vinci A&T Vicenza 2026', campaign: 'aet_vicenza_2026' }]);
+  assert.deepEqual(dataLayer, [{ event: 'gioca_registration', form_name: 'Gioca e vinci A&T Vicenza 2026', site_label: 'aet_vicenza_2026' }]);
   await f.get('form').fire('submit');
   assert.equal(calls, 1);
 });

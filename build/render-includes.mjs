@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 
 const INCLUDE_PATHS = { it: 'includes/includes.js', en: 'en/includes/navigation-en.js' };
+const TRACKING_SCRIPTS = new Set(['conversion-tracking.js', 'enquiry-intent.js', 'gioca-registration-ui.mjs']);
 // Ignore comments and raw-text elements so example markup inside them is untouched.
 const TOKENS = /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<link\b[^>]*>|<\/head\s*>|<div\b[^>]*>\s*<\/div\s*>/gi;
 function attributeMatch(tag, name) {
@@ -177,6 +178,7 @@ const version = source => createHash('sha256').update(source).digest('hex').slic
 
 export function createIncludeRenderer(readInclude) {
   const cache = new Map();
+  const trackingStamps = new Map();
   let styleStamp;
   return async function renderIncludes(html, file) {
     const tokens = [...html.matchAll(TOKENS)];
@@ -186,37 +188,49 @@ export function createIncludeRenderer(readInclude) {
       const kind = ['nav-placeholder', 'navigation-placeholder'].includes(id) ? 'navigation' : id === 'footer-placeholder' ? 'footer' : null;
       return kind ? [{ match, kind }] : [];
     });
-    if (!placeholders.length) return html; // Standalone pages and small test fixtures need no include assets.
+    // Standalone landing pages also load tracking. Ship the same version on all
+    // pages, including redirects, even when the source HTML pins an older date.
+    const base = new URL(file, 'https://niuexa.ai/');
+    const localScripts = tokens.flatMap(match => {
+      if (!/^<script\b/i.test(match[0])) return [];
+      const opening = match[0].slice(0, match[0].indexOf('>') + 1);
+      const src = attribute(opening, 'src');
+      if (!src || !URL.canParse(src, base)) return [];
+      const url = new URL(src, base);
+      return url.origin === base.origin ? [{ match, file: url.pathname.slice(1) }] : [];
+    });
+    const edits = [];
+    const applyEdits = () => edits.sort((a, b) => b.start - a.start).reduce(
+      (result, edit) => result.slice(0, edit.start) + edit.value + result.slice(edit.end), html
+    );
+    for (const script of localScripts) {
+      if (!TRACKING_SCRIPTS.has(script.file)) continue;
+      if (!trackingStamps.has(script.file)) trackingStamps.set(script.file, Promise.resolve(readInclude(script.file)).then(version));
+      edits.push(stampAsset(script.match, 'src', await trackingStamps.get(script.file)));
+    }
+    if (!placeholders.length) return applyEdits();
     for (const kind of ['navigation', 'footer']) {
       if (placeholders.filter(p => p.kind === kind).length > 1) throw new Error(`${file}: duplicate ${kind} placeholders`);
     }
     const lang = attribute(html.match(/<html\b[^>]*>/i)?.[0] ?? '', 'lang')?.toLowerCase().split('-')[0];
     if (!Object.hasOwn(INCLUDE_PATHS, lang)) throw new Error(`${file}: unsupported include language`);
-    const base = new URL(file, 'https://niuexa.ai/');
     const headEnd = tokens.find(match => /^<\/head\b/i.test(match[0]))?.index ?? 0;
     const links = tokens.filter(match => match.index < headEnd && /^<link\b/i.test(match[0]));
-    const scripts = tokens.flatMap(match => {
-      if (!/^<script\b/i.test(match[0])) return [];
-      const opening = match[0].slice(0, match[0].indexOf('>') + 1);
-      const src = attribute(opening, 'src');
-      if (!src) return [];
-      const url = new URL(src, base);
-      return url.origin === base.origin && Object.values(INCLUDE_PATHS).includes(url.pathname.slice(1)) ? [{ match, src, file: url.pathname.slice(1) }] : [];
-    });
+    const scripts = localScripts.filter(script => Object.values(INCLUDE_PATHS).includes(script.file));
     if (scripts.length !== 1 || scripts[0].file !== INCLUDE_PATHS[lang]) throw new Error(`${file}: include script does not match ${lang} page language`);
     const script = scripts[0];
     if (!cache.has(script.file)) cache.set(script.file, Promise.resolve(readInclude(script.file)).then(source => ({
       templates: extractIncludeTemplates(source, script.file), stamp: version(source),
     })));
     const { templates, stamp } = await cache.get(script.file);
-    const edits = placeholders.map(({ match, kind }) => {
+    for (const { match, kind } of placeholders) {
       const opening = match[0].slice(0, match[0].indexOf('>'));
       const closing = match[0].match(/<\/div\s*>$/i)[0];
       const content = kind === 'navigation'
         ? localizedNavigation(templates.navigation, links.map(link => link[0]), lang, base)
         : templates.footer;
-      return { start: match.index, end: match.index + match[0].length, value: `${opening} data-niuexa-static-include="${kind}">${content}${closing}` };
-    });
+      edits.push({ start: match.index, end: match.index + match[0].length, value: `${opening} data-niuexa-static-include="${kind}">${content}${closing}` });
+    }
     edits.push(stampAsset(script.match, 'src', stamp));
     // The header markup and shared stylesheet must ship together. Using a
     // content stamp also covers articles whose source still pins an old date.
@@ -229,7 +243,6 @@ export function createIncludeRenderer(readInclude) {
       styleStamp ??= Promise.resolve(readInclude('styles.css')).then(version);
       edits.push(stampAsset(link, 'href', await styleStamp));
     }
-    for (const edit of edits.sort((a, b) => b.start - a.start)) html = html.slice(0, edit.start) + edit.value + html.slice(edit.end);
-    return html;
+    return applyEdits();
   };
 }
