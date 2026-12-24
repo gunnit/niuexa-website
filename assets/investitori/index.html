@@ -146,7 +146,10 @@ small,.note{font-size:14px;color:var(--medium-gray)}
 footer{padding:28px 0;font-size:13.5px;color:var(--medium-gray)}
 
 @media (max-width:900px){
-  .kpis{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:16px}
+  .kpi b{font-size:clamp(24px,7vw,34px)}
+  .kpi span{overflow-wrap:break-word;hyphens:auto}
   .grid2,.grid3,.prod,.calc{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr 1fr}
   .flow div{border-left:1px solid var(--border-medium)!important;border-radius:0!important}
