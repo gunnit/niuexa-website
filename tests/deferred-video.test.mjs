@@ -18,14 +18,14 @@ function events(target = {}) {
   return target;
 }
 
-function browser({ reduced = false, saveData = false, hidden = false, observer = true, loading = false, playImpl } = {}) {
+function browser({ reduced = false, saveData = false, hidden = false, observer = true, loading = false, playImpl, minWidth, wide = true } = {}) {
   const mediaSource = { dataset: { src: '/img/decorative.mp4' }, attrs: new Map(), writes: 0,
     getAttribute(name) { return name === 'data-src' ? this.dataset.src : this.attrs.get(name) ?? null; },
     setAttribute(name, value) { this.attrs.set(name, value); if (name === 'src') this.writes++; },
     removeAttribute(name) { this.attrs.delete(name); },
   };
   const video = {
-    dataset: { deferredVideo: '' }, poster: '/img/static-poster.webp', preload: 'none',
+    dataset: minWidth ? { deferredVideo: '', deferredVideoMinWidth: String(minWidth) } : { deferredVideo: '' }, poster: '/img/static-poster.webp', preload: 'none',
     muted: true, loop: true, playsInline: true, autoplay: false,
     loads: 0, plays: 0, pauses: 0, paused: true,
     querySelectorAll() { return [mediaSource]; },
@@ -58,7 +58,7 @@ function browser({ reduced = false, saveData = false, hidden = false, observer =
       }
     }
   }
-  const window = { matchMedia: () => motion, navigator: { connection } };
+  const window = { matchMedia: query => /min-width/.test(query) ? { matches: wide } : motion, navigator: { connection } };
   if (observer) window.IntersectionObserver = IntersectionObserver;
   const context = vm.createContext({ window, document, navigator: window.navigator,
     IntersectionObserver: observer ? IntersectionObserver : undefined, Promise, console });
@@ -91,6 +91,20 @@ test('a video at 934px stays static initially, loads near the viewport once, and
   assert.equal(page.video.loads, 1);
   assert.equal(page.mediaSource.writes, 1);
   assert.equal(page.video.poster, '/img/static-poster.webp');
+});
+
+test('data-deferred-video-min-width keeps the poster below the width and plays above it', async () => {
+  const narrow = browser({ minWidth: 861, wide: false });
+  narrow.position(600);
+  await Promise.resolve();
+  assert.equal(narrow.mediaSource.getAttribute('src'), null);
+  assert.equal(narrow.video.loads, 0);
+  assert.equal(narrow.video.plays, 0);
+  const desktop = browser({ minWidth: 861, wide: true });
+  desktop.position(600);
+  await Promise.resolve();
+  assert.equal(desktop.video.loads, 1);
+  assert.equal(desktop.video.plays, 1);
 });
 
 for (const preference of ['reduced', 'saveData']) {

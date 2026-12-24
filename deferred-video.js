@@ -16,8 +16,12 @@
       return [video, { video: video, near: false, visible: false, loaded: false, requested: false, attempt: 0 }];
     }));
 
-    function allowed() {
-      return !document.hidden && !(motion && motion.matches) && !(connection && connection.saveData);
+    function allowed(state) {
+      if (document.hidden || (motion && motion.matches) || (connection && connection.saveData)) return false;
+      // Opt-in per video: data-deferred-video-min-width="861" keeps the poster below
+      // that width (Chi siamo's CTA clip is barely visible under its gradient wash).
+      var min = state && state.video.dataset ? Number(state.video.dataset.deferredVideoMinWidth) : 0;
+      return !(min && typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: ' + min + 'px)').matches);
     }
 
     function stop(state) {
@@ -28,7 +32,7 @@
     }
 
     function sync(state) {
-      if (!allowed()) { stop(state); return; }
+      if (!allowed(state)) { stop(state); return; }
       if (!state.loaded && (state.near || state.visible)) {
         var sources = Array.from(state.video.querySelectorAll('source[data-src]')).filter(function (source) {
           return Boolean(source.getAttribute('data-src'));
@@ -51,7 +55,7 @@
       try {
         Promise.resolve(state.video.play()).then(function () {
           // A play promise may settle after a tab, viewport or preference change.
-          if (!allowed() || !state.visible) stop(state);
+          if (!allowed(state) || !state.visible) stop(state);
         }, rejected);
       } catch (e) {
         rejected();
