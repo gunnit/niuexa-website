@@ -83,6 +83,7 @@ class ProductVideoTests(unittest.TestCase):
         watch = Players(path[1:])
         entry = catalog.html.split('id="compliance"', 1)[-1].split("</article>", 1)[0]
         for html in (entry, watch.html):
+            self.assertIn('href="https://compliance.niuexa.ai/"', html)
             self.assertIn('href="https://compliance.niuexa.ai/login"', html)
             self.assertIn("Team Niuexa", html)
             self.assertIn('href="/contatti.html#form-column"', html)

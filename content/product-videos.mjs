@@ -1,6 +1,6 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
-export const catalogUpdated = '2026-12-21';
+export const catalogUpdated = '2026-12-24';
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',
@@ -132,7 +132,8 @@ export const products = [
   {
     id: 'compliance', name: 'Niuexa Compliance', short: 'Compliance', category: 'AI Act e gestione dei documenti',
     description: 'I consulenti Niuexa registrano i sistemi di AI della tua azienda, ne valutano i rischi e preparano i documenti per l’AI Act. Per ogni documento tengono traccia della versione approvata, del destinatario e della data di invio.',
-    links: [['Richiedi una demo', '/contatti.html#form-column'], ['Accedi · Team Niuexa', 'https://compliance.niuexa.ai/login']],
+    links: [['Richiedi una demo', '/contatti.html#form-column'], ['Scopri il servizio AI Act', 'https://compliance.niuexa.ai/'], ['Accedi · Team Niuexa', 'https://compliance.niuexa.ai/login']],
+    watchUpdated: '2026-12-24',
     published: '2026-12-18', clip: 'compliance', seconds: 60, captions: true,
     title: 'Niuexa Compliance per l’AI Act',
     summary: 'Quale versione dell’avviso è stata inviata al cliente? Segui la revisione, l’approvazione e la registrazione dell’invio in Niuexa Compliance. Dati di esempio.',
