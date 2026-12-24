@@ -718,6 +718,76 @@ for (const marketing of [false, true]) {
   });
 }
 
+test('a tagged landing replaces the entire prior visit before untagged navigation to a form', async () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/consulting.html?utm_campaign=old&utm_term=old&gclid=old&gbraid=old&wbraid=old' });
+  const path = '/training.html?utm_source=google&utm_medium=cpc&utm_campaign=training';
+  browser({ local, path });
+  const saved = local.get('niuexa_attribution_v1');
+  const f = form('contact-form');
+  const page = browser({ local, forms: [f], path: '/?service=formazione#contact' });
+  assert.equal(local.get('niuexa_attribution_v1'), saved, 'an internal link must not refresh or replace the visit');
+  for (const key of ['gclid', 'gbraid', 'wbraid', 'utm_term']) {
+    assert.equal(JSON.parse(saved)[key], undefined, key);
+    assert.equal(f.querySelector('[name="' + key + '"]').value, '', key);
+  }
+  assert.equal(f.querySelector('[name="landing_page"]').value, 'https://niuexa.ai' + path);
+  await f.fire('submit');
+  await page.ctx.NiuexaTracking.confirmSubmission(f);
+  const [lead] = page.events('generate_lead');
+  assert.equal(lead.campaign, 'training');
+  assert.equal(lead.lead_source, 'google');
+  assert.equal(lead.lead_medium, 'cpc');
+});
+
+test('a new click ID alone drops the earlier campaign and reaches an untagged enquiry', () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/training.html?utm_campaign=training&gclid=old' });
+  browser({ local, path: '/consulting.html?wbraid=current' });
+  const f = form('contact-form');
+  const page = browser({ local, forms: [f], path: '/contatti.html?intent=ai-readiness#form-column' });
+  assert.equal(page.ctx.NiuexaTracking.attribution().utm_campaign, undefined);
+  assert.equal(f.querySelector('[name="gclid"]').value, '');
+  assert.equal(f.querySelector('[name="wbraid"]').value, 'current');
+});
+
+test('a form already open on an untagged page clears obsolete fields at submission', async () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/training.html?utm_campaign=training&gclid=old&utm_term=old' });
+  const f = form('contact-form');
+  browser({ local, forms: [f] });
+  assert.equal(f.querySelector('[name="gclid"]').value, 'old');
+  browser({ local, path: '/consulting.html?utm_campaign=consulting' });
+  await f.fire('submit');
+  assert.equal(f.querySelector('[name="campaign"]').value, 'consulting');
+  assert.equal(f.querySelector('[name="gclid"]').value, '');
+  assert.equal(f.querySelector('[name="utm_term"]').value, '');
+});
+
+test('a tagged visit without a marketing choice stays on the current page until consent', () => {
+  const local = new Map();
+  const path = '/training.html?utm_campaign=training&gclid=current';
+  const page = browser({ local, path });
+  assert.equal(local.size, 0);
+  assert.equal(page.ctx.NiuexaTracking.attribution().gclid, undefined);
+  assert.equal(browser({ local, path: '/?service=formazione#contact' }).ctx.NiuexaTracking.attribution().utm_campaign, undefined);
+  assert.equal(local.size, 0);
+  local.set('niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true }));
+  page.consentChanged();
+  assert.equal(JSON.parse(local.get('niuexa_attribution_v1')).gclid, 'current');
+});
+
+test('failed replacement cannot mix a previous click with the current form or the next page', () => {
+  const local = new Map([['niuexa_cookie_consent', JSON.stringify({ analytics: true, marketing: true })]]);
+  browser({ local, path: '/consulting.html?gclid=old' });
+  local.set = () => { throw Error('Quota exceeded'); };
+  const f = form('contact-form');
+  browser({ local, forms: [f], path: '/contatti.html?utm_campaign=training' });
+  assert.equal(f.querySelector('[name="campaign"]').value, 'training');
+  assert.equal(f.querySelector('[name="gclid"]').value, '');
+  assert.equal(browser({ local }).ctx.NiuexaTracking.attribution().gclid, undefined);
+});
+
 test('stored attribution older than 90 days is dropped', () => {
   const old = new Date(Date.now() - 91 * 24 * 60 * 60 * 1000).toISOString();
   const local = new Map([

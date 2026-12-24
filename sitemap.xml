@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://niuexa.ai/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -177,12 +177,12 @@
   </url>
   <url>
     <loc>https://niuexa.ai/consulting.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://niuexa.ai/contatti.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/article-ai-consulting-milan.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -227,7 +227,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/article-why-ai-doesnt-mention-your-company.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -237,7 +237,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/en/contact.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -474,7 +474,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/training.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -532,7 +532,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/eventi-ai-aziende/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/seo-in-pensione-aeo-geo/</loc></url>
   <url><loc>https://niuexa.ai/eventi-ai-aziende/ai-agent-processi-aziendali/</loc></url>
@@ -616,11 +616,11 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corsi-ai-in-pratica.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://niuexa.ai/corso-ai-marketing-agent.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/ai-marketing-agent.jpg</video:thumbnail_loc>
       <video:title>AI Marketing Agent in pratica | Dal brief al piano editoriale con Claude</video:title>
@@ -631,7 +631,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-claude-in-pratica.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/claude-video.jpg</video:thumbnail_loc>
       <video:title>Claude al lavoro | Scrivi una mail difficile e crea il tuo primo progetto</video:title>
@@ -642,7 +642,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-gemini-in-pratica.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/gemini-video.jpg</video:thumbnail_loc>
       <video:title>Google Gemini al lavoro | Crea un Gem per i preventivi e verifica le fonti</video:title>
@@ -653,7 +653,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-copilot-in-pratica.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/copilot-video.jpg</video:thumbnail_loc>
       <video:title>Microsoft Copilot al lavoro | Dal report del lunedì all’automazione</video:title>
@@ -664,7 +664,7 @@
   </url>
   <url>
     <loc>https://niuexa.ai/corso-chatgpt-in-pratica.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <video:video>
       <video:thumbnail_loc>https://niuexa.ai/assets/corsi-in-pratica/chatgpt-video.jpg</video:thumbnail_loc>
       <video:title>ChatGPT in pratica | Dal prompt per un webinar ai Progetti, Work e Codex</video:title>
@@ -672,5 +672,21 @@
       <video:player_loc>https://www.youtube-nocookie.com/embed/ZPL596gsOxM</video:player_loc>
       <video:publication_date>2026-12-03T08:41:31-08:00</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-agenti.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-automazione.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-aziende.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://niuexa.ai/webinar-ai-chatgpt.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

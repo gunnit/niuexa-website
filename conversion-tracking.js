@@ -75,9 +75,11 @@
 
   function saveAttribution(data) {
     if (!hasConsent('marketing')) return;
-    var merged = Object.assign({}, getStoredAttribution(), data, { updated_at: nowIso() });
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {
-      // Attribution storage must not disable the form or its transport.
+    // Replace the whole visit. A prior campaign's click IDs must never fill gaps in a new one.
+    var visit = Object.assign({}, data, { updated_at: nowIso() });
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(visit)); } catch (e) {
+      // Even if the new visit cannot be saved, avoid reusing the old one on the next page.
+      forgetAttribution();
     }
   }
 
@@ -95,40 +97,37 @@
     }
   }
 
-  function captureAttribution() {
-    if (!hasConsent('marketing')) {
-      // Also removes attribution saved before consent was asked for or after it was withdrawn.
-      forgetAttribution();
-      return;
-    }
+  function currentTags() {
     var params = new URLSearchParams(window.location.search);
     var data = {};
     ATTRIBUTION_KEYS.forEach(function (key) {
       var value = params.get(key);
       if (value) data[key] = value;
     });
+    return Object.keys(data).length ? data : null;
+  }
+
+  function captureAttribution() {
+    if (!hasConsent('marketing')) {
+      // Also removes attribution saved before consent was asked for or after it was withdrawn.
+      forgetAttribution();
+      return;
+    }
+    var tags = currentTags();
+    if (!tags && getStoredAttribution().landing_page) return;
+    var data = tags || {};
     if (document.referrer) data.referrer = document.referrer;
     data.landing_page = window.location.href;
-    if (Object.keys(data).some(function (k) { return ATTRIBUTION_KEYS.indexOf(k) !== -1; })) {
-      saveAttribution(data);
-    } else if (!getStoredAttribution().landing_page) {
-      saveAttribution(data);
-    }
+    saveAttribution(data);
   }
 
   // Without marketing consent this is built in memory from the current address and referrer
   // only (nothing is stored), and it carries no click IDs.
   function attribution() {
-    var params = new URLSearchParams(window.location.search);
-    var stored = getStoredAttribution();
-    var data = Object.assign({}, stored);
-    ATTRIBUTION_KEYS.forEach(function (key) {
-      var value = params.get(key);
-      if (value) data[key] = value;
-    });
-    data.landing_page = stored.landing_page || window.location.href;
+    var data = currentTags() || getStoredAttribution();
+    data.landing_page = data.landing_page || window.location.href;
     data.current_page = window.location.href;
-    data.referrer = stored.referrer || document.referrer || '';
+    data.referrer = data.referrer || document.referrer || '';
     if (!hasConsent('marketing')) {
       CLICK_ID_KEYS.forEach(function (key) { delete data[key]; });
       data.landing_page = withoutClickIds(data.landing_page);
@@ -273,11 +272,11 @@
     var data = attribution();
     var marketing = hasConsent('marketing');
     UTM_KEYS.forEach(function (key) {
-      ensureHidden(form, key, data[key] || '');
+      ensureHidden(form, key).value = data[key] || '';
     });
     CLICK_ID_KEYS.forEach(function (key) {
       if (marketing) {
-        ensureHidden(form, key, data[key] || '');
+        ensureHidden(form, key).value = data[key] || '';
         return;
       }
       var field = form.querySelector('[name="' + key + '"]');
