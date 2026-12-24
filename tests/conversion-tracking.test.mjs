@@ -78,6 +78,7 @@ function browser({ path = '/contatti.html', forms = [], session = new Map(), loc
     createElement() { return element(); },
     querySelectorAll(selector) {
       if (selector === 'a[data-aeo-plan]') return ctas;
+      if (selector === 'a[href], button, [data-track-cta]') return ctas;
       if (selector === 'form[data-niuexa-tracking-bound="1"]') return forms.filter(f => f.dataset.niuexaTrackingBound === '1');
       if (selector.startsWith('form[action')) return forms;
       if (selector === 'form.simple-signup-form') return forms.filter(f => f.className === 'simple-signup-form');
@@ -182,6 +183,18 @@ test('native provider callback requires its own recent token and path; reloads c
   success.ctx.NiuexaTracking.init();
   assert.equal(success.events('generate_lead').length, 1);
   assert.equal(browser({ path: redirect, session, local }).events('generate_lead').length, 0);
+});
+
+test('pre-deployment callbacks retain one confirmed lead without treating a default as a campaign', () => {
+  for (const campaign of ['niuexa_website_conversion', 'ai_readiness_pmi_2026', 'launch']) {
+    const saved = { submission_id: randomUUID(), created_at: Date.now(), redirect_path: '/thank-you-page.html', campaign };
+    const session = new Map([['niuexa_pending_lead_v1', JSON.stringify(saved)]]);
+    const page = browser({ session, local: analyticsConsent(), path: saved.redirect_path + '?niuexa_submission=' + saved.submission_id });
+    const leads = page.events('generate_lead');
+    assert.equal(leads.length, 1);
+    assert.equal(leads[0].campaign, campaign === 'launch' ? campaign : undefined);
+    assert.equal(leads[0].site_label, campaign === 'launch' ? undefined : campaign);
+  }
 });
 
 test('without analytics consent no correlation record is stored and the redirect carries no token', async () => {
@@ -756,6 +769,46 @@ for (const [query, marketing, source, medium] of [
       assert.equal(props.lead_source, source);
       assert.equal(props.lead_medium, medium);
       for (const key of ['gclid', 'gbraid', 'wbraid']) assert.equal(key in props, false);
+    }
+  });
+}
+
+for (const tagged of [false, true]) {
+  test(`form start, attempt, confirmed lead and CTA separate the site label from ${tagged ? 'a real UTM' : 'an untagged visit'}`, async () => {
+    const cta = element();
+    cta.matches = () => true;
+    cta.href = '/contatti.html';
+    const query = tagged ? '?utm_campaign=serviziia&utm_source=google&utm_medium=cpc' : '';
+    const page = contactPage('contact-page', { path: '/contatti.html' + query, ctas: [cta] });
+    await cta.fire('click');
+    await page.f.querySelector('[name="firstName"]').fire('focus');
+    await page.f.fire('submit');
+    const body = page.calls[0][1].body;
+    assert.equal(body.get('campaign'), tagged ? 'serviziia' : 'niuexa_website_conversion', 'legacy CRM field');
+    assert.equal(body.get('utm_campaign'), tagged ? 'serviziia' : '');
+    for (const event of ['cta_click', 'form_start', 'form_submit_attempt', 'form_submit', 'generate_lead']) {
+      const payloads = [...page.events(event), ...page.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === event).map(x => x[2])];
+      assert.equal(payloads.length, event === 'form_submit' ? 1 : 2, event);
+      for (const payload of payloads) {
+        assert.equal(payload.site_label, 'niuexa_website_conversion', event);
+        assert.equal('campaign' in payload, tagged, event);
+        if (tagged) assert.equal(payload.campaign, 'serviziia', event);
+      }
+    }
+  });
+  test(`AEO and native redirects keep the original ${tagged ? 'campaign' : 'untagged context'}`, async () => {
+    const query = tagged ? '?utm_campaign=launch&utm_source=newsletter&utm_medium=email' : '';
+    const aeo = aeoPage({ path: '/consulenza-aeo-geo.html' + query });
+    await aeo.f.fire('submit');
+    const f = form('simple-signup-form');
+    const session = new Map(), local = analyticsConsent();
+    browser({ forms: [f], session, local, path: '/newsletter.html' + query });
+    await f.fire('submit');
+    const redirected = browser({ path: f.querySelector('[name="redirect"]').value + '&utm_campaign=unrelated', session, local });
+    for (const [payload, label] of [[aeo.leadCalls()[0][2], 'aeo_analyzer_2026'], [redirected.events('generate_lead')[0], 'newsletter_growth_2026']]) {
+      assert.equal(payload.site_label, label);
+      assert.equal('campaign' in payload, tagged);
+      if (tagged) assert.equal(payload.campaign, 'launch');
     }
   });
 }

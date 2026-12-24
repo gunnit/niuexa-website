@@ -25,7 +25,7 @@ export function bindGiocaForm(doc, options = {}) {
   const track = () => {
     try {
       const layer = options.dataLayer || (globalThis.window ? (window.dataLayer = window.dataLayer || []) : null);
-      layer?.push({ event: 'gioca_registration', form_name: 'Gioca e vinci A&T Vicenza 2026', campaign: 'aet_vicenza_2026' });
+      layer?.push({ event: 'gioca_registration', form_name: 'Gioca e vinci A&T Vicenza 2026', site_label: 'aet_vicenza_2026' });
     } catch {
       // Tracking must never turn a received registration into an error message.
     }

@@ -100,7 +100,7 @@
       const current = !window.cookieBanner || window.cookieBanner.consentData?.analytics === true;
       if (current && choice?.analytics === true && typeof choice.marketing === 'boolean') {
         window.NiuexaTracking?.track('webinar_interest', {
-          webinar_topic:intent, site_scope:'niuexa', campaign:'webinar',
+          webinar_topic:intent, site_scope:'niuexa', site_label:'webinar',
           page_location:location.origin + location.pathname, page_referrer:''
         });
       }

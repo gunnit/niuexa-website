@@ -146,7 +146,8 @@ for (const lang of ['it', 'en']) {
       assert.equal(p.events[0][0], 'webinar_interest');
       assert.equal(p.events[0][1].webinar_topic, intent);
       assert.equal(p.events[0][1].site_scope, 'niuexa');
-      assert.equal(p.events[0][1].campaign, 'webinar');
+      assert.equal(p.events[0][1].site_label, 'webinar');
+      assert.equal('campaign' in p.events[0][1], false);
       assert.equal(p.events[0][1].page_location, 'https://niuexa.ai' + (en ? '/en/contact.html' : '/contatti.html'));
       assert.equal(p.events[0][1].page_referrer, '');
       assert.doesNotMatch(JSON.stringify(p.events), /private|visitor|@|generate_lead|form_submit/i);

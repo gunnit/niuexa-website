@@ -20,7 +20,7 @@
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   var CLICK_ID_KEYS = ['gclid', 'gbraid', 'wbraid'];
   var ATTRIBUTION_KEYS = UTM_KEYS.concat(CLICK_ID_KEYS);
-  var DEFAULT_CAMPAIGN = 'niuexa_website_conversion';
+  var DEFAULT_SITE_LABEL = 'niuexa_website_conversion';
   var STORAGE_KEY = 'niuexa_attribution_v1';
   var CONSENT_KEY = 'niuexa_cookie_consent';
   var MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -184,13 +184,21 @@
     return null;
   }
 
-  function inferCampaign(form) {
+  function siteLabel(form) {
     var name = formName(form).toLowerCase();
     var offer = offerFor(name);
     if (offer) return offer.campaign;
     if (name.indexOf('newsletter') !== -1) return 'newsletter_growth_2026';
     if (window.location.pathname.indexOf('/books/') !== -1) return 'book_lead_magnet_2026';
-    return DEFAULT_CAMPAIGN;
+    return DEFAULT_SITE_LABEL;
+  }
+
+  // The provider still expects its legacy campaign field. Analytics labels describe
+  // the site action independently, and only a supplied UTM can set a campaign.
+  function eventAttribution(label, campaign) {
+    var fields = { site_label: label };
+    if (typeof campaign === 'string' && campaign.trim()) fields.campaign = campaign.trim();
+    return fields;
   }
 
   function inferRedirect(form) {
@@ -202,11 +210,11 @@
   function leadContext(form) {
     var name = formName(form).toLowerCase();
     var offer = offerFor(name);
-    var campaign = inferCampaign(form);
+    var label = siteLabel(form);
     var type = form.dataset.enquiryType;
     if (ENQUIRY_TYPES.indexOf(type) === -1) {
-      type = campaign === 'newsletter_growth_2026' ? 'newsletter'
-        : campaign === 'book_lead_magnet_2026' ? 'resource'
+      type = label === 'newsletter_growth_2026' ? 'newsletter'
+        : label === 'book_lead_magnet_2026' ? 'resource'
           : offer && offer.campaign === 'aeo_analyzer_2026' ? 'free_audit'
             : offer ? 'project_enquiry' : 'general_enquiry';
     }
@@ -285,7 +293,7 @@
     ensureHidden(form, 'landing_page', data.landing_page);
     ensureHidden(form, 'current_page', data.current_page);
     ensureHidden(form, 'referrer', data.referrer || '');
-    ensureHidden(form, 'campaign', data.utm_campaign || inferCampaign(form));
+    ensureHidden(form, 'campaign', data.utm_campaign || siteLabel(form));
     ensureHidden(form, 'form_name', formName(form));
     var context = leadContext(form);
     Object.keys(context).forEach(function (key) { ensureHidden(form, key, context[key]); });
@@ -304,7 +312,6 @@
     callbacks = callbacks || {};
     var data = Object.assign({
       event: eventName,
-      campaign: props.campaign || attribution().utm_campaign || DEFAULT_CAMPAIGN,
       page_path: window.location.pathname,
       page_location: window.location.href
     }, props);
@@ -363,10 +370,9 @@
         }),
       created_at: Date.now(),
       form_name: formName(form),
-      campaign: data.utm_campaign || inferCampaign(form),
       lead_source: source || (googleClick ? 'google' : 'unassigned'),
       lead_medium: medium || (googleClick ? 'cpc' : 'unassigned')
-    }, leadContext(form));
+    }, leadContext(form), eventAttribution(siteLabel(form), data.utm_campaign));
     // Only this AJAX offer needs the original address for its GA4 rule. Do not add
     // page URLs to the native forms' persisted callback-correlation records.
     if (form.dataset.niuexaAsyncForm === '1' && submission.form_name === 'AEO Analyzer' &&
@@ -454,16 +460,15 @@
   function emitSuccess(submission, method, details) {
     if (submission.confirmed) return submission.delivery;
     submission.confirmed = true;
-    var props = {
+    var props = Object.assign({
       submission_id: submission.submission_id,
       form_name: submission.form_name,
-      campaign: submission.campaign,
       lead_source: submission.lead_source,
       lead_medium: submission.lead_medium,
       submission_status: 'success',
       site_scope: 'niuexa',
       confirmation_method: method
-    };
+    }, eventAttribution(submission.site_label, submission.campaign));
     // Only the controlled, non-identifying context joins confirmed GA4 events.
     ['enquiry_type', 'service_interest', 'selected_plan'].forEach(function (key) {
       if (submission[key]) props[key] = submission[key];
@@ -524,7 +529,7 @@
       if (started) return;
       started = true;
       populateForm(form);
-      track('form_start', { form_name: formName(form), campaign: inferCampaign(form) });
+      track('form_start', Object.assign({ form_name: formName(form) }, eventAttribution(siteLabel(form), attribution().utm_campaign)));
     };
     form.querySelectorAll('input, select, textarea').forEach(function (el) {
       el.addEventListener('focus', startHandler, { once: true });
@@ -541,12 +546,11 @@
         ensureHidden(form, 'submission_id', submission.submission_id);
         populatePrivateMeasurement(form, nowIso());
       }
-      track('form_submit_attempt', {
+      track('form_submit_attempt', Object.assign({
         form_name: submission.form_name,
-        campaign: submission.campaign,
         submission_id: submission.submission_id,
         submission_status: 'attempt'
-      });
+      }, eventAttribution(submission.site_label, submission.campaign)));
       prepareNativeRedirect(form, submission);
     }, true);
   }
@@ -560,12 +564,11 @@
       if (el.dataset) el.dataset.niuexaCtaBound = '1';
       el.addEventListener('click', function () {
         if (el.matches('a[href], [data-track-cta]')) {
-          track('cta_click', {
+          track('cta_click', Object.assign({
             cta_id: el.getAttribute('data-track-cta') || label.slice(0, 80) || href,
             cta_text: label.slice(0, 120),
-            cta_url: href,
-            campaign: attribution().utm_campaign || DEFAULT_CAMPAIGN
-          });
+            cta_url: href
+          }, eventAttribution(DEFAULT_SITE_LABEL, attribution().utm_campaign)));
         }
       });
     });
@@ -595,6 +598,13 @@
       // Consume before emitting; direct visits, reloads, old tokens and other tabs
       // cannot reuse this callback. It is a client correlation, not a signed receipt.
       window.sessionStorage.removeItem(PENDING_LEAD_KEY);
+      // A form sent just before deployment may still return with the previous
+      // record format. Keep its receipt and separate the old default labels.
+      if (!pending.site_label && ([DEFAULT_SITE_LABEL, 'newsletter_growth_2026', 'book_lead_magnet_2026'].includes(pending.campaign) ||
+          OFFERS.some(function (offer) { return offer.campaign === pending.campaign; }))) {
+        pending.site_label = pending.campaign;
+        delete pending.campaign;
+      }
       emitSuccess(pending, 'provider_redirect');
     } catch (e) {
       // Fail closed if the callback cannot be consumed safely.

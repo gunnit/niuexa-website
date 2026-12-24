@@ -138,6 +138,22 @@ test('published selectors follow each trusted locale alternate and label a homep
   }
 });
 
+test('tracking versions follow the shipped scripts on standalone and localized pages', async () => {
+  const render = createIncludeRenderer(file => readFileSync(join(root, file), 'utf8'));
+  const external = '<script src="https://example.test/conversion-tracking.js?v=old"></script>';
+  const standalone = '<script src="../conversion-tracking.js?v=old" defer></script>';
+  for (const script of ['conversion-tracking.js', 'enquiry-intent.js', 'gioca-registration-ui.mjs']) {
+    const stamp = createHash('sha256').update(readFileSync(join(root, script))).digest('hex').slice(0, 12);
+    const tag = standalone.replace('conversion-tracking.js', script);
+    for (const html of [tag, markup('en').replace('</body>', tag + '</body>')]) {
+      const output = await render(html + external, 'en/example.html');
+      assert.ok(output.includes(tag.replace('v=old', 'v=' + stamp)));
+      assert.ok(output.includes(external));
+      assert.equal(await render(output, 'en/example.html'), output);
+    }
+  }
+});
+
 test('the navigation stylesheet is stamped once per source and preserves unrelated links', async () => {
   let reads = 0;
   const css = '.nav-menu {display: none}';

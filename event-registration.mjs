@@ -36,12 +36,14 @@ function trackRequest(item, done) {
       enquiry_type: 'event_registration',
       form_name: 'Eventi AI per aziende',
       event_date: item.date,
-      campaign: params.get('utm_campaign') || 'eventi_ai_aziende_2026',
+      site_label: 'eventi_ai_aziende_2026',
       page_path: location.pathname,
       // Event date and campaign are separate fields. Never forward arbitrary URL
       // query values or fragments, including when marketing consent is granted.
       page_location: location.origin + location.pathname,
     };
+    const campaign = params.get('utm_campaign')?.trim();
+    if (campaign) data.campaign = campaign;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ ...data, eventCallback: done, eventTimeout: 1500 });
     if (typeof window.gtag === 'function') {
