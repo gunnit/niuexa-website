@@ -37,6 +37,7 @@ const navigationHTML = `
                     <li><a href="/ai-metric-contract.html" class="dropdown-link" data-page="ai-metric-contract">AI Metric Contract</a></li>
                     <li><a href="/ai-outcome-budget.html" class="dropdown-link" data-page="ai-outcome-budget">AI Outcome Budget</a></li>
                     <li><a href="/roi-calculator.html" class="dropdown-link" data-page="roi-calculator">Calcolatore ROI</a></li>
+                    <li><a href="/webinar-ai-aziende.html" class="dropdown-link" data-page="webinar-ai-aziende">Webinar AI</a></li>
                     <li><a href="/eventi-ai-aziende/" class="dropdown-link" data-page="eventi">Eventi</a></li>
                 </ul>
             </li>
@@ -84,6 +85,7 @@ const footerHTML = `
                         <li><a href="/ai-metric-contract.html">AI Metric Contract</a></li>
                         <li><a href="/ai-outcome-budget.html">AI Outcome Budget</a></li>
                         <li><a href="/roi-calculator.html">Calcolatore ROI</a></li>
+                        <li><a href="/webinar-ai-aziende.html">Webinar AI</a></li>
                         <li><a href="/eventi-ai-aziende/">Eventi</a></li>
                     </ul>
                 </div>
