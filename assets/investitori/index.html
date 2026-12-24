@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Unlisted investor dossier: shared by link only. Keep it out of the sitemap, llms.txt,
+     menus and IndexNow (build/indexnow.mjs); it carries no tracking scripts. -->
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>NIUEXA · Dossier per investitori · Dicembre 2026</title>
+<link rel="icon" type="image/png" href="/img/niuexa-icon-192.png">
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url('/assets/event-fonts/hanken-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('/assets/event-fonts/hanken-semibold.woff2') format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/assets/event-fonts/space-medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/assets/event-fonts/space-semibold.woff2') format('woff2');font-weight:600 700;font-display:swap}
+/* Same values and names as the :root tokens in /styles.css. This page is
+   self-contained (no site stylesheet), like the unlisted screening room. */
+:root{
+  --primary-blue:#237DA6;--blue-text:#1F6E94;--dark-blue:#1F64AE;--light-blue:#E3F0F5;
+  --primary-green:#43AE68;--green-text:#2C7A45;--light-green:#E6F5EC;--brand-teal:#0E9C9A;
+  --signal:#0E7A78;--signal-on-dark:#4FD1C5;--green-on-dark:#5CC98A;--muted-on-dark:#ADB5BD;
+  --white:#FFFFFF;--light-gray:#F1F5F8;--medium-gray:#54697A;--dark-gray:#14324A;--black:#0A1A26;
+  --warning-text:#92400E;--warning-surface:#FDF4E7;--signal-surface:#EAF6F5;--info-surface:#E9F2F6;
+  --border-light:#E2E8F0;--border-medium:#CBD5E0;
+  --gradient-primary:linear-gradient(115deg,var(--primary-blue) 0%,var(--brand-teal) 50%,var(--primary-green) 100%);
+  --gradient-hero-dark:linear-gradient(135deg,var(--black) 0%,#0F2638 55%,var(--dark-gray) 100%);
+  --font-primary:'Space Grotesk',system-ui,sans-serif;--font-secondary:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 var(--font-secondary);color:var(--dark-gray);background:var(--white)}
+a{color:var(--blue-text)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--primary-blue);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-primary);line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em;color:var(--black)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.eyebrow{font:600 13px/1 var(--font-secondary);letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:14px}
+.lead{font-size:19px;color:var(--medium-gray);max-width:760px}
+section{padding:72px 0;border-top:1px solid var(--border-light)}
+section.tint{background:var(--light-gray)}
+small,.note{font-size:14px;color:var(--medium-gray)}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--border-light)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--font-primary);color:var(--black);text-decoration:none}
+.brand img{width:30px;height:30px}
+.bar nav{display:flex;gap:18px;overflow-x:auto;font-size:14px;font-weight:600}
+.bar nav a{color:var(--dark-gray);text-decoration:none;white-space:nowrap}
+.bar nav a:hover{color:var(--blue-text)}
+
+/* Hero */
+.hero{background:var(--gradient-hero-dark);color:var(--white);padding:88px 0 72px;border:0}
+.hero h1{color:var(--white);font-size:clamp(36px,5.2vw,62px);max-width:900px}
+.hero .eyebrow{color:var(--signal-on-dark)}
+.hero p{color:var(--muted-on-dark);font-size:19px;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 40px;padding:0;list-style:none}
+.chips li{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--white)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px}
+.kpi b{display:block;font:600 34px/1.1 var(--font-primary);color:var(--white)}
+.kpi span{font-size:14px;color:var(--muted-on-dark)}
+.hero .note{color:var(--muted-on-dark);margin-top:16px}
+
+/* Grids and cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--border-light);border-radius:14px;padding:24px}
+.card h3{margin-bottom:.35em}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:.25em 0}
+.tint .card{border-color:var(--border-medium)}
+.num{font:600 40px/1 var(--font-primary);background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+
+/* Products */
+.prod{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.p{background:var(--white);border:1px solid var(--border-light);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.p img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--light-gray)}
+.p .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p .links{margin-top:auto;padding-top:8px;display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.p.noimg .body{padding-top:24px}
+.tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.t-live{background:var(--light-green);color:var(--green-text)}
+.t-demo{background:var(--info-surface);color:var(--blue-text)}
+.t-pilot{background:var(--warning-surface);color:var(--warning-text)}
+.t-client{background:var(--signal-surface);color:var(--signal)}
+.price{font-size:14.5px;color:var(--medium-gray)}
+.price b{color:var(--dark-gray)}
+
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--white);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border-light);vertical-align:top}
+.tbl th{font:600 13px var(--font-secondary);text-transform:uppercase;letter-spacing:.06em;color:var(--medium-gray);background:var(--light-gray)}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;border:1px solid var(--border-light);border-radius:12px}
+
+/* Clients */
+.logos{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 34px;padding:0;list-style:none}
+.logos li{background:var(--white);border:1px solid var(--border-light);border-radius:12px;height:72px;width:150px;display:flex;align-items:center;justify-content:center;padding:12px}
+.logos img{max-width:100%;max-height:44px;object-fit:contain}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.flow div{padding:22px;border:1px solid var(--border-medium);background:var(--white)}
+.flow div+div{border-left:0}
+.flow div:first-child{border-radius:14px 0 0 14px}.flow div:last-child{border-radius:0 14px 14px 0}
+.flow b{display:block;font-family:var(--font-primary);font-size:18px;color:var(--black);margin-bottom:4px}
+.flow div::before{counter-increment:s;content:"0" counter(s);display:block;font:600 13px var(--font-secondary);color:var(--signal);letter-spacing:.1em;margin-bottom:8px}
+
+/* Calculator */
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.field{display:grid;grid-template-columns:1fr 90px;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border-light)}
+.field label{font-weight:600}
+.field .hint{grid-column:1/-1;font-size:13.5px;color:var(--medium-gray)}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--primary-blue)}
+.field output{font:600 18px var(--font-primary);text-align:right;color:var(--black)}
+.result{background:var(--gradient-hero-dark);color:var(--white);border-radius:16px;padding:26px;position:sticky;top:80px}
+.result h3{color:var(--white)}
+.result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+.result dt{color:var(--muted-on-dark);font-size:15px}
+.result dd{margin:0;text-align:right;font:600 18px var(--font-primary)}
+.result .tot dt,.result .tot dd{color:var(--white);font-size:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.result .base{color:var(--green-on-dark)}
+.result p{color:var(--muted-on-dark);font-size:13.5px;margin:16px 0 0}
+.reset{margin-top:14px;background:none;border:1px solid rgba(255,255,255,.35);color:var(--white);border-radius:8px;padding:8px 14px;font:600 14px var(--font-secondary);cursor:pointer}
+
+/* Funds bar */
+.funds{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:18px 0 12px}
+.funds span{display:flex;align-items:center;padding:0 14px;color:var(--white);font-weight:700;font-size:14px;white-space:nowrap}
+.f1{background:var(--dark-blue);flex:250}.f2{background:var(--signal);flex:150}.f3{background:var(--green-text);flex:100}
+
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--border-medium)}
+.timeline li{position:relative;padding:0 0 22px 24px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--primary-blue)}
+.timeline b{font-family:var(--font-primary)}
+
+.cta{background:var(--gradient-hero-dark);color:var(--white);border:0}
+.cta h2{color:var(--white)}.cta p{color:var(--muted-on-dark)}
+.cta a{color:var(--signal-on-dark)}
+.btn{display:inline-block;background:var(--white);color:var(--black)!important;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;margin:8px 12px 0 0}
+footer{padding:28px 0;font-size:13.5px;color:var(--medium-gray)}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:16px}
+  .kpi b{font-size:clamp(24px,7vw,34px)}
+  .kpi span{overflow-wrap:break-word;hyphens:auto}
+  .grid2,.grid3,.prod,.calc{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow div{border-left:1px solid var(--border-medium)!important;border-radius:0!important}
+  .result{position:static}
+  .bar nav{display:none}
+  section{padding:56px 0}
+}
+@media print{
+  .bar,.reset{display:none}
+  .hero,.result,.cta{background:var(--white);color:var(--black)}
+  .hero h1,.hero p,.kpi b,.kpi span,.result h3,.result dt,.result dd,.cta h2,.cta p{color:var(--black)}
+  section{padding:28px 0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/img/pictogram-blue.webp" alt="" width="30" height="30">NIUEXA</a>
+    <nav aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#mercato">Mercato</a>
+      <a href="#prodotti">Prodotti</a>
+      <a href="#progetti">Progetti</a>
+      <a href="#modello">Modello</a>
+      <a href="#business-case">Business case</a>
+      <a href="#round">Round</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Dossier riservato per investitori · Dicembre 2026</div>
+    <h1>Software e progetti AI per le aziende italiane, con un canale commerciale già attivo.</h1>
+    <p>NIUEXA S.R.L. è una startup innovativa di Torino e Milano. Costruisce prodotti AI propri e li porta nelle PMI e nel mid-market attraverso progetti di consulenza, formazione e implementazione. Il prodotto di punta, AEO Analyzer, misura come ChatGPT, Perplexity, Gemini, Claude e Google AI Overviews parlano di un'azienda e indica cosa correggere sul sito.</p>
+    <ul class="chips" aria-label="Riconoscimenti">
+      <li>Startup innovativa dal 4 settembre 2026</li>
+      <li>Selezionata per CES 2027, Eureka Park, Padiglione Italia ICE</li>
+      <li>Aderente ad Assolombarda e Anitec-Assinform</li>
+      <li>Nessun investitore esterno</li>
+    </ul>
+    <div class="kpis">
+      <div class="kpi"><b>€50.000</b><span>ricavi dalla costituzione (14 luglio 2026) a ottobre 2026</span></div>
+      <div class="kpi"><b>€10.000</b><span>ricavi ricorrenti mensili contrattualizzati (MRR) a ottobre 2026</span></div>
+      <div class="kpi"><b>4</b><span>prodotti online con dominio proprio, più sei soluzioni in pilota o in uso presso clienti</span></div>
+      <div class="kpi"><b>€500.000</b><span>round pre-seed in raccolta</span></div>
+    </div>
+    <p class="note">Dati societari confermati a ottobre 2026 e già comunicati agli investitori contattati in quel mese. I ricavi escludono le fatture emesse da Bebit Srl prima della costituzione. L'MRR è della società nel suo complesso (canoni di prodotto, servizi e manutenzione), non solo software. Aggiornamento al 31 dicembre 2026 disponibile nella data room.</p>
+  </div>
+</section>
+
+<section id="sintesi">
+  <div class="wrap">
+    <div class="eyebrow">In sintesi</div>
+    <h2>Perché NIUEXA, perché adesso</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Il problema</h3>
+        <p>I clienti B2B chiedono sempre più spesso a un assistente AI quale fornitore scegliere. Le aziende non sanno se compaiono nella risposta, e chi non compare perde il contatto prima ancora di saperlo. Allo stesso tempo, le PMI vogliono usare l'AI nei processi ma non hanno le competenze per farlo da sole.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>La soluzione</h3>
+        <p>Prodotti AI pronti (AEO Analyzer, ChatAziendale, Keel, agenti) più un team che li installa, li collega ai sistemi del cliente e forma le persone. Il software apre la porta, i programmi ricorrenti e i progetti fanno crescere il valore del cliente.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Il vantaggio</h3>
+        <p>Distribuzione già attiva tramite le agenzie di Libera Brand Building Group e Bebit: è il canale da cui arriva la maggior parte dei clienti vinti nel 2026. Un catalogo di soluzioni costruite su casi reali, riutilizzabili da un cliente all'altro. Un fondatore che lavora su AI e automazione dal 2012.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mercato" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Mercato</div>
+    <h2>Un mercato che cresce del 50% l'anno, e un canale di ricerca che cambia</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="num">€1,8 mld</div>
+        <h3>Mercato italiano dell'AI nel 2025, +50% sul 2024</h3>
+        <p>Il 77% della spesa riguarda progetti su misura per singoli clienti; i sistemi conversazionali e di analisi dei testi valgono il 39%. I modelli basati su servizi e licenze software sono quelli che crescono di più.</p>
+        <p class="note">Fonte: <a href="https://www.osservatori.net/comunicato/artificial-intelligence/intelligenza-artificiale-italia" rel="noopener" target="_blank">Osservatori Digital Innovation, Politecnico di Milano, febbraio 2026</a>. Valore di mercato, non mercato indirizzabile da NIUEXA.</p>
+      </div>
+      <div class="card">
+        <div class="num">-25%</div>
+        <h3>Volume dei motori di ricerca tradizionali entro il 2026</h3>
+        <p>Previsione di Gartner sullo spostamento delle ricerche verso chatbot e assistenti AI. È il fenomeno che AEO Analyzer misura per ogni azienda: cosa rispondono gli assistenti e quali fonti citano.</p>
+        <p class="note">Fonte: <a href="https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents" rel="noopener" target="_blank">Gartner, comunicato del 19 febbraio 2024</a>. È una previsione, non un dato consuntivo.</p>
+      </div>
+      <div class="card">
+        <div class="num">20%</div>
+        <h3>Imprese UE che usano l'AI nel 2025</h3>
+        <p>Una impresa su cinque con almeno 10 addetti usa già tecnologie AI. Le altre quattro sono il mercato di chi, come NIUEXA, accompagna l'adozione dalla prima prova alla messa in produzione.</p>
+        <p class="note">Fonte: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2" rel="noopener" target="_blank">Eurostat, dicembre 2025</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Clienti ideali</h3>
+        <ul>
+          <li>Aziende B2B tra 5 e 100 milioni di euro di fatturato, che investono già in marketing digitale.</li>
+          <li>Settori di partenza: moda, food &amp; wine, arredo e design, farmaceutico, servizi B2B, manifattura.</li>
+          <li>Agenzie digitali e SEO che vogliono un motore AEO per i propri clienti.</li>
+          <li>Brand e agenzie che vendono su Amazon (Keel e piattaforma marketplace).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prodotti">
+  <div class="wrap">
+    <div class="eyebrow">Portafoglio</div>
+    <h2>Le soluzioni costruite, dal prodotto self-serve al progetto su misura</h2>
+    <p class="lead">Ogni soluzione nasce da un caso reale. Lo stato è indicato senza arrotondamenti: <span class="tag t-live">Online</span> si compra o si usa oggi, <span class="tag t-demo">Su demo</span> si vende dopo una dimostrazione, <span class="tag t-pilot">Pilota</span> è in prova con un cliente, <span class="tag t-client">Per un cliente</span> è stata consegnata a un cliente e può diventare prodotto.</p>
+
+    <div class="prod">
+      <article class="p">
+        <img src="/assets/products/aeo-analyzer.webp" alt="Schermata di AEO Analyzer" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-live">Online, self-serve</span><span class="price">Prodotto di punta</span></div>
+          <h3>AEO Analyzer</h3>
+          <p>Misura come gli assistenti AI rispondono alle domande dei clienti di un'azienda e quali fonti citano. Valuta ogni pagina con 83 controlli su 6 dimensioni e produce un piano di interventi per sviluppatori e redattori. Include il monitoraggio delle menzioni, API e server MCP.</p>
+          <p class="price">Crediti self-serve (1 credito per pagina) · Programmi AEO: <b>Audit €1.500 o €2.500</b>, <b>Annuale Base €9.600</b>, <b>Annuale Plus €14.400</b></p>
+          <div class="links"><a href="https://aeo.niuexa.ai/" rel="noopener" target="_blank">aeo.niuexa.ai</a><a href="/video-aeo-analyzer.html">Video</a></div>
+        </div>
+      </article>
+
+      <article class="p">
+        <img src="/assets/products/chataziendale.webp" alt="Schermata di ChatAziendale" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-live">Online, self-serve</span><span class="price">Marchio proprio</span></div>
+          <h3>ChatAziendale</h3>
+          <p>Chatbot senza codice addestrato sui documenti e sul sito del cliente. Risponde citando la fonte, si installa con una riga di codice, dati ospitati in UE. Versione su misura per assistenza multicanale e voce.</p>
+          <p class="price"><b>Free, €29 e €149 al mese</b> · progetto su misura da €7.500</p>
+          <div class="links"><a href="https://chataziendale.it/" rel="noopener" target="_blank">chataziendale.it</a><a href="/video-chataziendale.html">Video</a></div>
+        </div>
+      </article>
+
+      <article class="p">
+        <img src="/assets/products/keel.webp" alt="Schermata di Keel" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-demo">Su demo</span><span class="price">Marchio proprio, Keel Labs</span></div>
+          <h3>Keel</h3>
+          <p>Collega i dati di Amazon Seller Central, Vendor Central e Amazon Ads agli agenti AI tramite il protocollo MCP: report, previsioni ed esportazioni in linguaggio naturale, su più account e marketplace. Nato da un server MCP sviluppato per un cliente; partner strategico Inthezon.</p>
+          <p class="price"><b>Prezzo su richiesta</b> · riferimento del primo cliente: €4.000 di avvio più €900 al mese</p>
+          <div class="links"><a href="https://keelai.it/" rel="noopener" target="_blank">keelai.it</a><a href="/video-keel.html">Video</a></div>
+        </div>
+      </article>
+
+      <article class="p">
+        <img src="/assets/products/dvr.webp" alt="Schermata del DVR automatico" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-live">Online</span><span class="price">In partnership con N2O</span></div>
+          <h3>DVR automatico</h3>
+          <p>Prepara la bozza del Documento di Valutazione dei Rischi a partire dai dati del sopralluogo e dalle schede di sicurezza; il professionista verifica e completa. Piattaforma in uso con il marchio N2O, proposta anche ad altre società di consulenza sulla sicurezza.</p>
+          <p class="price">Progetto di riferimento <b>€14.000</b> · licenza con canone per nuovi clienti</p>
+          <div class="links"><a href="https://dvr-sicurezza.it/" rel="noopener" target="_blank">dvr-sicurezza.it</a><a href="/video-dvr.html">Video</a></div>
+        </div>
+      </article>
+
+      <article class="p">
+        <img src="/assets/products/marketing.webp" alt="Schermata dell'Agente Marketing AI" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-demo">Su demo</span><span class="price">Abbonamento mensile</span></div>
+          <h3>Agenti AI: Marketing, Vendite, Vocale</h3>
+          <p>Tre agenti pronti: contenuti e campagne da un unico brief; priorità dei contatti commerciali e risposte proposte nel CRM; assistente telefonico che raccoglie richieste su ordini e appuntamenti. Le azioni verso clienti e sistemi passano dalla conferma di una persona.</p>
+          <p class="price">Da <b>€1.000 al mese</b> (Marketing) e <b>€1.250 al mese</b> (Vendite, Vocale) · integrazione a parte</p>
+          <div class="links"><a href="/video-marketing.html">Video Marketing</a><a href="/video-vendite.html">Vendite</a><a href="/video-voce.html">Vocale</a></div>
+        </div>
+      </article>
+
+      <article class="p">
+        <img src="/assets/products/retail-intelligence.webp" alt="Schermata di Retail Intelligence" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-pilot">Pilota</span><span class="price">Moda e accessori</span></div>
+          <h3>Retail Intelligence</h3>
+          <p>Modulo dell'Agente Marketing: incrocia scorte, vendite e fonti citate dagli assistenti AI, individua gli articoli che rischiano di restare in magazzino e pubblica guide basate sul catalogo, poi verifica se le risposte AI citano il sito.</p>
+          <div class="links"><a href="/video-retail-intelligence.html">Video</a></div>
+        </div>
+      </article>
+
+      <article class="p">
+        <img src="/assets/products/liberabot.webp" alt="Schermata di Liberabot" width="1280" height="720" loading="lazy">
+        <div class="body">
+          <div class="meta"><span class="tag t-client">In uso nel gruppo</span><span class="price">Eventi</span></div>
+          <h3>Liberabot</h3>
+          <p>Riunisce inviti, iscrizioni e conferme degli eventi in una chat: chi manca all'appello, promemoria solo a chi non ha risposto. In uso presso Libera Brand Building Group.</p>
+          <div class="links"><a href="/video-liberabot.html">Video</a></div>
+        </div>
+      </article>
+
+      <article class="p noimg">
+        <div class="body">
+          <div class="meta"><span class="tag t-pilot">Pilota</span><span class="price">Amazon · Nuovo nel dossier</span></div>
+          <h3>Piattaforma marketplace Amazon</h3>
+          <p>Piattaforma sviluppata con Inthezon per agenzie e brand su Amazon: controllo delle schede prodotto e delle varianti, aggiornamenti massivi del catalogo, report di vendita Retail e pubblicità con quota organica e pubblicitaria. Collegata a sei account Retail; in dimostrazione a fine dicembre per una gara di un grande marchio di beni di consumo.</p>
+          <p class="price">Estende Keel dal dato alla gestione operativa del catalogo.</p>
+        </div>
+      </article>
+
+      <article class="p noimg">
+        <div class="body">
+          <div class="meta"><span class="tag t-client">Per un cliente</span><span class="price">AEO · Nuovo nel dossier</span></div>
+          <h3>Cruscotto AEO/GEO</h3>
+          <p>Cruscotto che segue nel tempo la presenza di un marchio nelle risposte AI, settore per settore, con il traffico del sito e gli interventi fatti. In uso presso Gyala; proposto ai marchi del gruppo Libera e ad altri clienti come servizio annuale.</p>
+          <p class="price">Trasforma l'audit una tantum in un canone ricorrente.</p>
+        </div>
+      </article>
+
+      <article class="p noimg">
+        <div class="body">
+          <div class="meta"><span class="tag t-client">Per un cliente</span><span class="price">Ricerca · Nuovo nel dossier</span></div>
+          <h3>Research Hub</h3>
+          <p>Ambiente di ricerca per raccogliere tendenze di mercato e fonti e trasformarle in contenuti pubblicabili. Consegnato a IRCA Group, che lo usa per le pubblicazioni sulle tendenze del settore food.</p>
+          <p class="price">Riutilizzabile per uffici marketing e ricerca di aziende industriali.</p>
+        </div>
+      </article>
+
+      <article class="p noimg">
+        <div class="body">
+          <div class="meta"><span class="tag t-client">Per un cliente</span><span class="price">Ordini e logistica</span></div>
+          <h3>Automazione ordini Amazon Vendor</h3>
+          <p>Portale che riceve gli ordini Amazon Vendor, li porta nel gestionale con approvazione dell'operatore e prepara etichette e codici logistici GS1. Realizzato per Dialcos; lo stesso schema è proposto ad altri fornitori che lavorano con Amazon e con la grande distribuzione.</p>
+        </div>
+      </article>
+
+      <article class="p noimg">
+        <div class="body">
+          <div class="meta"><span class="tag t-client">Su misura</span><span class="price">Servizi</span></div>
+          <h3>Agenti su misura e integrazioni</h3>
+          <p>Agenti su dati aziendali con un server MCP riutilizzabile, sistemi RAG su documenti interni, automazione di documenti e processi, siti e app con assistente AI. Ogni progetto parte da una misura del lavoro di oggi e chiude con un confronto dei risultati.</p>
+          <p class="price">Progetto di riferimento: pilota di agente enterprise <b>€19.000</b> in 6 settimane</p>
+        </div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:18px">Prezzi al netto di IVA, dal listino interno di dicembre 2026. I risultati AEO sono esiti tipici osservati, non garanzie contrattuali: le risposte AI cambiano nel tempo e tra un motore e l'altro.</p>
+  </div>
+</section>
+
+<section id="progetti" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Clienti e progetti</div>
+    <h2>Cosa abbiamo realizzato</h2>
+    <p class="lead">Una selezione di aziende che hanno lavorato con NIUEXA, già pubblicate sul sito niuexa.ai. Il resto del portafoglio clienti e i contratti sono disponibili nella data room.</p>
+    <ul class="logos" aria-label="Clienti">
+      <li><img src="/img/clienti/arredo3.svg" alt="Arredo3" loading="lazy"></li>
+      <li><img src="/img/clienti/n2o-light.webp" alt="N2O Sicurezza" loading="lazy"></li>
+      <li><img src="/img/clienti/framont.webp" alt="Framont &amp; Partners Management" loading="lazy"></li>
+      <li><img src="/img/clienti/gyala.webp" alt="Gyala" loading="lazy"></li>
+      <li><img src="/img/clienti/irca.svg" alt="IRCA Group" loading="lazy"></li>
+      <li><img src="/img/clienti/inthezon-light.svg" alt="Inthezon" loading="lazy"></li>
+      <li><img src="/img/clienti/dialcos.webp" alt="Dialcos" loading="lazy"></li>
+      <li><img src="/img/clienti/segnifica.svg" alt="Segnifica" loading="lazy"></li>
+      <li><img src="/img/clienti/galdabini.svg" alt="Galdabini" loading="lazy"></li>
+      <li><img src="/img/clienti/maxlube.webp" alt="Maxlube" loading="lazy"></li>
+      <li><img src="/img/clienti/barbieri-rubber-light.webp" alt="Barbieri Rubber" loading="lazy"></li>
+      <li><img src="/img/clienti/anastasia.webp" alt="Amministrazioni Anastasia" loading="lazy"></li>
+      <li><img src="/img/clienti/aidopters-light.webp" alt="Aidopters" loading="lazy"></li>
+    </ul>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Cliente</th><th>Settore</th><th>Cosa abbiamo fatto</th><th>Linea</th></tr></thead>
+        <tbody>
+          <tr><td>N2O Sicurezza</td><td>Sicurezza sul lavoro</td><td>Piattaforma DVR automatico (dvr-sicurezza.it) e nuovo sito corporate con canone di gestione</td><td>Prodotto + progetto</td></tr>
+          <tr><td>Inthezon</td><td>Servizi Amazon</td><td>Keel, piattaforma marketplace per la gestione di catalogo e pubblicità, ChatAziendale</td><td>Prodotto</td></tr>
+          <tr><td>Gyala</td><td>Cybersecurity OT e IoT</td><td>Monitoraggio AEO/GEO con cruscotto, gestione e interventi sul sito, video, workshop tecnico</td><td>AEO ricorrente</td></tr>
+          <tr><td>IRCA Group</td><td>Ingredienti per pasticceria e gelateria</td><td>Research Hub, ottimizzazione AEO delle pagine prodotto, formazione del team, rapporto Food Trends 2027</td><td>AEO + progetto</td></tr>
+          <tr><td>Dialcos</td><td>Alimentare</td><td>Automazione degli ordini Amazon Vendor, portale con approvazione, etichette GS1</td><td>Automazione</td></tr>
+          <tr><td>Framont &amp; Partners Management</td><td>Finanza</td><td>Piano marketing, pagine prodotto e documentazione, cruscotto di compliance</td><td>Progetto continuativo</td></tr>
+          <tr><td>Arredo3</td><td>Arredo e design</td><td>Percorso AEO e formazione AI in sede per il team</td><td>AEO + formazione</td></tr>
+          <tr><td>Segnifica</td><td>Cultura e ospitalità</td><td>Sito bilingue con moduli e contenuti</td><td>Progetto</td></tr>
+          <tr><td>Maxlube</td><td>Lubrificanti</td><td>Sito e gestione dei contenuti</td><td>Progetto</td></tr>
+          <tr><td>Galdabini, Barbieri Rubber, Amministrazioni Anastasia</td><td>Meccanica, gomma, servizi</td><td>Formazione AI per i team e avvio dell'uso degli assistenti AI nei processi</td><td>Formazione</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:40px">Trattative aperte a dicembre 2026</h3>
+    <p>Proposte consegnate tra il 9 e il 14 dicembre al cliente o all'agenzia del gruppo che lo segue, in attesa di risposta. Nomi dei clienti omessi.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Settore del cliente</th><th>Progetto</th><th class="r">Valore proposto</th></tr></thead>
+        <tbody>
+          <tr><td>Componenti idrotermosanitari</td><td>Piattaforma con agente marketing AI per sede e filiali</td><td class="r">€20.000 + €1.500 per filiale</td></tr>
+          <tr><td>Vernici</td><td>Evoluzione del sito e area riservata</td><td class="r">€18.000 a pacchetto</td></tr>
+          <tr><td>Consulenza sicurezza sul lavoro</td><td>Piattaforma DVR con sopralluogo digitale</td><td class="r">€17.500 + canone</td></tr>
+          <tr><td>Manifattura</td><td>Restyling del sito</td><td class="r">€6.000</td></tr>
+          <tr><td>Sanità, progetto internazionale</td><td>Sito multilingua</td><td class="r">€4.500 + €200 al mese</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Valori al netto di IVA come proposti; una proposta non è un ordine. Altre proposte in preparazione: automazione degli ordini per un distributore (due opzioni, €9.500 o €12.500), un programma AEO/GEO per un produttore industriale, programmi di formazione.</p>
+  </div>
+</section>
+
+<section id="modello">
+  <div class="wrap">
+    <div class="eyebrow">Modello di business</div>
+    <h2>Due motori: prodotti ricorrenti e progetti che li portano nei clienti</h2>
+    <div class="flow" aria-label="Percorso del cliente">
+      <div><b>Ingresso</b>Analisi gratuita di 30 minuti o audit AEO da €1.500. Il cliente vede il problema sui propri dati.</div>
+      <div><b>Self-serve</b>Crediti AEO Analyzer, ChatAziendale da €29 al mese. Nessuna chiamata commerciale.</div>
+      <div><b>Ricorrente</b>Programmi AEO annuali, abbonamenti agli agenti, canoni di piattaforma e manutenzione.</div>
+      <div><b>Espansione</b>Automazione, agenti su misura, integrazioni e formazione per lo stesso cliente.</div>
+    </div>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card">
+        <h3>Tre linee di ricavo</h3>
+        <ul>
+          <li><b>Prodotti AI</b>: abbonamenti e crediti.</li>
+          <li><b>Consulenza e servizi</b>: progetti da €8.000 a oltre €30.000, retainer da €3.000 al mese.</li>
+          <li><b>Formazione AI</b>: workshop da €1.500, programmi di adozione da €8.000 a €12.000.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Distribuzione</h3>
+        <ul>
+          <li>Account manager di Libera Brand Building Group e Bebit che propongono NIUEXA ai propri clienti.</li>
+          <li>Agenzie partner che rivendono AEO Analyzer ai loro marchi.</li>
+          <li>Fiere internazionali con ICE: CES Las Vegas, poi Cannes e Barcellona.</li>
+          <li>Iscrizione online, con crediti di prova.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Perché i progetti contano</h3>
+        <p>In Italia il 77% della spesa AI è su misura. Ogni progetto paga lo sviluppo di un componente che diventa prodotto: Keel è nato da un server MCP per un cliente, il DVR automatico da un progetto per N2O, la piattaforma marketplace dal lavoro con Inthezon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="business-case" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Business case</div>
+    <h2>Quanto vale il portafoglio ricorrente a 18 mesi</h2>
+    <p class="lead">Uno scenario da costruire insieme. Spostate i cursori: ogni voce usa i prezzi di listino di NIUEXA e parte dai ricavi ricorrenti contrattualizzati a ottobre 2026. I valori iniziali sono ipotesi prudenti, non una previsione.</p>
+    <div class="calc">
+      <form id="calc" onsubmit="return false">
+        <div class="field">
+          <label for="aeo">Clienti con programma AEO annuale</label><output for="aeo" id="aeo-o">10</output>
+          <input type="range" id="aeo" min="0" max="60" step="1" value="10">
+          <span class="hint">Ricavo medio €12.000 all'anno, tra Annuale Base €9.600 e Plus €14.400.</span>
+        </div>
+        <div class="field">
+          <label for="agt">Abbonamenti agli agenti AI</label><output for="agt" id="agt-o">6</output>
+          <input type="range" id="agt" min="0" max="60" step="1" value="6">
+          <span class="hint">Media €1.125 al mese, tra Marketing €1.000 e Vendite o Vocale €1.250.</span>
+        </div>
+        <div class="field">
+          <label for="cha">Abbonati ChatAziendale Pro</label><output for="cha" id="cha-o">25</output>
+          <input type="range" id="cha" min="0" max="500" step="5" value="25">
+          <span class="hint">€149 al mese, piano a pagamento più alto.</span>
+        </div>
+        <div class="field">
+          <label for="can">Canoni di piattaforma e manutenzione</label><output for="can" id="can-o">12</output>
+          <input type="range" id="can" min="0" max="80" step="1" value="12">
+          <span class="hint">Media €300 al mese (DVR, siti, cruscotti, Keel: oggi tra €200 e €900).</span>
+        </div>
+        <div class="field">
+          <label for="prj">Progetti all'anno</label><output for="prj" id="prj-o">15</output>
+          <input type="range" id="prj" min="0" max="80" step="1" value="15">
+          <span class="hint">Valore medio €12.000 (servizi da €8.000 a oltre €30.000, formazione da €1.500).</span>
+        </div>
+      </form>
+      <div class="result" aria-live="polite">
+        <h3>Scenario a 18 mesi</h3>
+        <dl>
+          <dt>Ricorrente di partenza (MRR ottobre 2026 × 12)</dt><dd class="base" id="r-base">€120.000</dd>
+          <dt>Programmi AEO</dt><dd id="r-aeo"></dd>
+          <dt>Agenti AI</dt><dd id="r-agt"></dd>
+          <dt>ChatAziendale</dt><dd id="r-cha"></dd>
+          <dt>Canoni</dt><dd id="r-can"></dd>
+          <dt>Ricavi ricorrenti annui (ARR) aggiunti</dt><dd id="r-new"></dd>
+          <div class="tot" style="display:contents"><dt>Ricavi annui totali</dt><dd id="r-tot"></dd></div>
+          <dt>di cui ricorrenti</dt><dd id="r-share"></dd>
+        </dl>
+        <button type="button" class="reset" id="reset">Ripristina le ipotesi iniziali</button>
+        <p>Ricavi annui = ricorrente di partenza + ricorrente aggiunto + progetti all'anno. Si assume che i contratti di partenza restino attivi. Non include costi, margini né tempi di incasso, che sono nella data room.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:36px">
+      <div class="card">
+        <h3>Cosa rende credibile lo scenario</h3>
+        <ul>
+          <li>I prezzi sono già pagati da clienti reali, non stime di mercato.</li>
+          <li>I prodotti esistono e sono online: il round finanzia vendite e scala, non la costruzione da zero.</li>
+          <li>Il canale di gruppo è quello che converte meglio: la maggior parte dei clienti vinti nel 2026 arriva da lì.</li>
+          <li>Ogni progetto aggiunge un componente riutilizzabile al catalogo.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Rischi, detti chiaramente</h3>
+        <ul>
+          <li><b>Dipendenza dal fondatore</b> su prodotto e consegna: il round finanzia sviluppo e una figura commerciale e operativa dedicata.</li>
+          <li><b>Peso dei servizi</b> sui ricavi di oggi: l'obiettivo è spostare il mix verso il ricorrente.</li>
+          <li><b>Concorrenza</b> di piattaforme di monitoraggio AI e delle grandi suite (Microsoft, Google, OpenAI): NIUEXA collega la misura all'intervento e alla formazione, in italiano.</li>
+          <li><b>Variabilità delle risposte AI</b>: i risultati AEO non sono garantiti e vanno misurati nel tempo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="round">
+  <div class="wrap">
+    <div class="eyebrow">Il round</div>
+    <h2>€500.000 pre-seed per un piano di 18 mesi</h2>
+    <div class="funds" role="img" aria-label="Uso dei fondi: 250 mila euro prodotto, 150 mila vendite e partnership, 100 mila operazioni e riserva">
+      <span class="f1">Prodotto €250k</span><span class="f2">Vendite e partnership €150k</span><span class="f3">Operazioni €100k</span>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Prodotto · €250.000</h3><p>Rendere AEO Analyzer e la piattaforma marketplace pronti per agenzie con molti clienti; consolidare agenti e cruscotti come prodotti con canone; ridurre la dipendenza dal fondatore nello sviluppo.</p></div>
+      <div class="card"><h3>Vendite e partnership · €150.000</h3><p>Una figura commerciale e operativa dedicata, il programma per agenzie partner, la presenza alle fiere internazionali e i primi clienti fuori dall'Italia.</p></div>
+      <div class="card"><h3>Operazioni e riserva · €100.000</h3><p>Amministrazione, infrastruttura cloud e modelli AI, aspetti legali e una riserva di cassa per il periodo del piano.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>La società</h3>
+        <table class="tbl">
+          <tbody>
+            <tr><td>Ragione sociale</td><td>NIUEXA S.R.L., startup innovativa</td></tr>
+            <tr><td>Costituzione</td><td>14 luglio 2026, iscritta il 21 luglio 2026</td></tr>
+            <tr><td>Partita IVA</td><td>13489560014 · REA TO-1366737</td></tr>
+            <tr><td>Sedi</td><td>Via Vittorio Andreis 18, 10152 Torino · Via Rutilia 10, 20141 Milano</td></tr>
+            <tr><td>Soci</td><td>LIBERADV S.R.L. (Libera Brand Building Group) 51% · Gregor Maric 49%</td></tr>
+            <tr><td>Investitori esterni</td><td>Nessuno a oggi</td></tr>
+            <tr><td>Termini del round</td><td>Valutazione e strumento da concordare</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Prossimi 90 giorni</h3>
+        <ol class="timeline">
+          <li><b>6-9 gennaio 2027 · CES Las Vegas</b><br>Eureka Park, Padiglione Italia ICE: AEO Analyzer per agenzie e marchi statunitensi.</li>
+          <li><b>16-19 gennaio 2027 · Expo Riva Schuh</b><br>Selezionati per l'Innovation Village Retail, con il caso degli ordini automatici.</li>
+          <li><b>Febbraio e marzo 2027 · Cannes e Barcellona</b><br>Candidature al Padiglione Italia ICE per World AI Cannes Festival e MWC.</li>
+          <li><b>Primo trimestre 2027</b><br>Decisioni attese sulle trattative di dicembre e avvio dei progetti confermati.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Team</div>
+    <h2>Chi guida NIUEXA</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Gregor Maric · CEO e co-fondatore, amministratore delegato</h3>
+        <p>Lavora su AI e automazione dei processi dal 2012, noto su YouTube come "The RPA Champion". Guida prodotto, consegna e vendite; ha costruito personalmente le soluzioni del portafoglio. Relatore all'AI Festival 2026 dell'Università Bocconi.</p>
+      </div>
+      <div class="card">
+        <h3>Roberto Botto · Co-fondatore, presidente del CdA</h3>
+        <p>CEO di Libera Brand Building Group, gruppo italiano di brand building con sedi a Milano e Torino, le cui agenzie portano NIUEXA ai propri clienti e collaborano sui contenuti dei progetti AEO.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">A ottobre 2026 il team contava due fondatori e due dipendenti. Tecnologie: OpenAI, Anthropic, Google Gemini, Microsoft Azure AI, Mistral, AWS Bedrock. Partecipazioni: Apply AI Alliance e AI Pact della Commissione europea, European DIGITAL SME Alliance, AUSED.</p>
+  </div>
+</section>
+
+<section id="contatti" class="cta">
+  <div class="wrap">
+    <h2>Data room e prossimo passo</h2>
+    <p>Su richiesta condividiamo: visura camerale, situazione contabile aggiornata, elenco clienti e contratti, pipeline commerciale, presentazione per investitori e una dimostrazione dal vivo dei prodotti.</p>
+    <a class="btn" href="mailto:gregor.maric@niuexa.ai?subject=NIUEXA%20%C2%B7%20dossier%20investitori">Scrivere a Gregor Maric</a>
+    <a class="btn" href="https://aeo.niuexa.ai/" rel="noopener" target="_blank">Provare AEO Analyzer</a>
+    <p class="note" style="margin-top:18px">gregor.maric@niuexa.ai · niuexa.ai</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Documento riservato, condiviso solo tramite link e non indicizzato. Aggiornato al 18 dicembre 2026. Contiene dati societari e commerciali di NIUEXA S.R.L.: si prega di non inoltrarlo senza accordo. Le cifre di mercato provengono da fonti terze citate; lo scenario del business case è illustrativo e non costituisce previsione né offerta di strumenti finanziari.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var num = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
+  var eur = { format: function (v) { return '€' + num.format(v); } };
+  var BASE = 120000;
+  var PRICE = { aeo: 12000, agt: 1125 * 12, cha: 149 * 12, can: 300 * 12, prj: 12000 };
+  var ids = ['aeo', 'agt', 'cha', 'can', 'prj'];
+  var initial = {};
+  ids.forEach(function (id) { initial[id] = document.getElementById(id).value; });
+  function set(id, v) { document.getElementById(id).textContent = eur.format(v); }
+  function update() {
+    var v = {};
+    ids.forEach(function (id) {
+      var input = document.getElementById(id);
+      v[id] = Number(input.value);
+      document.getElementById(id + '-o').textContent = input.value;
+    });
+    var rec = { aeo: v.aeo * PRICE.aeo, agt: v.agt * PRICE.agt, cha: v.cha * PRICE.cha, can: v.can * PRICE.can };
+    var added = rec.aeo + rec.agt + rec.cha + rec.can;
+    var projects = v.prj * PRICE.prj;
+    var total = BASE + added + projects;
+    set('r-aeo', rec.aeo); set('r-agt', rec.agt); set('r-cha', rec.cha); set('r-can', rec.can);
+    set('r-new', added); set('r-tot', total);
+    document.getElementById('r-share').textContent = total ? Math.round((BASE + added) / total * 100) + '%' : '0%';
+  }
+  ids.forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
+  document.getElementById('reset').addEventListener('click', function () {
+    ids.forEach(function (id) { document.getElementById(id).value = initial[id]; });
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
