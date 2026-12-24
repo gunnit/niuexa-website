@@ -21,10 +21,10 @@ og_title: "Quante correzioni azzerano il tempo risparmiato con l’AI?"
 og_description: "Sposta il cursore e confronta la gestione di 40 ordini a mano e con un assistente."
 twitter_description: "Una simulazione del lavoro amministrativo, dalla lettura del PDF alla verifica delle eccezioni."
 og_image:
-  src: img/home/formazione-800.webp
-  alt: Sessione di formazione aziendale Niuexa
-  w: 800
-  h: 534
+  src: img/articles/laboratori/tempo-risparmiato-ai.png
+  alt: "Esempio con 40 ordini e 8 correzioni. Servono 320 minuti a mano e 248 con l’AI, verifiche incluse."
+  w: 1200
+  h: 630
 quick_answer_heading: Come si misura il tempo netto?
 quick_answer: "Confronta lo stesso insieme di pratiche, dall’arrivo alla conferma finale. Sottrai dal tempo manuale i minuti dedicati alla preparazione con l’AI, alla verifica di tutte le pratiche, alle correzioni e alla gestione del sistema. Se cambia la qualità del risultato, esamina gli errori prima di decidere."
 keywords: [tempo risparmiato AI, costo controllo ordini, automazione amministrativa, produttività ufficio]

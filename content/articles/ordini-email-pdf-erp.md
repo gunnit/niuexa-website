@@ -3,7 +3,7 @@ lang: it
 type: Article
 speakable: false
 title: Ordini da email e PDF al gestionale
-meta_title: "Automatizzare gli ordini da email e PDF al gestionale | Niuexa"
+meta_title: "Ordini da email e PDF al gestionale con l’AI | Niuexa"
 h1: "Come automatizzare gli ordini da email e PDF al gestionale con l’AI"
 description: "Dal PDF alla bozza in ERP. Prova l’inserimento ordini con un esempio, misura il tempo di verifica e controlla prezzi, doppioni e conferme del gestionale."
 standfirst: L’ufficio ordini riceve un allegato, controlla codici e prezzi e ricopia le righe nel gestionale. Ecco come provare l’estrazione automatica, misurare il lavoro che resta alle persone e verificare che ogni ordine venga registrato una sola volta.

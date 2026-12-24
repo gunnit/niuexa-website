@@ -21,10 +21,10 @@ og_title: "Venti postazioni in due sedi. Che cosa manca per fare il prezzo?"
 og_description: "Un caso pratico con un modello da provare e una risposta da confrontare."
 twitter_description: "Un esercizio per chi prepara offerte a partire dalle email dei clienti."
 og_image:
-  src: img/home/ufficio-1200.webp
-  alt: Un ufficio con postazioni di lavoro a Milano
+  src: img/articles/laboratori/preventivo-ai-dati-mancanti.png
+  alt: Venti postazioni e due sedi. Quante per sede e dove serve l’installazione?
   w: 1200
-  h: 801
+  h: 630
 quick_answer_heading: "Quando conviene chiedere un chiarimento al cliente?"
 quick_answer: "Se due letture della stessa email portano a prezzi o date diversi, chiedi conferma prima di calcolare il totale. Usa l’AI per distinguere ciò che il cliente ha scritto da ciò che va ancora verificato e per preparare una risposta breve."
 keywords: [preventivo con AI, preventivi da email, agente AI vendite, offerta commerciale]
