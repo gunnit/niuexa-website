@@ -602,6 +602,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://niuexa.ai/books/claude-code-mastery/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://niuexa.ai/books/ai-agents-field-guide/frameworks.html</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.7</priority>

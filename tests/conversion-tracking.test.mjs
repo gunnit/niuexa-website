@@ -919,3 +919,81 @@ test('stored attribution older than 90 days is dropped', () => {
   assert.equal(page.ctx.NiuexaTracking.attribution().utm_source, undefined);
   assert.equal(JSON.parse(local.get('niuexa_attribution_v1')).utm_source, undefined, 'the stale record is replaced, not merged');
 });
+
+// Do not send a test click to Analytics. Use the actual page anchors with a local tag spy.
+function amazonClicks(hostname = 'niuexa.ai') {
+  const events = [], handlers = {};
+  const document = { addEventListener(type, fn) { (handlers[type] ??= []).push(fn); } };
+  const consentData = { analytics: true, marketing: false };
+  const window = {
+    cookieBanner: { consentData },
+    localStorage: { getItem: k => k === 'niuexa_cookie_consent' && JSON.stringify(consentData) },
+    gtag(...args) { events.push(args); }
+  };
+  const location = new URL('https://' + hostname + '/books/claude-code-mastery/?private=1#private');
+  vm.runInNewContext(read('claude-code-clicks.js'), { window, document, location, URL });
+  function click(href, type = 'click', button = 0, defaultPrevented = false) {
+    const target = { closest: selector => selector === 'a[href]' ? { href } : null };
+    for (const fn of handlers[type] || []) fn({ target, type, button, defaultPrevented });
+  }
+  return { click, events, window };
+}
+
+test('every Claude Code placement emits one dedicated GA4 click per Amazon link, with clean URLs', () => {
+  const placements = {
+    'gregor-maric.html': 2, 'en/gregor-maric.html': 3,
+    'corso-claude-in-pratica.html': 2, 'ai-operator-series.html': 3,
+    'books/ai-agents-field-guide/frameworks.html': 3, 'books/claude-code-mastery/index.html': 4
+  };
+  for (const [file, expected] of Object.entries(placements)) {
+    const html = read(file);
+    assert.equal(html.match(/<script defer src="\/claude-code-clicks\.js\?v=\d+"><\/script>/g)?.length, 1, file);
+    assert.match(html, /cookie-banner\.js/);
+    const { events, click } = amazonClicks();
+    for (const [, href] of html.matchAll(/<a\b[^>]*href="(https:\/\/www\.amazon\.[^"]+)"/g)) {
+      const before = events.length;
+      click(href + '?private=1#private');
+      if (!/\/dp\/(B0G5739K5S|B0H7QBVD8Y)$/.test(href)) {
+        assert.equal(events.length, before);
+        continue;
+      }
+      assert.equal(events.length, before + 1);
+      const [action, name, params] = events.at(-1);
+      assert.deepEqual([action, name, params.send_to], ['event', 'claude_code_amazon_click', 'G-8JW0S3PJKM']);
+      assert.equal(params.link_url, href);
+      assert.equal(params.link_domain, new URL(href).hostname.slice(4));
+      assert.equal(params.link_id, 'claude_code_' + (href.endsWith('K5S') ? 'kindle' : 'paperback') + '_' + params.link_domain.split('.')[1]);
+      assert.equal(params.page_location, 'https://niuexa.ai/books/claude-code-mastery/');
+      assert.doesNotMatch(JSON.stringify(params), /private/);
+    }
+    assert.equal(events.length, expected, file);
+  }
+});
+
+test('Amazon measurement respects consent and navigation and ignores impostors and previews', () => {
+  const href = 'https://www.amazon.it/dp/B0G5739K5S';
+  const preview = amazonClicks('localhost');
+  preview.click(href);
+  assert.equal(preview.events.length, 0);
+  const { click, window, events } = amazonClicks();
+  click(href, 'auxclick', 1);
+  click(href, 'auxclick', 2);
+  click(href, 'click', 0, true);
+  click(href.replace('.it/', '.it.fake/'));
+  click(href + '0');
+  click(href.replace('https:', 'http:'));
+  assert.equal(events.length, 1);
+  window.cookieBanner.consentData = null;
+  click(href);
+  window.cookieBanner.consentData = { analytics: true, marketing: false };
+  for (const value of [null, '{', '{}', '{"analytics":false,"marketing":true}', '{"analytics":true}']) {
+    window.localStorage.getItem = () => value;
+    click(href);
+  }
+  window.localStorage.getItem = () => { throw Error('blocked'); };
+  click(href);
+  assert.equal(events.length, 1);
+  window.localStorage.getItem = () => JSON.stringify(window.cookieBanner.consentData);
+  window.gtag = undefined;
+  assert.doesNotThrow(() => click(href));
+});

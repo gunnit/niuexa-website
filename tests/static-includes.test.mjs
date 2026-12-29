@@ -142,7 +142,7 @@ test('tracking versions follow the shipped scripts on standalone and localized p
   const render = createIncludeRenderer(file => readFileSync(join(root, file), 'utf8'));
   const external = '<script src="https://example.test/conversion-tracking.js?v=old"></script>';
   const standalone = '<script src="../conversion-tracking.js?v=old" defer></script>';
-  for (const script of ['conversion-tracking.js', 'enquiry-intent.js', 'gioca-registration-ui.mjs']) {
+  for (const script of ['conversion-tracking.js', 'claude-code-clicks.js', 'enquiry-intent.js', 'gioca-registration-ui.mjs']) {
     const stamp = createHash('sha256').update(readFileSync(join(root, script))).digest('hex').slice(0, 12);
     const tag = standalone.replace('conversion-tracking.js', script);
     for (const html of [tag, markup('en').replace('</body>', tag + '</body>')]) {
