@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 
 const INCLUDE_PATHS = { it: 'includes/includes.js', en: 'en/includes/navigation-en.js' };
-const TRACKING_SCRIPTS = new Set(['conversion-tracking.js', 'enquiry-intent.js', 'gioca-registration-ui.mjs']);
+const TRACKING_SCRIPTS = new Set(['conversion-tracking.js', 'claude-code-clicks.js', 'enquiry-intent.js', 'gioca-registration-ui.mjs']);
 // Ignore comments and raw-text elements so example markup inside them is untouched.
 const TOKENS = /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<link\b[^>]*>|<\/head\s*>|<div\b[^>]*>\s*<\/div\s*>/gi;
 function attributeMatch(tag, name) {
