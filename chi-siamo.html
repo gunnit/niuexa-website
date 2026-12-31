@@ -151,6 +151,10 @@
         }
 
         .about-hero[hidden] { display: none; }
+        #storia-world .sw-copylayer::before {
+            width: min(74vw, 880px);
+            background: linear-gradient(90deg, var(--sw-bg), rgb(241 245 248 / 90%) 45%, rgb(241 245 248 / 78%) 57%, transparent 85%);
+        }
         #storia-world .sw-copy:first-child .sw-copy__body { max-width: 48ch; }
         @media (max-height: 760px) {
             #storia-world .sw-copy:first-child .sw-copy__title { font-size: 2.25rem; }
@@ -605,7 +609,7 @@
     <div id="footer-placeholder"></div>
 
     <script src="scroll-world.js?v=20261009"></script>
-    <script src="chi-siamo-world.js?v=2026123101"></script>
+    <script src="chi-siamo-world.js?v=2026123102"></script>
     <script src="/deferred-video.js?v=20261218" defer></script>
     <script src="script.js?v=2026103001"></script>
     <script src="includes/includes.js?v=2026102902"></script>

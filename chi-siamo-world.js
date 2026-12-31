@@ -113,15 +113,16 @@
     var actions = chapter.querySelector('.sw-copy__cta');
     function placeIntro() {
       var plain = standardPage.matches;
-      host.parentElement.hidden = plain;
+      wrap.hidden = plain;
       hero.hidden = !plain;
       title.className = plain ? 'hero-title' : 'sw-copy__title';
       answer.className = plain ? 'hero-subtitle' : 'sw-copy__body';
       if (plain) content.append(title, answer);
       else actions.before(title, answer);
+      // A resize event may run before the media query change, when the
+      // hidden wrapper has no height. Measure it again after restoring it.
+      mark();
     }
-    placeIntro();
-    standardPage.addEventListener('change', placeIntro);
 
     /* Every layer the engine builds is position:fixed, so once the flight is
        over they would keep painting on top of the article content below.
@@ -137,7 +138,8 @@
       if (!ticking) { ticking = true; requestAnimationFrame(mark); }
     }, { passive: true });
     window.addEventListener('resize', mark);
-    mark();
+    standardPage.addEventListener('change', placeIntro);
+    placeIntro();
   }
 
   if (document.readyState === 'loading') {
