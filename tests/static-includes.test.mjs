@@ -252,3 +252,36 @@ for (const script of ['includes/includes.js', 'en/includes/navigation-en.js']) {
   });
  }
 }
+
+test('public pages keep one canonical, a coherent outline and sized images with shared navigation included', async () => {
+  const render = createIncludeRenderer(file => readFileSync(join(root, file), 'utf8'));
+  const paths = [
+    'index.html', 'terms-of-service.html', 'products.html', 'consulting.html', 'training.html',
+    'chi-siamo.html', 'consulenza-aeo-geo.html', 'research.html', 'eventi-ai-aziende/index.html',
+    'articolo-costi-automazione-guida.html', 'articolo-ai-seo-ecommerce.html',
+    'articolo-monitoraggio-visibilita-ai.html', 'articolo-visibilita-chatgpt-perplexity-claude.html',
+    'articolo-seo-aeo-geo-guida-completa.html', 'en/products.html', 'en/about-us.html', 'en/contact.html',
+    'en/article-ai-consulting-milan.html', 'en/article-prepare-ai-workshop.html',
+    'en/article-first-ai-projects-smb.html', 'en/article-ai-email-pdf-crm-automation.html',
+    'en/article-why-ai-doesnt-mention-your-company.html',
+  ];
+  for (const path of paths) {
+    const source = await render(readFileSync(join(root, path), 'utf8'), path);
+    const html = source.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+    const url = 'https://niuexa.ai/' + path.replace(/index\.html$/, '');
+    assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [url], path);
+    assert.equal(html.match(/<main\b/g)?.length, 1, path);
+    assert.match(html, /<main\b[^>]*>[\s\S]*?<h1\b[^>]*>[\s\S]*?<\/main>/, path);
+    const levels = [...html.matchAll(/<h([1-6])\b/g)].map(m => Number(m[1]));
+    assert.equal(levels.filter(n => n === 1).length, 1, path);
+    levels.forEach((level, i) => assert.ok(level <= (levels[i - 1] ?? 0) + 1, path + ' skips to h' + level));
+    for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+      for (const attr of ['width', 'height']) assert.match(img, new RegExp(' ' + attr + '="[1-9][0-9]*"'), path);
+      assert.match(img, /\salt="/, path);
+      if (img.includes('/pictogram-blue.webp') && path !== 'index.html') {
+        assert.match(img, /loading="lazy"/, path);
+      }
+      if (img.includes('fetchpriority="high"')) assert.doesNotMatch(img, /loading="lazy"/, path);
+    }
+  }
+});

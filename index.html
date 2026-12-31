@@ -92,7 +92,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="home-v2.css?v=2026122401">
+    <link rel="stylesheet" href="home-v2.css?v=2026123101">
     <link rel="stylesheet" href="/memberships.css?v=2026121602">
     <link rel="stylesheet" href="/product-film.css?v=2026121601">
     <script defer src="/product-film.js?v=2026121602"></script>
@@ -417,7 +417,7 @@
 
 <header class="nav" id="nav">
 <div class="fraud-notice" role="note"><div class="w"><p><strong>Avviso:</strong> gli addebiti da 31&nbsp;€ con la dicitura «NIUEXA.AI» tramite Stripe non provengono da NIUEXA. <a href="/avviso-addebiti-non-autorizzati.html">Cosa fare</a></p></div></div>
-<div class="w">
+<nav class="w" aria-label="Navigazione principale">
 <a class="brand" href="/" aria-label="NIUEXA, home"><img src="/img/pictogram-blue.webp" width="34" height="34" alt="">NIUEXA</a>
 <a class="nav-directory" href="#site-directory">Menu</a>
 <ul class="menu" id="menu">
@@ -445,18 +445,18 @@
 </ul>
 <a class="pill dark cta" href="#contact">Richiedi una call</a>
 <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Apri il menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-</div>
+</nav>
 </header>
 
 <dialog class="mpanel" id="mpanel" aria-label="Menu">
 <div class="top"><a class="brand" href="/"><img src="/img/pictogram-blue.webp" width="80" height="80" loading="lazy" decoding="async" alt="">NIUEXA</a><button class="x" id="mclose" type="button" aria-label="Chiudi il menu">×</button></div>
 <a href="/">Home</a>
 <a href="/chi-siamo.html">Chi siamo</a>
-<h4>Soluzioni</h4>
+<p class="menu-label">Soluzioni</p>
 <a href="/consulting.html">Consulenza AI</a>
 <a href="/training.html">Formazione AI</a>
 <a href="/products.html">Prodotti AI</a>
-<h4>Risorse</h4>
+<p class="menu-label">Risorse</p>
 <a href="/research.html">Guide e articoli</a>
 <a href="/corsi-ai-in-pratica.html">Videocorsi AI</a>
 <a href="/ai-metric-contract.html">AI Metric Contract</a>
@@ -464,7 +464,7 @@
 <a href="/roi-calculator.html">Calcolatore ROI</a>
 <a href="/webinar-ai-aziende.html">Webinar AI</a>
 <a href="/eventi-ai-aziende/">Eventi</a>
-<h4>Altro</h4>
+<p class="menu-label">Altro</p>
 <a href="/contatti.html">Contatti</a>
 <a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a>
 <a href="/en/" hreflang="en" lang="en">English</a>
@@ -475,8 +475,8 @@
 <section class="hero" aria-labelledby="h1">
 <img src="/img/home/hero-1920.webp" srcset="/img/home/hero-960.webp 960w, /img/home/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" decoding="async" alt="Un relatore parla ai partecipanti seduti ai tavoli durante un incontro NIUEXA a Milano.">
 <div class="w">
-<h1 id="h1" class="rise">Portiamo l'AI dentro i processi della tua azienda.</h1>
-<p class="sub rise">Consulenza, formazione e prodotti AI per le PMI italiane. Partiamo da un processo, misuriamo quanto tempo costa oggi e lo automatizziamo sui sistemi che usi già.</p>
+<h1 id="h1" class="rise">Come può l’AI aiutare la tua azienda?</h1>
+<p class="sub rise">Niuexa aiuta le PMI italiane a ridurre il lavoro manuale con consulenza, formazione e prodotti AI. Partiamo da un’attività ripetitiva, come inserire ordini da email nel gestionale. Misuriamo tempi ed errori prima e dopo la prova per capire se conviene automatizzarla.</p>
 <div class="acts rise">
 <a class="pill light" href="#contact">Richiedi una call gratuita di 30 minuti</a>
 <a class="pill glass" href="#servizi">Vedi cosa facciamo</a>
@@ -496,7 +496,7 @@
 <section class="sec about" id="chi-siamo" aria-labelledby="ab-h">
 <div class="w">
 <p class="label">Chi siamo</p>
-<h2 id="ab-h" class="lead rise">Lavoriamo con le PMI su un processo alla volta. Lo misuriamo, lo automatizziamo, poi lo rimisuriamo insieme a te.</h2>
+<h2 id="ab-h" class="lead rise">Consulenti AI a Milano e Torino, al fianco delle PMI italiane.</h2>
 <ul class="proof">
 <li class="rise"><b>Dal 2012</b><span>Gregor Maric, CEO, si occupa di automazione dei processi</span></li>
 <li class="rise"><b>Milano e Torino</b><span>Consulenza AI in sede e da remoto</span></li>
@@ -547,7 +547,7 @@
 <!-- End AEO film -->
 <div class="aeo-choice">
 <h3>La tua azienda compare su ChatGPT?</h3>
-<p>Possiamo esaminare insieme le risposte e le fonti citate, oppure puoi fare una prima verifica in autonomia.</p>
+<p>Con AEO Analyzer puoi verificare quali marchi e fonti compaiono nelle risposte alle domande dei tuoi clienti. La demo usa dati simulati e una domanda sul caffè per la moka.</p>
 <div class="home-paths">
 <a class="pill dark" href="/consulenza-aeo-geo.html" data-track-cta="home_aeo_consulting">Consulenza AEO e GEO →</a>
 <a class="more" href="https://aeo.niuexa.ai/?lang=it" data-track-cta="home_aeo_self_service" target="_blank" rel="noopener">Apri AEO Analyzer ↗</a>
@@ -564,7 +564,7 @@
 
 <section class="sec method" id="metodo" aria-labelledby="me-h">
 <div class="w grid">
-<div><p class="label">Come lavoriamo</p><h2 id="me-h">Quattro passi, ognuno con un risultato che puoi controllare</h2><p class="intro">Non promettiamo percentuali di risparmio prima di iniziare. Le misuriamo sul tuo processo.</p></div>
+<div><p class="label">Come lavoriamo</p><h2 id="me-h">Quattro passi, ognuno con un risultato che puoi controllare</h2><p class="intro">Per decidere se estendere una prova, confrontiamo il tempo risparmiato con i costi del software, della manutenzione e dei controlli manuali.</p></div>
 <ol class="steps">
 <li class="rise"><div><h3>Misuriamo il processo com'è</h3><p>Quante pratiche, quanto tempo, quanti errori ed eccezioni. Questa è la base per giudicare il risultato.</p></div></li>
 <li class="rise"><div><h3>Progettiamo sui sistemi che usi già</h3><p>Niente cambi di gestionale. Decidiamo insieme dove serve il controllo di una persona.</p></div></li>
@@ -843,11 +843,11 @@
 <div class="w">
 <div class="ft">
 <div class="fb"><a class="brand" href="/" style="color:var(--ink)"><img src="/img/pictogram-blue.webp" width="80" height="80" loading="lazy" decoding="async" alt="">NIUEXA</a><p style="margin-top:14px">Consulenza, formazione e prodotti AI per le PMI italiane. Prima misuriamo il processo, poi lo automatizziamo.</p></div>
-<div><h4>Servizi</h4><ul><li><a href="/consulting.html">Consulenza AI</a></li><li><a href="/training.html">Formazione AI</a></li><li><a href="/products.html">Prodotti AI</a></li><li><a href="/consulenza-aeo-geo.html" data-track-cta="footer_aeo_consulting">Consulenza AEO e GEO</a></li><li><a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a></li></ul></div>
-<div><h4>Risorse</h4><ul><li><a href="/research.html">Guide e articoli</a></li><li><a href="/corsi-ai-in-pratica.html">Videocorsi AI</a></li><li><a href="/ai-metric-contract.html">AI Metric Contract</a></li><li><a href="/ai-outcome-budget.html">AI Outcome Budget</a></li><li><a href="/roi-calculator.html">Calcolatore ROI</a></li><li><a href="/eventi-ai-aziende/">Eventi</a></li></ul></div>
-<div><h4>Azienda</h4><ul><li><a href="/chi-siamo.html">Chi siamo</a></li><li><a href="/riconoscimenti.html">Riconoscimenti</a></li><li><a href="/rassegna-stampa.html">Rassegna stampa</a></li><li><a href="/contatti.html">Contatti</a></li><li><a href="/ufficio-milano.html">Ufficio di Milano</a></li><li><a href="/sede-torino.html">Sede di Torino</a></li><li><a href="#contact">Raccontaci la tua esigenza</a></li></ul></div>
-<div><h4>Social</h4><ul><li><a href="https://linkedin.com/company/niuexa" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@NiuexaChampion" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/niuexa.ai/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-<div><h4>Legale</h4><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/cookie-policy.html">Cookie Policy</a></li><li><a href="/terms-of-service.html">Termini di Servizio</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
+<div><h2>Servizi</h2><ul><li><a href="/consulting.html">Consulenza AI</a></li><li><a href="/training.html">Formazione AI</a></li><li><a href="/products.html">Prodotti AI</a></li><li><a href="/consulenza-aeo-geo.html" data-track-cta="footer_aeo_consulting">Consulenza AEO e GEO</a></li><li><a href="https://aeo.niuexa.ai" target="_blank" rel="noopener">Piattaforma AEO ↗</a></li></ul></div>
+<div><h2>Risorse</h2><ul><li><a href="/research.html">Guide e articoli</a></li><li><a href="/corsi-ai-in-pratica.html">Videocorsi AI</a></li><li><a href="/ai-metric-contract.html">AI Metric Contract</a></li><li><a href="/ai-outcome-budget.html">AI Outcome Budget</a></li><li><a href="/roi-calculator.html">Calcolatore ROI</a></li><li><a href="/eventi-ai-aziende/">Eventi</a></li></ul></div>
+<div><h2>Azienda</h2><ul><li><a href="/chi-siamo.html">Chi siamo</a></li><li><a href="/riconoscimenti.html">Riconoscimenti</a></li><li><a href="/rassegna-stampa.html">Rassegna stampa</a></li><li><a href="/contatti.html">Contatti</a></li><li><a href="/ufficio-milano.html">Ufficio di Milano</a></li><li><a href="/sede-torino.html">Sede di Torino</a></li><li><a href="#contact">Raccontaci la tua esigenza</a></li></ul></div>
+<div><h2>Social</h2><ul><li><a href="https://linkedin.com/company/niuexa" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@NiuexaChampion" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/niuexa.ai/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+<div><h2>Legale</h2><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/cookie-policy.html">Cookie Policy</a></li><li><a href="/terms-of-service.html">Termini di Servizio</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
 </div>
 <div class="legal"><span>© 2024-2026 Niuexa. Tutti i diritti riservati.</span><span>NIUEXA S.R.L. · P.IVA e C.F. 13489560014 · REA TO-1366737 · Startup innovativa dal 4 settembre 2026<br>Sede legale: Via Vittorio Andreis 18, 10152 Torino · Ufficio: Via Rutilia 10, 20141 Milano</span></div>
 </div>

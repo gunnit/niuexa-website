@@ -1,10 +1,10 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
-export const catalogUpdated = '2026-12-24';
+export const catalogUpdated = '2026-12-31';
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',
-    description: 'Scopri se gli assistenti AI citano il tuo marchio quando i clienti cercano un prodotto. Confronta le risposte e individua le domande a cui i tuoi contenuti non rispondono ancora.',
+    description: 'AEO Analyzer confronta le risposte degli assistenti AI alle domande dei clienti. Mostra quando compare il tuo marchio e quali fonti vengono citate. Nella demo, il team usa una domanda sulla macinatura del caffè per progettare una guida.',
     links: [['Apri AEO Analyzer', 'https://aeo.niuexa.ai/?lang=it'], ['Richiedi l’analisi', '/consulenza-aeo-geo.html']],
     clip: 'aeo-analyzer', seconds: 40, title: 'AEO Analyzer e la domanda sul caffè per la moka',
     summary: 'Una domanda sul caffè per la moka diventa un brief per una guida. AEO Analyzer confronta le citazioni del marchio in cinque assistenti AI. Dati simulati.',
@@ -16,7 +16,7 @@ export const products = [
   },
   {
     id: 'chataziendale', name: 'ChatAziendale', category: 'Assistenza clienti',
-    description: 'Il chatbot risponde sul tuo sito usando le pagine e i documenti che hai scelto. Chi scrive può aprire la fonte e leggere il passaggio da cui arriva la risposta.',
+    description: 'ChatAziendale risponde sul tuo sito usando le pagine e i documenti che hai scelto. Se un ospite chiede dove lasciare la valigia dopo il check-out, il chatbot indica la regola dell’hotel e mostra il passaggio della guida da cui l’ha ricavata.',
     links: [['Scopri ChatAziendale', '/chat-aziendale.html'], ['Prova la piattaforma', 'https://chataziendale.it/']],
     clip: 'chataziendale', seconds: 22, title: 'ChatAziendale e la valigia dopo il check-out',
     summary: 'Un ospite vuole lasciare la valigia dopo il check-out. ChatAziendale trova la regola nella guida dell’hotel e indica il passaggio nel PDF.',
@@ -66,7 +66,7 @@ export const products = [
   },
   {
     id: 'marketing-agent', name: 'Agente Marketing AI', short: 'Marketing', category: 'Contenuti e campagne',
-    description: 'Da un unico brief, l’agente prepara bozze diverse per il blog, la newsletter e i social. Il team controlla i contenuti, li adatta al tono del marchio e decide cosa pubblicare.',
+    description: 'L’Agente Marketing AI trasforma le indicazioni per il lancio di un prodotto in bozze per il blog, la newsletter e i social. Il team adatta i testi al tono del marchio e decide quali pubblicare.',
     links: [['Scopri l’agente', '/landing-marketing-agent.html'], ['Guarda il corso', '/corso-ai-marketing-agent.html']],
     clip: 'marketing', revision: 2, seconds: 32, title: 'Agente Marketing AI, da un brief a tre bozze',
     summary: 'Come si lancia una nuova aranciata? Da un brief l’Agente Marketing AI prepara tre bozze per blog, newsletter e social. Il team le rilegge e le approva.',
@@ -79,7 +79,7 @@ export const products = [
   {
     id: 'retail-intelligence', name: 'Retail Intelligence', short: 'Retail', category: 'Moda e accessori · Progetto pilota',
     guide: '/retail-intelligence.html', watchUpdated: '2026-12-17',
-    description: 'Quali borse o scarpe rischiano di restare in magazzino? Questo modulo dell’Agente Marketing AI analizza scorte, vendite e fonti citate da ChatGPT, Gemini e Perplexity. Crea e pubblica in automatico guide basate sul tuo catalogo, poi verifica se le risposte citano il tuo sito.',
+    description: 'Retail Intelligence è un modulo pilota dell’Agente Marketing AI per la moda. Confronta scorte, vendite e fonti citate da ChatGPT, Gemini e Perplexity. Pubblica guide basate sul catalogo quando superano i controlli concordati con il negozio, poi verifica se gli assistenti citano il sito.',
     links: [['Richiedi una demo', '/landing-marketing-agent.html#demo'], ['Scopri l’Agente Marketing AI', '/landing-marketing-agent.html']],
     clip: 'retail-intelligence', seconds: 76, title: 'Retail Intelligence, 84 borse da vendere in 6 settimane',
     summary: 'Con dati simulati, segui la boutique Via Nove dalle scorte di fine stagione alla pubblicazione di una guida e alla verifica delle citazioni nelle risposte AI.',
@@ -93,7 +93,7 @@ export const products = [
   },
   {
     id: 'sales-agent', name: 'Agente Vendite AI', short: 'Vendite', category: 'Gestione dei contatti commerciali',
-    description: 'L’agente ordina le richieste in base alle priorità del team commerciale. Raccoglie i dettagli nel CRM e propone una risposta che il venditore può modificare prima dell’invio.',
+    description: 'L’Agente Vendite AI ordina le richieste per priorità e segnala nel CRM quali dati mancano per preparare un preventivo. Se un rivenditore chiede dodici biciclette senza indicare le taglie, l’agente propone una domanda che il commerciale può modificare prima dell’invio.',
     links: [['Scopri l’agente', '/landing-sales-agent.html'], ['Richiedi una demo', '/landing-sales-agent.html#demo']],
     clip: 'vendite', revision: 2, seconds: 32, title: 'Agente Vendite AI, un preventivo per 12 bici',
     summary: 'Un rivenditore chiede un preventivo per 12 bici da corsa entro domani. L’Agente Vendite AI nota che mancano le taglie e prepara una domanda per il cliente.',
@@ -105,7 +105,7 @@ export const products = [
   },
   {
     id: 'voice-agent', name: 'Agente Vocale AI', short: 'Voce', category: 'Assistenza telefonica',
-    description: 'L’agente risponde al telefono, raccoglie la richiesta e prepara le modifiche a ordini o appuntamenti. Una persona le conferma prima che entrino nel CRM o nel gestionale.',
+    description: 'L’Agente Vocale AI risponde alle chiamate e prepara le modifiche a ordini o appuntamenti. Se un cliente chiede di spostare una prenotazione, un operatore verifica e conferma il nuovo orario prima che il sistema aggiorni il CRM.',
     links: [['Scopri l’agente', '/landing-voice-agent.html'], ['Richiedi una demo', '/landing-voice-agent.html#demo']],
     clip: 'voce', revision: 2, seconds: 32, title: 'Agente Vocale AI, come spostare una prenotazione',
     summary: 'Il treno è in ritardo. Un cliente telefona al ristorante per spostare la cena. L’Agente Vocale AI prepara la modifica e un operatore conferma il nuovo orario.',
