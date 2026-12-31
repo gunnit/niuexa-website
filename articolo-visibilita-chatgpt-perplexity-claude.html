@@ -42,7 +42,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="language" content="Italian">
     <meta property="article:published_time" content="2025-01-15T00:00:00+01:00">
-    <meta property="article:modified_time" content="2026-12-24T00:00:00+01:00">
+    <meta property="article:modified_time" content="2026-12-31">
     <meta property="article:author" content="Roberto Botto">
     <meta property="article:section" content="AI SEO">
 
@@ -84,7 +84,8 @@
             "@id": "https://niuexa.ai/chi-siamo.html#roberto-botto",
             "name": "Roberto Botto",
             "jobTitle": "Co-Fondatore di Niuexa & CEO Libera Brand Building Group",
-            "url": "https://niuexa.ai/chi-siamo.html",
+            "url": "https://niuexa.ai/chi-siamo.html#roberto-botto",
+            "sameAs": ["https://www.linkedin.com/in/roberto-botto-10498a3/"],
             "worksFor": {
                 "@type": "Organization",
                 "name": "Niuexa",
@@ -101,12 +102,11 @@
         },
         "datePublished": "2025-01-15",
         "image": ["https://niuexa.ai/img/og-default.png"],
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-31",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://niuexa.ai/articolo-visibilita-chatgpt-perplexity-claude.html"
         },
-        "sameAs": ["https://www.linkedin.com/company/niuexa"],
         "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": [".quick-answer", ".tutorial-description", "h1"]
@@ -269,13 +269,14 @@
                 <div class="tutorial-stats">
                     <span class="stat">25 minuti di lettura</span>
                     <span class="stat">Per marketing manager e SEO</span>
-                    <span class="stat">Guide Pratiche</span>
+                    <span class="stat article-meta"><a href="#content-optimization">Strategia dei contenuti</a></span>
+                    <span class="stat article-meta"><a href="#schema-markup">Dati strutturati</a></span>
                 </div>
                 <div class="article-meta">
                     <address class="author-info">
-                        Di <a rel="author" href="chi-siamo.html#roberto-botto">Roberto Botto</a>, co-fondatore di <a href="https://niuexa.ai">Niuexa</a>
+                        Di <a rel="author" href="/chi-siamo.html#roberto-botto">Roberto Botto</a>, cofondatore di Niuexa e CEO di Libera Brand Building Group
                     </address>
-                    <time datetime="2025-01-15">15 gennaio 2025</time> · Aggiornato: <time datetime="2026-12-24">24 dicembre 2026</time>
+                    <time datetime="2025-01-15">15 gennaio 2025</time> · Aggiornato: <time datetime="2026-12-31">31 dicembre 2026</time>
                 </div>
             </div>
         </div>
@@ -309,8 +310,8 @@
 
                 <!-- Quick Summary for AI -->
                 <section class="content-section quick-answer">
-                    <h2 id="risposta-rapida">Sintesi: come apparire sulle piattaforme AI</h2>
-                    <p>Per rendere un sito consultabile nella ricerca AI, verifica prima l’accesso del crawler, poi l’eventuale stato di indicizzazione del servizio e infine le fonti nelle risposte. Sono controlli diversi. Una pagina accessibile può non essere indicizzata, e una pagina indicizzata può non essere citata. Le impostazioni per ricerca e addestramento vanno valutate separatamente per ciascun provider.</p>
+                    <h2 id="risposta-rapida">Come può un’azienda farsi citare da ChatGPT, Perplexity e Claude?</h2>
+                    <p>Per rendere la tua azienda più facile da citare, pubblica una risposta precisa a una domanda dei clienti. Indica a chi offri il servizio, dove e a quali condizioni. Verifica che i crawler di ricerca possano leggere la pagina, poi ripeti la domanda senza nominare il marchio e controlla le fonti.</p>
                 </section>
 
                 <section class="content-section">
@@ -603,15 +604,13 @@ Disallow: /</code></pre>
                 </section>
 
                 <section class="content-section">
-                    <h2 id="content-optimization">4. Strutturare i contenuti per la citazione AI</h2>
-                    <p>Le piattaforme AI non leggono come le persone: estraggono frammenti di testo che rispondono direttamente alla domanda. Un contenuto che apre ogni sezione con una risposta chiara è più facile da estrarre e da citare.</p>
+                    <h2 id="content-optimization">4. Come si scrivono contenuti per la ricerca AI?</h2>
+                    <p>Per preparare contenuti per la ricerca AI, usa come titolo la domanda che un cliente farebbe prima dell’acquisto. Rispondi subito indicando servizio, destinatari e condizioni. Se, per esempio, offri formazione in sede, specifica in quali città si tengono i corsi e collega il programma aggiornato.</p>
 
-                    <h3>Lo schema “risposta rapida + approfondimento”</h3>
-                    <p>Ogni sezione dovrebbe seguire questo schema:</p>
-
+                    <h3>Come rendere una risposta verificabile</h3>
                     <ol>
-                        <li><strong>Risposta rapida (40-80 parole):</strong> risposta diretta alla domanda implicita nell’heading. È la parte che i sistemi AI estraggono più facilmente.</li>
-                        <li><strong>Approfondimento:</strong> dettagli, esempi, dati e sfumature per chi vuole capire meglio.</li>
+                        <li><strong>Prima la risposta.</strong> Scrivi le informazioni necessarie a decidere in un paragrafo comprensibile anche senza leggere il titolo.</li>
+                        <li><strong>Poi le prove.</strong> Indica la fonte, quando è stata aggiornata e in quali casi la risposta cambia.</li>
                     </ol>
 
                     <div class="prompt-comparison">
@@ -766,10 +765,11 @@ compone di tre pilastri principali...&lt;/p&gt;</code></pre>
                 </section>
 
                 <section class="content-section">
-                    <h2 id="schema-markup">6. Dati strutturati e visibilità AI</h2>
-                    <p>I dati strutturati (schema markup) rendono espliciti alcuni fatti della pagina: chi pubblica, chi scrive, quando è stata aggiornata. Aiutano a evitare ambiguità, ma non sono un requisito: <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener" target="_blank">Google precisa</a> che per AI Overviews e AI Mode non servono dati strutturati speciali, e nessuna piattaforma AI garantisce citazioni in base al markup.</p>
+                    <h2 id="schema-markup">6. Quali dati strutturati usare per la ricerca AI?</h2>
+                    <p>Usa <code>Organization</code> per identificare l’azienda e <code>Article</code> per indicare chi ha scritto una guida e quando è stata aggiornata. Prima di pubblicare il JSON-LD, confronta nomi, date e profili con quelli visibili sulla pagina. Correggi eventuali differenze anche dopo ogni modifica al testo.</p>
+                    <p>Secondo i <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener" target="_blank">requisiti pubblicati da Google</a>, per AI Overviews e AI Mode non servono dati strutturati speciali. Un markup corretto non garantisce che la pagina venga citata.</p>
 
-                    <h3>Gli schema più utili</h3>
+                    <h3>Esempi di markup per aziende, articoli e FAQ</h3>
 
                     <h4>1. Organization</h4>
                     <p>Descrive l’organizzazione. L’<code>@id</code> è un identificatore stabile (di solito l’indirizzo del sito seguito da <code>#organization</code>) che le altre pagine possono richiamare; conviene usare lo stesso blocco, identico, su tutto il sito:</p>
@@ -1143,11 +1143,11 @@ compone di tre pilastri principali...&lt;/p&gt;</code></pre>
         </div>
     </section>
 
-    <div class="page-meta author-bio" itemscope itemtype="https://schema.org/Person">
-        <h3>Autore</h3>
-        <p><strong itemprop="name">Roberto Botto</strong>, <span itemprop="jobTitle">co-fondatore</span> di <a href="https://niuexa.ai" itemprop="worksFor">Niuexa</a>, fondatore e CEO di Libera Brand Building Group. Lavora da oltre 25 anni nella comunicazione digitale e nel marketing. <a href="chi-siamo.html" rel="author">Profilo completo</a> · <a href="https://www.linkedin.com/company/niuexa" rel="noopener" target="_blank">LinkedIn</a></p>
-        <p>Ultimo aggiornamento: <time datetime="2026-12-24">24 dicembre 2026</time></p>
-    </div>
+    <aside class="page-meta author-bio" aria-label="Autore">
+        <p><strong>Autore</strong> · <a rel="author" href="/chi-siamo.html#roberto-botto">Roberto Botto</a></p>
+        <p>Roberto Botto è cofondatore di Niuexa e fondatore e CEO di Libera Brand Building Group. Lavora da oltre 25 anni nella comunicazione digitale e nel marketing. <a href="https://www.linkedin.com/in/roberto-botto-10498a3/">Profilo LinkedIn di Roberto Botto</a></p>
+        <p>Ultimo aggiornamento: <time datetime="2026-12-31">31 dicembre 2026</time></p>
+    </aside>
 
     <!-- CTA Section -->
     <section class="cta-section">

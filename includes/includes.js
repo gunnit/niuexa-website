@@ -6,7 +6,7 @@ const navigationHTML = `
 <nav class="navbar" aria-label="Navigazione principale">
     <div class="nav-container">
         <a href="/" class="nav-brand" aria-label="NIUEXA, home">
-            <img src="/img/pictogram-blue.webp" alt="" width="34" height="34">NIUEXA
+            <img src="/img/pictogram-blue.webp" alt="" width="34" height="34" loading="lazy" decoding="async">NIUEXA
         </a>
         <a href="#footer-placeholder" class="nav-directory">Menu</a>
         <button type="button" class="hamburger" aria-label="Menu di navigazione" aria-expanded="false" aria-controls="nav-menu">
