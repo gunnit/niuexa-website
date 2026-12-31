@@ -88,7 +88,7 @@
         .storia-world-wrap { position: relative; }
 
         /* Phones and touch tablets skip the film entirely and get the standard
-           chi-siamo article, which is the markup below this wrapper. No native
+           chi-siamo article, which starts above this wrapper. No native
            9:16 chain was rendered, so a portrait screen would centre-crop the
            16:9 clips to roughly their middle quarter while scrubbing ~29MB of
            1080p on a phone decoder. Done in CSS as well as JS
@@ -150,9 +150,12 @@
             pointer-events: none;
         }
 
-        /* Hand off from the film to the written page: keep its own gradient,
-           just make sure it stacks above the world's fixed layers mid-transition. */
-        .about-hero { position: relative; z-index: 2; }
+        .about-hero[hidden] { display: none; }
+        #storia-world .sw-copy:first-child .sw-copy__body { max-width: 48ch; }
+        @media (max-height: 760px) {
+            #storia-world .sw-copy:first-child .sw-copy__title { font-size: 2.25rem; }
+            #storia-world .sw-copy:first-child .sw-copy__body { font-size: 1rem; line-height: 1.45; }
+        }
 
     </style>
 
@@ -273,11 +276,6 @@
 
     <main id="main-content">
 
-    <!-- La Nostra Storia — scroll-scrubbed camera flight (see chi-siamo-world.js) -->
-    <div class="storia-world-wrap">
-        <div id="storia-world"></div>
-    </div>
-
     <!-- Hero Section -->
     <section class="about-hero">
         <div class="container">
@@ -288,10 +286,15 @@
         </div>
     </section>
 
+    <!-- La Nostra Storia — scroll-scrubbed camera flight (see chi-siamo-world.js) -->
+    <div class="storia-world-wrap">
+        <div id="storia-world"></div>
+    </div>
+
     <!-- Co-Founders Section -->
     <section class="ceo-section">
         <div class="container">
-            <h2 class="section-title">I fondatori</h2>
+            <h2 class="section-title" id="fondatori">I fondatori</h2>
             
             <!-- Gregor Maric -->
             <div class="ceo-content">
@@ -602,7 +605,7 @@
     <div id="footer-placeholder"></div>
 
     <script src="scroll-world.js?v=20261009"></script>
-    <script src="chi-siamo-world.js?v=2026102902"></script>
+    <script src="chi-siamo-world.js?v=2026123101"></script>
     <script src="/deferred-video.js?v=20261218" defer></script>
     <script src="script.js?v=2026103001"></script>
     <script src="includes/includes.js?v=2026102902"></script>
