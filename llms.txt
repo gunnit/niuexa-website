@@ -87,6 +87,8 @@
 - [Research hub](https://niuexa.ai/research.html): All Italian guides, frameworks and the tutorial, free and without registration
 
 ## Articles: AI Consulting & Business Strategy (Italian)
+- [Come gestire un sollecito via email senza duplicare il preventivo nel CRM](https://niuexa.ai/articolo-sollecito-preventivo-crm.html)
+- [Chi approva lo sconto quando un agente AI prepara il preventivo?](https://niuexa.ai/articolo-richiesta-sconto-ai.html)
 - [Come preparare un preventivo con l’AI se il cliente non ha dato tutti i dati](https://niuexa.ai/articolo-preventivo-ai-dati-mancanti.html)
 - [Quanto tempo fa risparmiare l’AI in ufficio? Fai la prova su 40 ordini](https://niuexa.ai/articolo-tempo-risparmiato-ai.html)
 - [Consulenza AI in Italia: Come Scegliere il Partner Giusto](https://niuexa.ai/articolo-consulenza-ai-italia.html): Guide to choosing an AI consulting partner in Italy, comparing Big 4 firms, system integrators and boutique specialists
