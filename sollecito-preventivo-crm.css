@@ -1,0 +1,63 @@
+.crm-prova {
+  --crm-teal: #076660;
+  --crm-rule: #c4d9d9;
+  padding: clamp(14px, 3vw, 26px);
+  margin: 1.5rem 0;
+  background: #f3f8f8;
+  border: 1px solid var(--crm-rule);
+  border-radius: 16px;
+  color: #14324a;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 112px;
+}
+.crm-messaggio {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1em;
+  padding: .8em 0;
+  border-bottom: 1px solid var(--crm-rule);
+}
+.crm-messaggio:first-child { padding-top: 0; }
+.crm-messaggio strong { color: var(--crm-teal); }
+.crm-messaggio span { display: block; font-size: .83em; font-weight: 500; color: #456177; }
+.crm-riepilogo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1rem 0;
+  text-align: center;
+  font-size: .93rem;
+}
+.crm-riepilogo div { padding: .15rem .4rem; }
+.crm-riepilogo div + div { border-left: 1px solid var(--crm-rule); }
+.crm-riepilogo strong { display: block; font-size: 1.65rem; color: var(--crm-teal); }
+.crm-riepilogo #crm-verifica { color: #934006; }
+.crm-azioni { display: flex; flex-wrap: wrap; gap: .6rem; }
+.crm-prova button {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--crm-teal);
+  background: #fff;
+  border: 1px solid var(--crm-teal);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.crm-prova #crm-elabora:enabled, .crm-prova #crm-ripeti:enabled {
+  background: var(--crm-teal);
+  color: white;
+}
+.crm-prova button:enabled:hover { text-decoration: underline; text-underline-offset: .2em; }
+.crm-prova button:disabled { background: #e6eeee; color: #47656c; border-color: var(--crm-rule); cursor: default; }
+.crm-prova button:focus-visible { outline: 3px solid #944305; outline-offset: 3px; }
+#crm-esito { margin-top: 1rem; font-weight: 600; }
+#crm-telefonata { margin-top: .75rem; border-left: 3px solid #b75619; padding-left: 1rem; }
+#crm-chiarisci { display: block; margin-top: .6rem; }
+.crm-prova small { display: block; margin-top: 1rem; color: #456177; font-size: .9rem; }
+@media (max-width: 600px) {
+  .crm-messaggio { gap: .6em; }
+  .crm-riepilogo div { display: flex; flex-direction: column; justify-content: space-between; }
+  .crm-azioni button { flex: 1 1 100%; }
+}

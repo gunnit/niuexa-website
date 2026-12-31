@@ -5,14 +5,14 @@ import vm from 'node:vm';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 
-test('the quote guide and time demo are linked, indexed and described in the article list', () => {
+test('all four business exercises are linked, indexed and described in the article list', () => {
   const home = read('index.html');
   assert.match(home, /href="\/consulenza-aeo-geo.html" data-track-cta="home_aeo_consulting"/);
   assert.match(home, /href="https:\/\/aeo.niuexa.ai\/\?lang=it" data-track-cta="home_aeo_self_service"/);
   const cards = read('research.html');
   const collection = Array.from(cards.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), m=>JSON.parse(m[1])).find(x=>x.mainEntity?.itemListElement).mainEntity;
   assert.equal(collection.numberOfItems, collection.itemListElement.length);
-  for(const slug of ['preventivo-ai-dati-mancanti', 'tempo-risparmiato-ai']) {
+  for(const slug of ['preventivo-ai-dati-mancanti', 'tempo-risparmiato-ai', 'sollecito-preventivo-crm', 'richiesta-sconto-ai']) {
     const file = 'articolo-' + slug + '.html';
     const url = 'https://niuexa.ai/' + file;
     assert(home.includes('href="/' + file + '"'));
@@ -20,7 +20,21 @@ test('the quote guide and time demo are linked, indexed and described in the art
     assert.equal(collection.itemListElement.filter(x=>x.url===url).length,1);
     assert(read(file).includes('rel="canonical" href="' + url + '"'));
     assert(read('sitemap.xml').includes('<loc>' + url + '</loc>'));
+    assert(read('llms.txt').includes('(' + url + ')'));
+    assert(read('llm.txt').includes('(' + url + ')'));
   }
+});
+
+test('the sales and Gemini lessons send readers to working exercises and approval rules', () => {
+  const sales = read('corso-agenti-ai-vendite.html');
+  const gemini = read('corso-gemini-in-pratica.html');
+  const discount = read('articolo-richiesta-sconto-ai.html');
+  assert(sales.includes('/articolo-sollecito-preventivo-crm.html#simulatore'));
+  assert(sales.includes('/articolo-richiesta-sconto-ai.html'));
+  assert(gemini.includes('/articolo-richiesta-sconto-ai.html#la-quantita-cambia-mentre-aspetti-la-risposta'));
+  assert(discount.includes('id="la-quantita-cambia-mentre-aspetti-la-risposta"'));
+  assert(discount.includes('1.850 €') && discount.includes('1.170 euro'));
+  assert(discount.includes('una sola trattativa, due versioni e zero offerte pronte per l’invio'));
 });
 
 test('time demo includes review, reset and the cost of exceptions above break-even', () => {
