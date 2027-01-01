@@ -54,3 +54,17 @@ test('homepage images reserve space and published social images are not the smal
     }
   }
 });
+
+test('breadcrumbs on the service, event and legal pages lead to the canonical page', () => {
+  for (const path of ['terms-of-service.html', 'consulenza-aeo-geo.html', 'eventi-ai-aziende/index.html']) {
+    const html = readFileSync(new URL(path, root), 'utf8');
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json)).flatMap(node => node['@graph'] || node);
+    const page = nodes.find(node => node['@type'] === 'WebPage');
+    assert.equal(page.url, canonical, path);
+    assert.equal(page.breadcrumb['@type'], 'BreadcrumbList', path);
+    assert.deepEqual(page.breadcrumb.itemListElement.map(item => [item.position, item.item]), [[1, 'https://niuexa.ai/'], [2, canonical]], path);
+    assert.match(html, /<nav\b[^>]*aria-label="Percorso"/, path);
+  }
+});
