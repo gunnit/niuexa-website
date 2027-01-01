@@ -139,7 +139,8 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .hero{position:relative;min-height:min(84vh,780px);display:flex;align-items:flex-end;color:#fff;background:#091620;border-radius:0 0 18px 18px;overflow:hidden}
 /* The speaker is 37% across the photo. Keep him at two thirds of the hero,
    with the nearest attendee beyond the right edge, even on tall tablets. */
-.hero>img{
+.hero-photo{position:absolute;inset:0;margin:0}
+.hero-photo img{
   position:absolute;top:0;left:29%;width:101%;max-width:none;height:100%;
   object-fit:cover;object-position:37% 49%;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 27%);
@@ -177,6 +178,7 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .people{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;margin-top:72px;background:var(--card);border-radius:18px;padding:24px;box-shadow:0 0 0 1px var(--rule)}
 .people img{width:200px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
 .people q{display:block;font:400 clamp(20px,2vw,26px)/1.35 'Space Grotesk',sans-serif;quotes:none;max-width:40ch;margin-bottom:14px}
+.people .profile-source{margin:12px 0 0;font-size:15px;color:var(--mut)}
 .people .who{color:var(--mut);font-size:15px;margin-bottom:16px}
 
 /* SERVICES */
@@ -219,7 +221,8 @@ button[aria-expanded=true] .chev{transform:rotate(180deg)}
 /* EVENTS: dark chapter */
 .events{background:var(--stage);color:#fff;border-radius:18px;margin:0 clamp(0px,1.2vw,16px)}
 .gal{display:grid;grid-template-columns:1.5fr .8fr 1.1fr .8fr;gap:14px;height:clamp(240px,30vw,400px)}
-.gal figure{margin:0;border-radius:14px;overflow:hidden;background:#1a3346}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:32px 14px 12px;color:#fff;font-size:15px;line-height:1.35;background:linear-gradient(transparent,rgba(9,22,32,.9) 65%)}
+.gal figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#1a3346}
 .gal img{width:100%;height:100%;object-fit:cover}
 .ev{display:grid;grid-template-columns:1fr minmax(0,440px);gap:40px;margin-top:48px;align-items:start}
 .ev h2{font-size:clamp(30px,3.4vw,46px);font-weight:400}
@@ -255,8 +258,8 @@ details{border-top:1px solid var(--rule)}
 details:last-child{border-bottom:1px solid var(--rule)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:500 19px/1.35 'Space Grotesk',sans-serif}
 summary::-webkit-details-marker{display:none}
-summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-style:normal;transition:transform .2s}
-details[open] summary i{transform:rotate(45deg)}
+summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
 details p{color:#33495a;max-width:62ch;margin:0 0 22px}
 
 /* CLOSE: invitation over the room */
@@ -289,7 +292,7 @@ footer{padding:72px 0 40px;font-size:15px}
 .ft ul{list-style:none;margin:0;padding:0}
 .ft li{margin-bottom:9px}
 .ft a{color:#33495a;text-decoration:none}.ft a:hover{color:var(--tealtxt);text-decoration:underline}
-.legal{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);color:var(--mut);font-size:13px;line-height:1.7;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.legal{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);color:var(--mut);font-size:14px;line-height:1.7;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 
 /* The document is readable before scripts load, including in the first frame. */
@@ -306,7 +309,7 @@ footer{padding:72px 0 40px;font-size:15px}
 }
 @media(max-width:700px){
   .hero{min-height:min(88vh,780px);background:#091923}
-  .hero>img{left:-6%;width:148%;height:50%;object-position:46% 55%;-webkit-mask-image:none;mask-image:none}
+  .hero-photo img{left:-6%;width:148%;height:50%;object-position:46% 55%;-webkit-mask-image:none;mask-image:none}
   .hero::before{background:linear-gradient(180deg,rgba(9,25,35,.85),rgba(9,25,35,.05) 12%,rgba(9,25,35,.08) 21%,rgba(9,25,35,.82) 33%,#091923 49%)}
   .hero .w{padding-top:max(220px,calc(var(--header-height,150px) + 70px));padding-bottom:42px}
   .hero .cap{display:none}

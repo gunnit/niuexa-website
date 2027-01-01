@@ -121,7 +121,7 @@ const footerHTML = `
         </div>
         <div class="footer-bottom">
             <div class="footer-bottom-content">
-                <p class="footer-copyright">&copy; 2024-2026 Niuexa. Tutti i diritti riservati.</p>
+                <p class="footer-copyright">&copy; 2024-2027 Niuexa. Tutti i diritti riservati.</p>
                 <p class="footer-company">NIUEXA S.R.L. · P.IVA e C.F. 13489560014 · REA TO-1366737 · Startup innovativa dal 4 settembre 2026<br>Sede legale: Via Vittorio Andreis 18, 10152 Torino · Ufficio: Via Rutilia 10, 20141 Milano</p>
             </div>
         </div>

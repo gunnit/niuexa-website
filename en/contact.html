@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="style" href="/contatti.css?v=20261005">
 
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -84,7 +85,7 @@
         "name": "Contact - Niuexa",
         "description": "Contact Niuexa by form or email to discuss one business process in a free 30-minute call. We reply within 24 working hours and work in English and Italian.",
         "inLanguage": "en",
-        "dateModified": "2026-12-31",
+        "dateModified": "2027-01-01",
         "isPartOf": {"@id": "https://niuexa.ai/#website"},
         "about": {"@id": "https://niuexa.ai/#organization"},
         "mainEntity": {"@id": "https://niuexa.ai/#organization"}
@@ -102,7 +103,7 @@
                 "name": "How long does it take to get a reply?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "We reply within 24 working hours of your request, to set up the first call at a time that suits you."
+                    "text": "Niuexa replies within 24 working hours to arrange a free 30-minute call. Include two possible times and your time zone in the message. If you need live captions, a written exchange or another accommodation, tell us what would help when you get in touch."
                 }
             },
             {
@@ -118,7 +119,7 @@
                 "name": "Do you work with small and medium-sized businesses?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes, we work mostly with Italian SMEs, one process at a time and on the systems the company already uses. The industry matters less than the process: volumes, regularity and exceptions decide whether automation makes sense."
+                    "text": "Yes. Niuexa works mainly with small and medium-sized businesses in Italy. We look at how often your team repeats a task, how long each case takes and how often someone needs to make a judgement. Those figures help us decide whether to test automation."
                 }
             },
             {
@@ -126,7 +127,7 @@
                 "name": "Where do you operate?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "We work across Italy from our registered office in Turin and our office in Milan. The first call and much of the work can be done remotely."
+                    "text": "Niuexa works across Italy from its registered office in Turin and its Milan office. You can join the first call remotely in English or Italian. Invite someone who handles the task every day and can explain what happens when a case needs special attention."
                 }
             }
         ]
@@ -178,7 +179,7 @@
                 <div class="form-column" id="form-column">
                     <div class="form-header">
                         <h2>Request a first call</h2>
-                        <p>A short example is enough. Leave out customer names, confidential documents and login details.</p>
+                        <p>Enter your name, work email and company, then pick an area of interest. Describe one task in the message. Leave out customer names, confidential documents and login details. Your phone number, role, budget and subscription to updates are optional.</p>
                     </div>
 
                     <form action="https://api.web3forms.com/submit" data-enquiry-type="project_enquiry" method="POST" class="contact-form" accept-charset="UTF-8">
@@ -301,7 +302,7 @@
                                 <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                                 <div>
                                     <h4>Decide on a next step</h4>
-                                    <p>If you choose to explore a pilot, Niuexa provides a written quote after analysing the work. <a href="/en/gregor-maric.html">Gregor Maric</a>, Niuexa’s CEO and co-founder, leads our automation projects.</p>
+                                    <p>If you want a pilot, we’ll identify what still needs checking before we can quote a price and propose a schedule. Niuexa provides a written quote after analysing the work. <a href="/en/gregor-maric.html">Gregor Maric</a>, Niuexa’s CEO and co-founder, leads our automation projects.</p>
                                 </div>
                             </li>
                         </ul>
@@ -309,24 +310,31 @@
 
                     <div class="office-cards">
                         <h3>Our offices</h3>
-                        <div class="office-card">
+                        <figure class="office-card">
                             <img src="/img/ufficio-milano-400.webp" alt="Niuexa office in Milan, Via Rutilia 10" class="office-image" width="400" height="267" loading="lazy" decoding="async">
-                            <div class="office-info">
+                            <figcaption class="office-info">
                                 <h4>Milan</h4>
                                 <p>Office and venue of the Niuexa evenings<br>Via Rutilia 10, 20141 Milan</p>
-                            </div>
-                        </div>
-                        <div class="office-card">
+                            </figcaption>
+                        </figure>
+                        <figure class="office-card">
                             <img src="/img/ufficio-torino-400.webp" alt="Niuexa office in Turin, Via Vittorio Andreis 18" class="office-image" width="400" height="299" loading="lazy" decoding="async">
-                            <div class="office-info">
+                            <figcaption class="office-info">
                                 <h4>Turin</h4>
                                 <p>Registered office<br>Via Vittorio Andreis 18, 10152 Turin</p>
-                            </div>
-                        </div>
+                            </figcaption>
+                        </figure>
                     </div>
 
                     <div class="contact-methods">
                         <h3>Other ways to reach us</h3>
+                        <div class="contact-method">
+                            <span class="method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+                            <div>
+                                <h4>Email Niuexa</h4>
+                                <p>For support, billing, partnerships or press enquiries, email <a href="mailto:ai@niuexa.ai">ai@niuexa.ai</a> with the topic and your company in the subject line. For a support request, include the product, what you tried and what happened.</p>
+                            </div>
+                        </div>
                         <div class="contact-method">
                             <span class="method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
                             <div>
@@ -354,7 +362,7 @@
             <div class="faq-list">
                 <details class="faq-item" open>
                     <summary><h3>How long does it take to get a reply?</h3></summary>
-                    <p>We reply within 24 working hours of your request, to set up the first call at a time that suits you.</p>
+                    <p>Niuexa replies within 24 working hours to arrange a free 30-minute call. Include two possible times and your time zone in the message. If you need live captions, a written exchange or another accommodation, tell us what would help when you get in touch.</p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Is the first call free?</h3></summary>
@@ -362,11 +370,11 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>Do you work with small and medium-sized businesses?</h3></summary>
-                    <p>Yes, we work mostly with Italian SMEs, one process at a time and on the systems the company already uses. The industry matters less than the process: volumes, regularity and exceptions decide whether automation makes sense.</p>
+                    <p>Yes. Niuexa works mainly with small and medium-sized businesses in Italy. We look at how often your team repeats a task, how long each case takes and how often someone needs to make a judgement. Those figures help us decide whether to test automation.</p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Where do you operate?</h3></summary>
-                    <p>We work across Italy from our registered office in Turin and our office in Milan. The first call and much of the work can be done remotely.</p>
+                    <p>Niuexa works across Italy from its registered office in Turin and its Milan office. You can join the first call remotely in English or Italian. Invite someone who handles the task every day and can explain what happens when a case needs special attention.</p>
                 </details>
             </div>
         </div>

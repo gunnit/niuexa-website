@@ -110,7 +110,7 @@ const footerHTML = `
         </div>
         <div class="footer-bottom">
             <div class="footer-bottom-content">
-                <p class="footer-copyright">&copy; 2024-2026 Niuexa. All rights reserved.</p>
+                <p class="footer-copyright">&copy; 2024-2027 Niuexa. All rights reserved.</p>
                 <p class="footer-company">NIUEXA S.R.L. · VAT and tax ID 13489560014 · REA TO-1366737 · Innovative start-up since 4 September 2026<br>Registered office: Via Vittorio Andreis 18, 10152 Turin · Office: Via Rutilia 10, 20141 Milan</p>
             </div>
         </div>

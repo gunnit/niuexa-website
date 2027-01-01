@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="style" href="tutorial.css?v=2026122101">
 
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -86,7 +87,7 @@
         },
         "datePublished": "2025-01-08",
         "image": ["https://niuexa.ai/img/og-default.png"],
-        "dateModified": "2026-12-31",
+        "dateModified": "2027-01-01",
         "inLanguage": "it-IT",
         "speakable": {
             "@type": "SpeakableSpecification",
@@ -183,14 +184,14 @@
                 <a href="research.html">Ricerca AI</a> / <span>Monitoraggio Visibilità AI</span>
             </nav>
             <div class="tutorial-intro">
-                <div class="tutorial-badge">AI Visibility</div>
+                <div class="tutorial-badge">Visibilità AI</div>
                 <h1>Come misurare la visibilità del marchio su ChatGPT, Perplexity e Claude?</h1>
-                <p class="tutorial-description">Per misurare la visibilità del marchio su ChatGPT, Perplexity e Claude, prepara un elenco di domande dei clienti. Per ogni assistente calcola quante risposte citano la tua azienda sul totale delle risposte valide. Registra a parte i link al tuo sito e le visite che generano.</p>
-                <p class="article-meta">A cura di <a rel="author" href="/chi-siamo.html">Niuexa</a> · <a href="#valore-economico">Vai all’esempio di calcolo del ROI</a></p>
+                <p class="tutorial-description">Per misurare la visibilità del marchio, dividi le risposte che lo nominano per tutte le risposte complete, anche quelle senza menzioni. Ripeti le stesse domande su ChatGPT, Perplexity e Claude, a parità di lingua, paese e periodo. Calcola la percentuale per ciascun assistente e conta separatamente i link al sito.</p>
+                <p class="article-meta">A cura di <a rel="author" href="/chi-siamo.html">Niuexa</a> · <a href="#valore-economico">Vai all’esempio di calcolo del ROI</a> · Pubblicato il <time datetime="2025-01-08">8 gennaio 2025</time></p>
                 <div class="tutorial-stats">
-                    <span class="stat">18 minuti di lettura</span>
-                    <span class="stat">Per marketing manager</span>
-                    <span class="stat">Aggiornato il <time datetime="2026-12-31">31 dicembre 2026</time></span>
+                    <span class="stat">18 minuti di lettura </span>
+                    <span class="stat">Per marketing manager </span>
+                    <span class="stat">Aggiornato il <time datetime="2027-01-01">1 gennaio 2027</time></span>
                 </div>
             </div>
         </div>
@@ -246,8 +247,11 @@
                     <p>Il <a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener noreferrer">report Google sull'AI generativa in Ricerca</a> misura impressioni: non attribuirgli clic, prompt completi o conversioni che non documenta. Può non comparire quando le impressioni sono insufficienti. Le date giornaliere sono in Pacific Time e grafico per proprietà e tabella per pagina possono differire per aggregazione. Conserva anche la vista originale: nell'export i simboli di dato non disponibile possono diventare zero. Google precisa che questi dati sono già nel rendimento complessivo, quindi non sommarli una seconda volta.</p>
                     <p>In <a href="https://support.google.com/analytics/answer/12923437" target="_blank" rel="noopener noreferrer">GA4 usa le dimensioni dell'acquisizione della sessione</a>, come <em>Origine/mezzo della sessione</em>, quando confronti visite e risultati della stessa coorte. Non sostituirle con l'origine del primo utente. Per un tasso di sessioni con un evento chiave, conta le sessioni che lo contengono e dividile per le sessioni della stessa coorte; il numero di eventi ripetuti è un'altra misura.</p>
 
-                    <h3>Un esempio per evitare percentuali fuorvianti</h3>
-                    <p><strong>Esempio illustrativo, non un risultato di Niuexa o di un cliente:</strong> su 20 esecuzioni di domande prestabilite, il marchio compare in 12 risposte e il suo dominio è citato in 5. La presenza osservata è 12 ÷ 20 = 60%; le risposte con una fonte del dominio sono 5 ÷ 20 = 25%. Nessuno dei due numeri dice quante persone abbiano visitato il sito. Se il CRM trova 3 contatti con referral AI e 2 che dichiarano di aver conosciuto il marchio tramite AI, con 1 persona in comune, i contatti unici associati sono 3 + 2 − 1 = 4, da qualificare.</p>
+                    <h3>Quali risposte contano nel calcolo della visibilità AI?</h3>
+                    <p>Considera valida ogni risposta completa alla domanda, anche se non consiglia nessuna azienda. Registra a parte errori tecnici, interruzioni e rifiuti. Conta una sola menzione per risposta, anche quando il marchio compare più volte. Segnala sempre quante prove hai escluso e perché.</p>
+                    <p><strong>Esempio simulato.</strong> In una settimana poni dieci domande in italiano sul mercato italiano, due volte ciascuna, in conversazioni nuove con lo stesso assistente e la stessa modalità di ricerca. Se tutte le 20 risposte sono valide, 12 menzioni corrispondono al 60% e 5 risposte con link al dominio al 25%.</p>
+                    <p>Se invece due prove falliscono, il denominatore scende a 18. Con 12 menzioni su 18 risposte valide ottieni il 66,7%. Segnala le due prove mancanti e controlla quali domande sono rimaste senza risposta prima di confrontare le percentuali.</p>
+                    <p>Per contare i contatti unici, verifica le sovrapposizioni nel CRM. Se tre persone arrivano da un link di un assistente e due dichiarano di aver scoperto il marchio tramite AI, con una persona in comune, hai 3 + 2 − 1 = 4 contatti da qualificare.</p>
                     <h3>La scheda minima per confrontare due periodi</h3>
                     <ol>
                         <li>Conserva proprietà, sottodomini, piattaforme, lingua, filtri, fuso orario e date effettive; usa periodi completi della stessa durata.</li>
@@ -484,7 +488,7 @@
                             <tr>
                                 <td>ChatGPT</td>
                                 <td>chatgpt.com</td>
-                                <td>Include la ricerca di ChatGPT; i link possono riportare utm_source=chatgpt.com</td>
+                                <td>Per i link che riportano <code>utm_source=chatgpt.com</code> verifica anche come <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener noreferrer">Analytics interpreta i parametri della campagna</a>.</td>
                             </tr>
                             <tr>
                                 <td>ChatGPT (vecchio dominio)</td>
@@ -535,18 +539,15 @@
 
                     <h3>Esempi di domande da provare</h3>
                     <div class="pro-tips">
-                        <h4>Modelli di domande per il B2B</h4>
+                        <h4>Domande per valutare un fornitore di formazione AI</h4>
                         <ul>
-                            <li>&ldquo;Quali sono le migliori aziende di [settore] in Italia?&rdquo;</li>
-                            <li>&ldquo;Cosa offre [nome del marchio]?&rdquo;</li>
-                            <li>&ldquo;Confronto tra [marchio] e [concorrente]&rdquo;</li>
-                            <li>&ldquo;Recensioni di [prodotto o servizio]&rdquo;</li>
-                            <li>&ldquo;Alternative a [concorrente principale]&rdquo;</li>
-                            <li>&ldquo;Come scegliere un fornitore di [servizio]?&rdquo;</li>
-                            <li>&ldquo;Come risolvere [problema specifico]&rdquo;</li>
+                            <li>«Quali aziende organizzano corsi di AI a Milano per un gruppo di venti addetti alle vendite? Indica le fonti.»</li>
+                            <li>«Quali corsi aziendali di AI in presenza includono esercizi sulla preparazione di offerte commerciali?»</li>
+                            <li>«Quali informazioni pubblica Niuexa sui corsi aziendali di AI? Riporta i link.»</li>
                         </ul>
                     </div>
 
+                    <p>Usa le prime due domande per misurare la scoperta spontanea del marchio. La terza contiene già il nome dell’azienda e serve a verificare l’accuratezza della descrizione. Tieni i risultati in gruppi distinti.</p>
                     <h3>Cosa guardare nelle risposte</h3>
                     <ul>
                         <li><strong>Menzione diretta:</strong> il marchio viene nominato esplicitamente?</li>
@@ -557,6 +558,7 @@
                         <li><strong>Concorrenti:</strong> quali altri marchi compaiono insieme al tuo?</li>
                     </ul>
 
+                    <p>Nella <a href="https://help.openai.com/en/articles/9237897-chatgpt-search" target="_blank" rel="noopener noreferrer">guida di OpenAI alla ricerca in ChatGPT</a> trovi le istruzioni per aprire le citazioni. Tra le fonti possono comparire anche altri link pertinenti. Registra come citazione solo un collegamento effettivamente associato alla risposta.</p>
                     <h3>Un foglio per registrare i test</h3>
                     <p>Basta un foglio di calcolo con una riga per ogni domanda, piattaforma e data. Le colonne utili:</p>
                     <table class="comparison-table">
@@ -571,7 +573,7 @@
                             <tr>
                                 <td>Domanda</td>
                                 <td>Il testo esatto, sempre uguale</td>
-                                <td>&ldquo;Come scegliere un fornitore di [servizio]?&rdquo;</td>
+                                <td>«Quali aziende organizzano corsi di AI a Milano per un gruppo di venti addetti alle vendite? Indica le fonti.»</td>
                             </tr>
                             <tr>
                                 <td>Piattaforma e data</td>
@@ -579,7 +581,7 @@
                                 <td>Perplexity, 6 ottobre 2026</td>
                             </tr>
                             <tr>
-                                <td>Citato</td>
+                                <td>Marchio menzionato</td>
                                 <td>Se il marchio compare</td>
                                 <td>Sì o no</td>
                             </tr>
@@ -793,8 +795,8 @@
                 </section>
 
                 <section class="content-section conclusion">
-                    <h2 id="conclusioni">Conclusione: misurare anche dove Google non arriva</h2>
-                    <p>Seguire solo le posizioni su Google non basta più. Le risposte di ChatGPT, Perplexity e Claude influenzano già le scelte di una parte dei clienti, e conviene sapere cosa dicono del tuo marchio.</p>
+                    <h2 id="conclusioni">Come leggere il rapporto mensile sulla visibilità AI</h2>
+                    <p>Per ogni assistente riporta domande, prove escluse, risposte valide, menzioni e link al dominio. Confronta i risultati con il periodo precedente usando lo stesso campione. Se le menzioni crescono ma i contatti restano stabili, verifica quali pagine vengono citate, quante visite ricevono e se portano a richieste pertinenti.</p>
 
                     <h3>I prossimi passi</h3>
                     <ol>

@@ -1,6 +1,6 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
-export const catalogUpdated = '2026-12-31';
+export const catalogUpdated = '2027-01-01';
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',

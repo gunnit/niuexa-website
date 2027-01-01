@@ -434,6 +434,23 @@
     padding: 0;
 }
 
+.training-page .program-card-wide .wide-media,
+.training-page .formats-photo {
+    position: relative;
+    margin: 0;
+}
+
+.training-page .wide-media figcaption,
+.training-page .formats-photo figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2rem 1.25rem 1rem;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    background: linear-gradient(transparent, rgba(5, 22, 46, .92) 2rem);
+}
+
 .training-page .program-card-wide .wide-media {
     min-height: 260px;
 }
@@ -732,7 +749,6 @@
 }
 
 .training-page .formats-photo {
-    margin: 0;
     overflow: hidden;
     border-radius: 16px;
     box-shadow: var(--polish-card-shadow);
