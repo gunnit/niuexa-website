@@ -111,10 +111,10 @@ function partnerCredit({ partner }) {
 
 function row(p) {
   return `<article class="solution" id="${p.id}" aria-labelledby="${p.id}-title">
-      <div>
+      <figure style="margin:0">
         ${player(p, p !== featured)}
-        <a class="film-text" href="${watch(p)}">${p.companion ? 'Come funziona · 2 video' : 'Video e testo'}<span class="sr-only"> di ${p.name}</span>${arrow}</a>
-      </div>
+        <figcaption><a class="film-text" href="${watch(p)}">${p.companion ? 'Come funziona · 2 video' : 'Video e testo'}<span class="sr-only"> di ${p.name}</span>${arrow}</a></figcaption>
+      </figure>
       <div class="solution-description">
         <p class="solution-category">${escape(p.category)}</p>
         <h2 id="${p.id}-title">${escape(p.name)}</h2>
@@ -131,7 +131,8 @@ const summary = `Confronta i prodotti Niuexa per aziende. Guarda le demo di AEO 
 const featured = products.find(p => p.id === 'aeo-analyzer');
 page({
   url: catalog, title, summary, preview: featured,
-  extra: `<link rel="alternate" hreflang="it" href="${catalog}">
+  extra: `<link rel="preload" as="image" href="/assets/products/aeo-analyzer.webp">
+    <link rel="alternate" hreflang="it" href="${catalog}">
     <link rel="alternate" hreflang="it-IT" href="${catalog}">
     <link rel="alternate" hreflang="en" href="${site}/en/products.html">
     <link rel="alternate" hreflang="x-default" href="${catalog}">`,
@@ -154,8 +155,8 @@ page({
   ],
   main: `<div class="catalog-wrap" id="products">
       <header class="catalog-intro">
-        <h1>Prodotti <span>AI</span> per le aziende</h1>
-        <p>Confronta i prodotti Niuexa per vendite, marketing, assistenza e processi aziendali. Per ciascuna delle ${products.length} soluzioni trovi una demo e un esempio pratico.</p>
+        <h1>Quale prodotto <span>AI</span> scegliere per la tua azienda?</h1>
+        <p>Per rispondere sul sito con i tuoi documenti, prova ChatAziendale. Per capire quali fonti citano gli assistenti AI, usa AEO Analyzer. Se il commerciale riceve richieste di preventivo incomplete, l’Agente Vendite AI segnala i dati mancanti nel CRM. Confronta le ${products.length} soluzioni Niuexa nelle demo qui sotto.</p>
       </header>
       <nav class="catalog-index" aria-label="Vai al prodotto">
         ${products.map(p => `<a href="#${p.id}">${escape(p.short || p.name)}</a>`).join('\n        ')}
