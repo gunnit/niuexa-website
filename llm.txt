@@ -92,6 +92,7 @@
 - [Come preparare un preventivo con l’AI se il cliente non ha dato tutti i dati](https://niuexa.ai/articolo-preventivo-ai-dati-mancanti.html)
 - [Quanto tempo fa risparmiare l’AI in ufficio? Fai la prova su 40 ordini](https://niuexa.ai/articolo-tempo-risparmiato-ai.html)
 - [Consulenza AI in Italia: Come Scegliere il Partner Giusto](https://niuexa.ai/articolo-consulenza-ai-italia.html): Guide to choosing an AI consulting partner in Italy, comparing Big 4 firms, system integrators and boutique specialists
+- [Consulenza AI a Milano per PMI: chi ti aiuta a scegliere e realizzare il primo progetto](https://niuexa.ai/articolo-consulenza-ai-milano-pmi.html): four AI consulting firms compared for a first SME project in Milan
 - [AI per le PMI italiane: da dove partire e come misurare i risultati](https://niuexa.ai/articolo-ai-pmi-italia.html): Practical guide for Italian SMBs: five applications to start from, what to measure, what drives cost, incentives to check
 - [Il Management Chiede 'Mettiamo GenAI?': Framework Niuexa](https://niuexa.ai/articolo-management-genai-framework.html): Framework for responding to management requests for GenAI: value estimate, governance, triage
 - [Rischi AI in Azienda: i 7 Rischi Principali](https://niuexa.ai/articolo-rischi-ai-azienda.html): The 7 key risks of AI adoption and Niuexa's Risk Canvas mitigation framework
@@ -123,6 +124,7 @@
 - [Visibilità su ChatGPT, Perplexity e Claude](https://niuexa.ai/articolo-visibilita-chatgpt-perplexity-claude.html): Strategies for appearing in AI platform responses
 - [Monitoraggio Visibilità AI](https://niuexa.ai/articolo-monitoraggio-visibilita-ai.html): How to monitor your brand's AI visibility
 - [Migliori Strumenti AI SEO](https://niuexa.ai/articolo-migliori-strumenti-ai-seo.html): Best AI SEO tools comparison
+- [Consulenza AEO e GEO in Italia: quali società valutare e come confrontarle](https://niuexa.ai/articolo-consulenza-aeo-geo-italia.html): how to compare AEO and GEO providers for the Italian market, with sources
 - [AI SEO per E-commerce](https://niuexa.ai/articolo-ai-seo-ecommerce.html): AI SEO strategies for e-commerce businesses
 
 ## Articles: AI Industry Research (Italian)
@@ -131,6 +133,8 @@
 
 ## Articles: English
 - [How to compare AI consultants in Milan](https://niuexa.ai/en/article-ai-consulting-milan.html) covers supplier selection, pilot design and project costs.
+- [Team collaboration: a 30-day reset](https://niuexa.ai/en/article-team-collaboration-reset.html): a four-layer diagnosis, handoff criteria and three measures
+- [Software migration plan](https://niuexa.ai/en/article-software-migration-plan.html): diagnosis, requirements, data rehearsal, cutover and readiness checklist
 - [How to Prepare for an AI Workshop](https://niuexa.ai/en/article-prepare-ai-workshop.html): Pre-workshop checklist for maximizing your AI consulting session
 - [First AI Projects for Small Businesses](https://niuexa.ai/en/article-first-ai-projects-smb.html): 10 realistic first AI projects that actually save time
 - [AI for Email, PDF & CRM Automation](https://niuexa.ai/en/article-ai-email-pdf-crm-automation.html): How to use AI to extract data from documents and route to CRM
