@@ -93,7 +93,7 @@
       nav: false,              // the site's own navbar is the only nav
       atmosphere: true,
       crossfade: 0.35,         // scene changes are dissolves, not frame-matched cuts
-      hint: 'scorri per entrare',
+      hint: 'Scorri per la nostra storia',
       sections: SECTIONS,
       connectors: []           // architecture A: the legs are the journey
     });

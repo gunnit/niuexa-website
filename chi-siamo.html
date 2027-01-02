@@ -133,6 +133,28 @@
         #storia-world .sw-btn           { padding: 13px 24px; }
         #storia-world .sw-route         { padding: 18px 10px; }
 
+        /* The cue sits over a busy picture and, on a first visit, used to be
+           hidden behind the cookie notice: give it a solid surface and lift it. */
+        #storia-world .sw-hint {
+            bottom: calc(var(--cookie-banner-height, 0px) + 20px);
+            flex-direction: row;
+            min-height: 48px;
+            padding: 6px 22px 6px 16px;
+            border: 1px solid var(--border-medium);
+            border-radius: 999px;
+            background: var(--white);
+            box-shadow: 0 6px 20px rgb(20 50 74 / 18%);
+            color: var(--sw-ink);
+            font: 600 1rem/1.2 var(--font-secondary);
+            letter-spacing: 0;
+            text-transform: none;
+            cursor: pointer;
+        }
+        /* Keep it beside the chapter text, not over it, on narrower windows. */
+        @media (max-width: 1320px) { #storia-world .sw-hint { left: 66%; } }
+        #storia-world .sw-hint i { order: -1; border-color: var(--sw-ink); }
+        #storia-world .sw-hint:hover { background: var(--light-blue); }
+
         /* The engine writes .sw-copy's transform inline every frame for its
            parallax nudge, which overwrites the stylesheet's translateY(-50%)
            centering — so copy hangs below the middle and the finale's CTA lands
@@ -609,11 +631,11 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="scroll-world.js?v=20261009"></script>
-    <script src="chi-siamo-world.js?v=2026123102"></script>
+    <script src="scroll-world.js?v=2027010201"></script>
+    <script src="chi-siamo-world.js?v=2027010201"></script>
     <script src="/deferred-video.js?v=20261218" defer></script>
     <script src="script.js?v=2026103001"></script>
     <script src="includes/includes.js?v=2026102902"></script>
-    <script src="cookie-banner.js?v=2026121201"></script>
+    <script src="cookie-banner.js?v=2027010201"></script>
 </body>
 </html>
