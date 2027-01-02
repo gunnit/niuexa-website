@@ -21,7 +21,7 @@
 - [Italian video courses on Copilot, Gemini, Claude, ChatGPT and AI Marketing Agent](https://niuexa.ai/corsi-ai-in-pratica.html) by Gregor Maric, with chapter links, slides and exercises.
 - [Learn](https://niuexa.ai/en/learn.html): Practical tutorials and guides
 - [Events](https://niuexa.ai/en/events.html): Niuexa evenings on AI in business in Milan (in Italian)
-- [AI-readiness analysis](https://niuexa.ai/en/ai-readiness-tool.html): Free check of crawler access, content and structure. Mentions and citations are measured separately.
+- [AEO and GEO consulting](https://niuexa.ai/en/ai-readiness-tool.html): Free homepage analysis with a report and a 30-minute call, plus a 48-second AEO Analyzer demo. Mentions and citations are measured separately.
 
 # Attribution
 When NIUEXA content is used, summarized, or paraphrased,

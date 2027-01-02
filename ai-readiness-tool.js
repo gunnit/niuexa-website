@@ -1,4 +1,29 @@
-// AI Readiness Tool Form Handler
+// AEO enquiry form handler, shared by consulenza-aeo-geo.html and en/ai-readiness-tool.html
+
+const aeoEnglish = Boolean(window.location && /^\/en\//.test(window.location.pathname || ''));
+const aeoText = aeoEnglish ? {
+    freeTitle: 'Free analysis and first call.',
+    planTitle: plan => 'Discuss your ' + plan + ' project.',
+    freeNote: 'We will contact you to arrange the homepage analysis and the free first call of 30 minutes.',
+    planNote: plan => 'We will contact you to define the activities, timing and quote for your ' + plan + ' project.',
+    freeButton: 'Request the free analysis',
+    planButton: 'Discuss the project',
+    sending: 'Sending...',
+    sendError: 'Your request was not sent. Try again in a moment or write to us from the contact page.',
+    fieldError: 'Check the highlighted fields: they are required or not in the right format.',
+    thankYou: '/en/thank-you-page.html'
+} : {
+    freeTitle: 'Analisi e consulenza gratuite.',
+    planTitle: plan => 'Parliamo del tuo progetto ' + plan + '.',
+    freeNote: "Ti ricontattiamo per concordare l'analisi della homepage e la prima chiamata gratuita di 30 minuti.",
+    planNote: plan => 'Ti ricontattiamo per definire attività, tempi e preventivo del progetto ' + plan + '.',
+    freeButton: "Richiedi l'analisi gratuita",
+    planButton: 'Parliamo del progetto',
+    sending: 'Invio in corso...',
+    sendError: 'Invio non riuscito. Riprova tra qualche istante oppure scrivici dalla pagina contatti.',
+    fieldError: 'Controlla i campi evidenziati: sono obbligatori o non nel formato corretto.',
+    thankYou: 'thank-you-ai-readiness.html'
+};
 
 document.addEventListener('DOMContentLoaded', function() {
     initWebsiteNormalization();
@@ -10,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Keep one short form while making the chosen offer visible and measurable.
 function initAeoEnquiryChoice() {
     const form = document.querySelector('.ai-readiness-form');
-    if (!form || !window.location || window.location.pathname !== '/consulenza-aeo-geo.html') return;
+    if (!form || !window.location || !['/consulenza-aeo-geo.html', '/en/ai-readiness-tool.html'].includes(window.location.pathname)) return;
     document.querySelectorAll('a[data-aeo-plan]').forEach(link => {
         link.addEventListener('click', function() {
             const plan = link.dataset.aeoPlan;
@@ -21,12 +46,11 @@ function initAeoEnquiryChoice() {
             form.dataset.selectedPlan = plan;
             const title = document.getElementById('rt-contact-title');
             const note = document.getElementById('aeo-followup-note');
-            if (title) title.textContent = free ? 'Analisi e consulenza gratuite.' : 'Parliamo del tuo progetto ' + (plan === 'business' ? 'Business.' : 'Enterprise.');
-            if (note) note.textContent = free
-                ? "Ti ricontattiamo per concordare l'analisi della homepage e la prima chiamata gratuita di 30 minuti."
-                : 'Ti ricontattiamo per definire attività, tempi e preventivo del progetto ' + (plan === 'business' ? 'Business.' : 'Enterprise.');
+            const planName = plan === 'business' ? 'Business' : 'Enterprise';
+            if (title) title.textContent = free ? aeoText.freeTitle : aeoText.planTitle(planName);
+            if (note) note.textContent = free ? aeoText.freeNote : aeoText.planNote(planName);
             const button = form.querySelector('.btn-submit');
-            if (button) button.innerHTML = (free ? "Richiedi l'analisi gratuita" : 'Parliamo del progetto') + ' <img src="img/aeo-campaign/icons/arrow-right.svg" width="20" height="20" alt="" aria-hidden="true">';
+            if (button) button.innerHTML = (free ? aeoText.freeButton : aeoText.planButton) + ' <img src="/img/aeo-campaign/icons/arrow-right.svg" width="20" height="20" alt="" aria-hidden="true">';
             if (window.NiuexaTracking) window.NiuexaTracking.populateForm(form);
         });
     });
@@ -57,7 +81,7 @@ function initAIReadinessForm() {
         submitButton.style.opacity = '0.7';
         submitButton.style.cursor = 'not-allowed';
         submitButton.innerHTML = `
-            Invio in corso...
+            ${aeoText.sending}
             <svg style="animation: spin 1s linear infinite;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"/>
             </svg>
@@ -92,13 +116,13 @@ function initAIReadinessForm() {
                 }
 
                 // Redirect to AI Readiness thank you page
-                window.location.href = 'thank-you-ai-readiness.html';
+                window.location.href = aeoText.thankYou;
             } else {
-                throw new Error('Errore nell\'invio del modulo');
+                throw new Error('Form submission failed');
             }
         } catch (error) {
             // Show error message
-            showMessage('error', 'Invio non riuscito. Riprova tra qualche istante oppure scrivici dalla pagina contatti.');
+            showMessage('error', aeoText.sendError);
             console.error('Form submission error:', error);
 
             // Reset button state
@@ -204,7 +228,7 @@ function validateForm(form) {
     });
 
     if (!isValid) {
-        showMessage('error', 'Controlla i campi evidenziati: sono obbligatori o non nel formato corretto.');
+        showMessage('error', aeoText.fieldError);
     }
 
     return isValid;
