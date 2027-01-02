@@ -16,6 +16,8 @@
       en ? 'I would like to discuss an AI workshop for my team.' : 'Vorrei valutare un corso di AI per il mio team.']],
     ['ai-readiness', ['consulenza', en ? 'Free 30-minute AI readiness call' : 'Valutazione AI gratuita di 30 minuti',
       en ? 'I would like a free 30-minute call to choose our first AI project.' : 'Vorrei una prima chiamata gratuita di 30 minuti per individuare il primo progetto AI da avviare.']],
+    ['ai-act', ['consulenza', en ? 'Book a free call about the EU AI Act' : 'Prenota la call gratuita sull’AI Act',
+      en ? 'I would like a free 30-minute call about what the EU AI Act requires of our company.' : 'Vorrei una call gratuita di 30 minuti sugli obblighi dell’AI Act per la mia azienda.']],
     ['aeo', ['aeo', en ? 'Discuss your visibility in AI search' : 'Valuta la tua visibilità nelle risposte AI',
       en ? 'I would like a free 30-minute call about how AI assistants describe our company.' : 'Vorrei una chiamata gratuita di 30 minuti sulla visibilità della mia azienda nelle risposte AI.']]
   ]);

@@ -12,6 +12,7 @@ const topics = ['webinar-agenti', 'webinar-automazione', 'webinar-chatgpt'];
 const offers = [
   ['formazione-ai', 'formazione', /Formazione AI/, /AI training/],
   ['ai-readiness', 'consulenza', /30 minuti/, /30-minute/],
+  ['ai-act', 'consulenza', /AI Act/, /EU AI Act/],
   ['aeo', 'aeo', /visibilità/, /visibility/]
 ];
 
