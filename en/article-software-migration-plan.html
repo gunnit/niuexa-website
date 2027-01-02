@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="style" href="../tutorial.css?v=2026122101">
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+    </script>
+    <!-- Google Tag Manager -->
+    <script data-consent-guard>(function (w) {var held = [];var granted = false;var hosts = /(^|\.)(hs-scripts\.com|hs-analytics\.net|hs-banner\.com|hscollectedforms\.net|hsforms\.(com|net)|hubspot\.com|apollo\.io|aplo-evnt\.com)$/i;var proto = w.Node && w.Node.prototype;if (!proto) return;var append = proto.appendChild;var insert = proto.insertBefore;try {var saved = JSON.parse(w.localStorage.getItem('niuexa_cookie_consent'));granted = !!(saved && saved.marketing === true);} catch (e) { /* no saved choice */ }function hold(node) {if (granted || !node || node.nodeName !== 'SCRIPT' || !node.src) return false;try { return hosts.test(new URL(node.src, w.location.href).hostname); } catch (e) { return false; }}proto.appendChild = function (node) {if (hold(node)) { held.push([this, node, null]); return node; }return append.call(this, node);};proto.insertBefore = function (node, ref) {if (hold(node)) { held.push([this, node, ref]); return node; }return insert.call(this, node, ref);};w.addEventListener('niuexa:consent', function (event) {if (!event.detail || event.detail.marketing !== true) return;granted = true;held.splice(0).forEach(function (item) {if (item[2] && item[2].parentNode === item[0]) insert.call(item[0], item[1], item[2]);else append.call(item[0], item[1]);});});})(window);</script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KG9S42S4');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- SEO Meta Tags -->
+    <title>Software Migration Plan: a Step-by-Step Guide | Niuexa</title>
+    <meta name="description" content="Outgrowing your current software? Plan the migration step by step: diagnosis, business case, requirements, data checks, cutover, training and rollback.">
+    <meta name="keywords" content="software migration plan, legacy system replacement, SaaS migration checklist, data migration testing, ERP CRM migration">
+    <meta name="author" content="Niuexa">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="language" content="English">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://niuexa.ai/en/article-software-migration-plan.html">
+    <meta property="og:title" content="Software Migration Plan: a Step-by-Step Guide | Niuexa">
+    <meta property="og:description" content="Outgrowing your current software? Plan the migration step by step: diagnosis, business case, requirements, data checks, cutover, training and rollback.">
+    <meta property="og:image" content="https://niuexa.ai/img/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Niuexa AI Solutions">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2027-01-02">
+    <meta property="article:modified_time" content="2027-01-02">
+    <meta property="article:author" content="Niuexa">
+    <meta property="article:section" content="Operations">
+    <meta property="article:tag" content="Software migration">
+    <meta property="article:tag" content="ERP and CRM">
+    <meta property="article:tag" content="Change management">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@niuexa">
+    <meta name="twitter:url" content="https://niuexa.ai/en/article-software-migration-plan.html">
+    <meta name="twitter:title" content="Software Migration Plan: a Step-by-Step Guide | Niuexa">
+    <meta name="twitter:description" content="Outgrowing your current software? Plan the migration step by step: diagnosis, business case, requirements, data checks, cutover, training and rollback.">
+    <meta name="twitter:image" content="https://niuexa.ai/img/og-default.png">
+
+    <link rel="canonical" href="https://niuexa.ai/en/article-software-migration-plan.html">
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="en" href="https://niuexa.ai/en/article-software-migration-plan.html">
+    <link rel="alternate" hreflang="en-us" href="https://niuexa.ai/en/article-software-migration-plan.html">
+    <link rel="alternate" hreflang="x-default" href="https://niuexa.ai/en/article-software-migration-plan.html">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/niuexa-icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/img/niuexa-icon-192.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+    <link rel="stylesheet" href="../styles.css?v=20261029">
+    <link rel="stylesheet" href="../tutorial.css?v=2026122101">
+
+    <!-- Schema.org Article Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Software migration plan: how to replace a system you have outgrown",
+        "description": "Outgrowing your current software? Plan the migration step by step: diagnosis, business case, requirements, data checks, cutover, training and rollback.",
+        "author": {
+            "@type": "Organization",
+            "name": "Niuexa",
+            "url": "https://niuexa.ai/en/about-us.html"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Niuexa",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://niuexa.ai/img/niuexalogo.png"
+            },
+            "sameAs": [
+                "https://www.linkedin.com/company/niuexa"
+            ]
+        },
+        "datePublished": "2027-01-02",
+        "dateModified": "2027-01-02",
+        "image": [
+            "https://niuexa.ai/img/og-default.png"
+        ],
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://niuexa.ai/en/article-software-migration-plan.html"
+        },
+        "keywords": [
+            "software migration plan",
+            "legacy system replacement",
+            "SaaS migration checklist",
+            "data migration testing",
+            "ERP CRM migration"
+        ],
+        "articleSection": "Operations",
+        "wordCount": 1259,
+        "inLanguage": "en",
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+                ".quick-answer",
+                ".tutorial-description",
+                "h1"
+            ]
+        }
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I plan a migration without stopping operations?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Start with the processes that must not stop and the longest interruption each can tolerate. Avoid peak periods, rehearse the cutover in a test environment and prepare a documented way back to the old system."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How long does it take to replace a legacy system?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It depends on the number of integrations, the quality of the data and how much customisation you replace. Ask for a plan with exit criteria for each phase, and treat any date given before the data has been analysed as an estimate."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What should we test in a data migration?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Test record totals, links between records, key reports, complete workflows, access rights and the restore procedure. Keep a signed comparison between the old and new systems for the records that matter most."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "All at once or in phases?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Consider a single cutover when there are few integrations and everyone can move together. Choose phases when departments have different levels of readiness or a stop would be costly. Running both systems in parallel helps comparison but adds work."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why do software migrations run into trouble?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Typical weak points are unclear ownership, vague requirements, underestimated data and integration work, too little testing and too little training. Give each one a named owner and an exit criterion before the work begins."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://niuexa.ai/en/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Learn",
+                "item": "https://niuexa.ai/en/learn.html"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Software migration plan",
+                "item": "https://niuexa.ai/en/article-software-migration-plan.html"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9S42S4"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+    <div id="navigation-placeholder"></div>
+
+    <main id="main-content">
+    <section class="tutorial-header">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/en/learn.html">Learn</a> / <span>Software migration plan</span>
+            </nav>
+            <header class="tutorial-intro">
+                <div class="tutorial-badge">Operations</div>
+                <h1>Software migration plan: how to replace a system you have outgrown</h1>
+                <p class="tutorial-description">Workarounds, manual reconciliations and reports that disagree can mean you have outgrown your software, or that a process needs fixing. This guide takes you from that first question to a tested cutover, with a checklist for each decision.</p>
+                <p class="author-attribution">By <a href="/en/about-us.html">Niuexa</a>, editorial team. Prepared with the support of AI tools. Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+                <div class="tutorial-stats">
+                    <span class="stat">6 minute read</span>
+                    <span class="stat">For operations, finance and IT leads</span>
+                    <span class="stat">Step-by-step guide</span>
+                </div>
+            </header>
+        </div>
+    </section>
+
+    <article class="tutorial-content">
+        <div class="container">
+            <div class="content-wrapper">
+
+                <nav class="article-toc" aria-labelledby="article-toc-heading">
+                    <details>
+                        <summary id="article-toc-heading">In this guide</summary>
+                        <ul>
+                            <li><a href="#quick-answer">The plan in brief</a></li>
+                            <li><a href="#diagnose">Diagnose the problem</a></li>
+                            <li><a href="#business-case">Business case</a></li>
+                            <li><a href="#requirements">Requirements and vendors</a></li>
+                            <li><a href="#cutover">Cutover strategy</a></li>
+                            <li><a href="#data">Data and integrations</a></li>
+                            <li><a href="#adoption">Training and support</a></li>
+                            <li><a href="#checklist">Readiness checklist</a></li>
+                            <li><a href="#faq">Frequently asked questions</a></li>
+                        </ul>
+                    </details>
+                </nav>
+
+                <section class="content-section quick-answer">
+                    <h2 id="quick-answer">What should a software migration plan include?</h2>
+                    <p>A software migration plan names <strong>what must not stop</strong>, who decides, what data and integrations will move, how you will test them and how you can go back. Confirm first that the software is the problem. Then move through gates: requirements, proof of concept, data rehearsal, training and cutover.</p>
+                </section>
+
+                <section class="content-section">
+                    <h2 id="diagnose">Is the software really the problem?</h2>
+                    <p>A new platform helps only if the current one is the bottleneck. Look at what you see every day and ask which cause sits behind it.</p>
+                    <table class="comparison-table">
+                        <thead><tr><th>What you see</th><th>Possible cause</th><th>What new software will not fix alone</th></tr></thead>
+                        <tbody>
+                            <tr><td>Manual handoffs and constant exceptions</td><td>Process</td><td>Unclear approvals and roles</td></tr>
+                            <tr><td>Conflicting reports and duplicate records</td><td>Data</td><td>Fields with no owner and no validation rules</td></tr>
+                            <tr><td>The same data typed into several tools</td><td>Integrations</td><td>Connections nobody monitors or owns</td></tr>
+                            <tr><td>Every small change needs a special request</td><td>Governance</td><td>Missing decision rights</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Map one or two critical workflows and mark where work slows, where data breaks and where a handoff fails. If training or configuration would solve most of the points, try that first. It costs less and is easier to undo.</p>
+                </section>
+                <section class="content-section">
+                    <h2 id="business-case">How do you build the business case?</h2>
+                    <p>Count the full cost of the change, including the work your own people will do. These lines are easy to forget:</p>
+                    <ul>
+                        <li><strong>Licences</strong> for both systems while they overlap.</li>
+                        <li><strong>Implementation</strong>, including the hours of the colleagues who know the process.</li>
+                        <li><strong>Integrations</strong> to rebuild, test and monitor.</li>
+                        <li><strong>Training</strong> and the time people spend away from daily work.</li>
+                        <li><strong>Cover</strong> for daily operations during testing and cutover.</li>
+                        <li><strong>Administration</strong> after go-live: users, releases and reports.</li>
+                    </ul>
+                    <p>For benefits, record the current value before you promise an improvement: hours spent on reconciliation, number of billing corrections, days to close the month. Describe risks in business terms too, such as orders you could not ship during an outage. If a figure is an estimate, label it as one.</p>
+                    <h3>One-page migration charter</h3>
+                    <ol>
+                        <li>The problem and its confirmed cause.</li>
+                        <li>What is in scope and what is not: systems, teams, data and integrations.</li>
+                        <li>Three to five measures, each with a baseline and a method.</li>
+                        <li>The phases and the possible cutover window.</li>
+                        <li>One accountable sponsor and who decides what.</li>
+                    </ol>
+                </section>
+                <section class="content-section">
+                    <h2 id="requirements">How do you write requirements and compare vendors?</h2>
+                    <p>Describe the job to be done and how you will check it, not a list of features. For example: “When a sales assistant receives an order by email, they can register it with the agreed customer price, and the system blocks a duplicate.” The check is a pass or a fail.</p>
+                    <ul>
+                        <li><strong>Must have:</strong> if it is missing, the vendor is out.</li>
+                        <li><strong>Nice to have:</strong> compared only among the vendors that pass.</li>
+                        <li><strong>Constraints:</strong> security, data location, single sign-on, required integrations.</li>
+                    </ul>
+                    <p>Ask questions that bring migration risk to the surface early:</p>
+                    <ul>
+                        <li>In which format can we import our data, and how are imported records verified?</li>
+                        <li>Which interfaces are available, and what limits apply to them?</li>
+                        <li>Can permissions be set by role and by field?</li>
+                        <li>What does the audit log record, how long is it kept and can we export it?</li>
+                        <li>Is there a test environment, and how close is it to production?</li>
+                        <li>How do we get our data out if we leave?</li>
+                    </ul>
+                    <p>Before you sign, ask each finalist to show three complete workflows on realistic data: one operational, one reporting and one on access rights. Anonymise personal data before you share it.</p>
+                </section>
+                <section class="content-section">
+                    <h2 id="cutover">Which cutover strategy should you choose?</h2>
+                    <p>Decide early, because the choice affects testing, training and cost.</p>
+                    <table class="comparison-table">
+                        <thead><tr><th>Strategy</th><th>Consider it when</th><th>What you accept</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>All at once</strong></td><td>Few integrations and teams that can move together</td><td>Risk concentrated on one date</td></tr>
+                            <tr><td><strong>By team</strong></td><td>Departments can switch at different times</td><td>Two ways of working for a while</td></tr>
+                            <tr><td><strong>By module</strong></td><td>One area, such as billing, can be separated</td><td>Temporary integrations to build and remove</td></tr>
+                            <tr><td><strong>In parallel</strong></td><td>You need to compare results before switching off the old system</td><td>Double work and double cost during the overlap</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Move from one phase to the next when the exit criteria are met, not because the date has arrived. Data clean-up, integrations and approvals depend on several teams, so give them explicit time in the plan.</p>
+                </section>
+                <section class="content-section">
+                    <h2 id="data">How do you migrate data safely?</h2>
+                    <p>Before mapping fields, check for duplicates, missing values, records without a parent and terms that departments define differently. Agree, for example, on what counts as an active customer. Then treat the migration as a procedure you can repeat.</p>
+                    <ol>
+                        <li><strong>Write the rules.</strong> State which records move, which stay behind and how each field is transformed.</li>
+                        <li><strong>Run a full rehearsal</strong> in a test environment.</li>
+                        <li><strong>Compare the totals</strong> by record type and status, not only overall.</li>
+                        <li><strong>Check samples by hand,</strong> including the largest customers and the oldest records.</li>
+                        <li><strong>Log each mismatch</strong> with an owner and a decision: fix it or leave it out.</li>
+                        <li><strong>Test the way back.</strong> Restore the previous situation at least once before the real date.</li>
+                    </ol>
+                    <p>List every integration with its purpose, frequency, owner and what happens when it fails. Check that access rights, logs and retention meet your obligations before go-live. For personal data, involve whoever handles privacy in your company from the start.</p>
+                </section>
+                <section class="content-section">
+                    <h2 id="adoption">How do you prepare people for the new system?</h2>
+                    <p>Train people on the tasks they perform, using your own fields and approval steps. A warehouse operator and a financial controller need different sessions. Training is complete when each person can finish a realistic scenario without help.</p>
+                    <p>Choose a reference person in each department, tell everyone what changes and when, and plan extra support for the first weeks. Sort requests into how-to questions, defects, data, access and integrations. The pattern tells you whether to fix the system, the data or the training.</p>
+                </section>
+                <section class="content-section">
+                    <h2 id="checklist">Are you ready to migrate?</h2>
+                    <p>If one of these answers is missing, plan the work needed to get it before you fix a date.</p>
+                    <table class="comparison-table">
+                        <thead><tr><th>Item</th><th>Ready when</th></tr></thead>
+                        <tbody>
+                            <tr><td>Sponsor</td><td>One person is accountable for the decision</td></tr>
+                            <tr><td>Process and system owners</td><td>Both are named and have time for the project</td></tr>
+                            <tr><td>Success measures</td><td>Each has a baseline</td></tr>
+                            <tr><td>Scope</td><td>What will not migrate is written down</td></tr>
+                            <tr><td>Data</td><td>Main sources, rules and acceptance checks are agreed</td></tr>
+                            <tr><td>Integrations</td><td>Each one has an owner and a test</td></tr>
+                            <tr><td>Cutover</td><td>The method, the steps and the way back are documented</td></tr>
+                            <tr><td>People</td><td>Training, communication and support have owners</td></tr>
+                        </tbody>
+                    </table>
+                    <p>If you are short of time, reduce the scope rather than the tests. Choose one workflow and one report, define when they are acceptable and run a full rehearsal. Set the cutover date after the rehearsal passes.</p>
+                </section>
+
+                <section class="content-section">
+                    <h2 id="faq">Frequently asked questions</h2>
+                    <div class="faq-item">
+                        <h3>How do I plan a migration without stopping operations?</h3>
+                        <p>Start with the processes that must not stop and the longest interruption each can tolerate. Avoid peak periods, rehearse the cutover in a test environment and prepare a documented way back to the old system.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How long does it take to replace a legacy system?</h3>
+                        <p>It depends on the number of integrations, the quality of the data and how much customisation you replace. Ask for a plan with exit criteria for each phase, and treat any date given before the data has been analysed as an estimate.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What should we test in a data migration?</h3>
+                        <p>Test record totals, links between records, key reports, complete workflows, access rights and the restore procedure. Keep a signed comparison between the old and new systems for the records that matter most.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>All at once or in phases?</h3>
+                        <p>Consider a single cutover when there are few integrations and everyone can move together. Choose phases when departments have different levels of readiness or a stop would be costly. Running both systems in parallel helps comparison but adds work.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Why do software migrations run into trouble?</h3>
+                        <p>Typical weak points are unclear ownership, vague requirements, underestimated data and integration work, too little testing and too little training. Give each one a named owner and an exit criterion before the work begins.</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h2 id="related">Related resources</h2>
+                    <div class="related-articles">
+                        <a href="/en/article-team-collaboration-reset.html" class="related-card">
+                            <span class="related-category">Operations</span>
+                            <h3>Team collaboration: a 30-day reset</h3>
+                        </a>
+                        <a href="/en/article-ai-email-pdf-crm-automation.html" class="related-card">
+                            <span class="related-category">Automation</span>
+                            <h3>AI email and PDF to CRM automation</h3>
+                        </a>
+                        <a href="/en/consulting.html" class="related-card">
+                            <span class="related-category">Services</span>
+                            <h3>Niuexa AI Consulting: measure first, then automate</h3>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </article>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 id="cta">Not sure whether to replace the system or connect it better?</h2>
+            <p>In a free 30-minute call, with no commitment, you show us one process and we tell you whether AI or an integration can lighten it. If it cannot, we say so.</p>
+            <a href="/en/#contact" class="btn btn-primary">Book the first call</a>
+            <a href="/en/consulting.html" class="btn btn-secondary" style="margin-left: 15px;">How we work</a>
+        </div>
+    </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="includes/navigation-en.js"></script>
+    <script src="../script.js?v=2026103001"></script>
+    <script src="../tutorial.js"></script>
+    <script src="../cookie-banner.js?v=2026121201"></script>
+</body>
+</html>
