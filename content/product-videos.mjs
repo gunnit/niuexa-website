@@ -1,6 +1,30 @@
 // Italian catalog in display order. Run node build/product-videos.mjs after editing.
 export const published = '2026-12-16';
-export const catalogUpdated = '2027-01-01';
+export const catalogUpdated = '2027-01-02';
+
+// The buyer's problem, in their words, and the product that addresses it.
+// Every product appears once; each line restates that product's description below.
+export const needs = [
+  { title: 'Rispondere ai clienti', items: [
+    ['Sul sito mi fanno sempre le stesse domande', 'chataziendale'],
+    ['Ricevo telefonate per modificare ordini e appuntamenti', 'voice-agent'],
+    ['Le richieste di preventivo arrivano incomplete', 'sales-agent']
+  ] },
+  { title: 'Farsi trovare e promuovere', items: [
+    ['Non so se ChatGPT cita la mia azienda', 'aeo-analyzer'],
+    ['Devo scrivere blog, newsletter e social per un lancio', 'marketing-agent'],
+    ['Ho un negozio di moda con scorte da vendere', 'retail-intelligence']
+  ] },
+  { title: 'Vendere su Amazon', items: [
+    ['Non so quali campagne spendono troppo', 'keel'],
+    ['Non so se conviene abbassare il prezzo', 'inthezon']
+  ] },
+  { title: 'Gestire eventi e documenti', items: [
+    ['Non so chi deve ancora rispondere all’invito', 'liberabot'],
+    ['Devo preparare il DVR', 'dvr-automatico'],
+    ['Devo preparare i documenti per l’AI Act', 'compliance']
+  ] }
+];
 export const products = [
   {
     id: 'aeo-analyzer', name: 'AEO Analyzer', category: 'Visibilità nelle risposte AI',

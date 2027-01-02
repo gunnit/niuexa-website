@@ -61,6 +61,13 @@ class CookieBanner {
         const banner = this.createBannerHTML();
         document.body.appendChild(banner);
         this.attachEventListeners();
+        // Pages reserve this height so the notice does not cover focused
+        // elements. It goes back to 0px when the notice is dismissed.
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                document.documentElement.style.setProperty('--cookie-banner-height', Math.ceil(banner.getBoundingClientRect().height) + 'px');
+            }).observe(banner);
+        }
     }
 
     createBannerHTML() {

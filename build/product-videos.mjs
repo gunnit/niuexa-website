@@ -2,7 +2,7 @@
 // players, the visible text, the JSON-LD, the homepage and the video sitemap.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { products, published, catalogUpdated, questions } from '../content/product-videos.mjs';
+import { products, published, catalogUpdated, questions, needs } from '../content/product-videos.mjs';
 
 const path = name => resolve(import.meta.dirname, '..', name);
 const read = name => readFileSync(path(name), 'utf8').replaceAll('\r\n', '\n');
@@ -126,6 +126,25 @@ function row(p) {
     </article>`;
 }
 
+function finder() {
+  const link = ([problem, id]) => {
+    const p = products.find(p => p.id === id);
+    if (!p) throw Error('Unknown product in needs: ' + id);
+    return `<li><a href="#${id}">${escape(problem)} <span>${escape(p.name)}</span></a></li>`;
+  };
+  return `<section class="catalog-needs" aria-labelledby="needs-title">
+        <h2 id="needs-title">Da quale problema vuoi partire?</h2>
+        <div class="needs-groups">
+          ${needs.map(group => `<div>
+            <h3>${escape(group.title)}</h3>
+            <ul>
+              ${group.items.map(link).join('\n              ')}
+            </ul>
+          </div>`).join('\n          ')}
+        </div>
+      </section>`;
+}
+
 const title = 'Prodotti Niuexa e agenti AI per aziende | Demo video';
 const summary = `Confronta i prodotti Niuexa per aziende. Guarda le demo di AEO Analyzer, ChatAziendale, Keel, Liberabot e degli agenti AI per marketing, vendite e assistenza.`;
 const featured = products.find(p => p.id === 'aeo-analyzer');
@@ -158,6 +177,7 @@ page({
         <h1>Quale prodotto <span>AI</span> scegliere per la tua azienda?</h1>
         <p>Per rispondere sul sito con i tuoi documenti, prova ChatAziendale. Per capire quali fonti citano gli assistenti AI, usa AEO Analyzer. Se il commerciale riceve richieste di preventivo incomplete, l’Agente Vendite AI segnala i dati mancanti nel CRM. Confronta le ${products.length} soluzioni Niuexa nelle demo qui sotto.</p>
       </header>
+      ${finder()}
       <nav class="catalog-index" aria-label="Vai al prodotto">
         ${products.map(p => `<a href="#${p.id}">${escape(p.short || p.name)}</a>`).join('\n        ')}
       </nav>
